@@ -16,11 +16,11 @@
   "liveAnalysis": {
    "games": 6,
    "calls": 20,
-   "pending": 534
+   "pending": 512
   },
-  "digest": "f53fec94e9a297e87f44576c62a1c63e4029826adce999dbcab373f5658e4495",
-  "updatedAt": "2026-12-09T22:43:35Z",
-  "checkedAt": "2026-12-09T22:43:35Z"
+  "digest": "4876823c53ccda1f60cc6e364095fcaeb974d4a4982fdb68bf2de01e96ce1f7e",
+  "updatedAt": "2026-12-09T22:46:34Z",
+  "checkedAt": "2026-12-09T22:46:34Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -3937,8 +3937,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T22:28:37Z",
-   "gameLength": 777,
-   "seenAt": "2026-12-09T22:43:35Z",
+   "gameLength": 957,
+   "seenAt": "2026-12-09T22:46:34Z",
    "gameId": "8071557035"
   },
   {
@@ -3947,8 +3947,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T22:29:46Z",
-   "gameLength": 710,
-   "seenAt": "2026-12-09T22:43:35Z",
+   "gameLength": 889,
+   "seenAt": "2026-12-09T22:46:34Z",
    "gameId": "8071556192"
   },
   {
@@ -3957,8 +3957,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T22:23:44Z",
-   "gameLength": 1073,
-   "seenAt": "2026-12-09T22:43:35Z",
+   "gameLength": 1252,
+   "seenAt": "2026-12-09T22:46:34Z",
    "gameId": "8071545945"
   },
   {
@@ -3967,8 +3967,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T22:25:55Z",
-   "gameLength": 943,
-   "seenAt": "2026-12-09T22:43:35Z",
+   "gameLength": 1123,
+   "seenAt": "2026-12-09T22:46:34Z",
    "gameId": "8071543147"
   },
   {
@@ -3977,8 +3977,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T22:20:06Z",
-   "gameLength": 1294,
-   "seenAt": "2026-12-09T22:43:35Z",
+   "gameLength": 1473,
+   "seenAt": "2026-12-09T22:46:34Z",
    "gameId": "8071541800"
   },
   {
@@ -3987,8 +3987,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T22:38:30Z",
-   "gameLength": 191,
-   "seenAt": "2026-12-09T22:43:35Z",
+   "gameLength": 370,
+   "seenAt": "2026-12-09T22:46:34Z",
    "gameId": "8071566857"
   }
  ]
