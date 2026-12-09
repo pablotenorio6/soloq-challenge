@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 152,
+   "stored": 153,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 4,
-   "calls": 20,
-   "pending": 287
+   "games": 3,
+   "calls": 18,
+   "pending": 196
   },
-  "digest": "3cd47830a1c1987d3136af60722a393f025766efeb80976cf216dc2f00f681fd",
-  "updatedAt": "2026-12-09T23:31:25Z",
-  "checkedAt": "2026-12-09T23:31:25Z"
+  "digest": "f126db81dfe9fdb3c64f0b5a728b1219f2e9fcbdd7eda0ac33f3d2b09d4eb875",
+  "updatedAt": "2026-12-09T23:34:26Z",
+  "checkedAt": "2026-12-09T23:34:26Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -813,8 +813,8 @@
    "rank": {
     "tier": "GOLD",
     "division": "IV",
-    "lp": 65,
-    "wins": 21,
+    "lp": 95,
+    "wins": 22,
     "losses": 6,
     "hotStreak": false
    },
@@ -1011,11 +1011,38 @@
      "lp": 65,
      "wins": 21,
      "losses": 6
+    },
+    {
+     "t": "2026-12-09T23:34:26Z",
+     "tier": "GOLD",
+     "division": "IV",
+     "lp": 95,
+     "wins": 22,
+     "losses": 6
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:00:25Z",
    "matches": [
+    {
+     "id": "EUW1_8071595908",
+     "end": 1796859203801,
+     "duration": 1624,
+     "champion": "Khazix",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 9,
+     "deaths": 4,
+     "assists": 7,
+     "cs": 201,
+     "vision": 24,
+     "damage": 21001,
+     "gold": 13424,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 100
+    },
     {
      "id": "EUW1_8071556192",
      "end": 1796857135433,
@@ -4107,19 +4134,9 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T23:09:15Z",
-   "gameLength": 1210,
-   "seenAt": "2026-12-09T23:31:25Z",
+   "gameLength": 1394,
+   "seenAt": "2026-12-09T23:34:26Z",
    "gameId": "8071609732"
-  },
-  {
-   "key": "bodyunity#5693",
-   "championId": 121,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-09T23:05:49Z",
-   "gameLength": 1418,
-   "seenAt": "2026-12-09T23:31:25Z",
-   "gameId": "8071595908"
   },
   {
    "key": "noahscissors#6673",
@@ -4127,8 +4144,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T23:08:50Z",
-   "gameLength": 1239,
-   "seenAt": "2026-12-09T23:31:25Z",
+   "gameLength": 1422,
+   "seenAt": "2026-12-09T23:34:26Z",
    "gameId": "8071607826"
   },
   {
@@ -4137,8 +4154,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T23:06:11Z",
-   "gameLength": 1399,
-   "seenAt": "2026-12-09T23:31:25Z",
+   "gameLength": 1582,
+   "seenAt": "2026-12-09T23:34:26Z",
    "gameId": "8071600762"
   }
  ]
