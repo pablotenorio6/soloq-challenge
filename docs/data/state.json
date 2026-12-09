@@ -15,12 +15,12 @@
   "awaiting": [],
   "liveAnalysis": {
    "games": 3,
-   "calls": 18,
-   "pending": 258
+   "calls": 20,
+   "pending": 226
   },
-  "digest": "2d2d7c804658924255fa0898307900a0124019f8b653c390373ac76aabb15d42",
-  "updatedAt": "2026-12-09T23:43:11Z",
-  "checkedAt": "2026-12-09T23:43:11Z"
+  "digest": "a9e2f0b38d07354808d3a40ddd63f516b78650f278c1bedb65b0b2269a132eff",
+  "updatedAt": "2026-12-09T23:46:07Z",
+  "checkedAt": "2026-12-09T23:46:07Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -35,7 +35,7 @@
    "name": "Teno",
    "riotId": "SportMild#3294",
    "profileIconId": 29,
-   "level": 33,
+   "level": 34,
    "rank": {
     "tier": "GOLD",
     "division": "III",
@@ -4188,8 +4188,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T23:40:03Z",
-   "gameLength": 72,
-   "seenAt": "2026-12-09T23:43:11Z",
+   "gameLength": 245,
+   "seenAt": "2026-12-09T23:46:07Z",
    "gameId": "8071640541"
   },
   {
@@ -4198,8 +4198,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T23:42:52Z",
-   "gameLength": -95,
-   "seenAt": "2026-12-09T23:43:11Z",
+   "gameLength": 78,
+   "seenAt": "2026-12-09T23:46:07Z",
    "gameId": "8071636850"
   },
   {
@@ -4208,8 +4208,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-09T23:06:11Z",
-   "gameLength": 2107,
-   "seenAt": "2026-12-09T23:43:11Z",
+   "gameLength": 2280,
+   "seenAt": "2026-12-09T23:46:07Z",
    "gameId": "8071600762"
   }
  ]
