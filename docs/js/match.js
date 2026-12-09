@@ -5,7 +5,7 @@
 // when the charts or the replay tab is opened.
 import {
   esc, store, DEMO, POS_ES, fmtInt, fmtDur, matchData, playerByKey, playerHref, loadJson, avatar,
-  stateReady, matchFilesReady, noMatchDataError, NO_MATCH_DATA, replaceHash, playerLink, champLink, roleLink, loadingHtml,
+  stateReady, matchFilesReady, noMatchDataError, NO_MATCH_DATA, replaceHash, champLink, roleLink, loadingHtml,
 } from './shared.js';
 import { TZ } from './stats.js';
 import {
@@ -13,6 +13,7 @@ import {
 } from './ddragon.js';
 import { lineChart, barHtml } from './charts.js';
 import { mountReplay } from './replay.js';
+import { DD_WAIT_MS } from './matches.js';
 
 const TABS = [
   { id: 'resumen', label: 'Resumen' },
@@ -31,16 +32,29 @@ const dec = (x, n = 1) => (x == null ? '—' : x.toFixed(n).replace('.', ','));
 const st = { id: null, tab: 'resumen', data: null, error: null, rendered: false, timeline: undefined, charts: [], metric: 'gold', focus: null };
 
 /* ---------- model ---------- */
-// The lane duel of a challenge player: rival champion and the gold, CS and XP gaps at 10 and 15.
+// The lane duel of a challenge player: rival champion and the gold and CS gaps at 10 and 15, each one
+// a labelled figure in whole units (no «k» next to plain numbers, no dots that can end a line).
 function laneLine(M, p) {
   const opp = p.d.opponentId != null ? M.byId.get(p.d.opponentId) : null;
   if (!opp) return '';
-  const g = x => (x == null ? null : `${x >= 0 ? '+' : '−'}${Math.abs(x) >= 1000 ? `${(Math.abs(x) / 1000).toFixed(1).replace('.', ',')}k` : Math.round(Math.abs(x))}`);
   const at = (t, k) => p.d[`at${t}`]?.[k];
-  const gold15 = at(15, 'gold'), gold10 = at(10, 'gold'), cs15 = at(15, 'cs');
+  const gold15 = at(15, 'gold');
   const verdict = gold15 == null ? '' : gold15 >= 1500 ? 'Le pasó por encima' : gold15 >= 400 ? 'Ganó la línea' : gold15 > -400 ? 'Línea igualada' : gold15 > -1500 ? 'Perdió la línea' : 'Le destrozaron';
-  const parts = [gold10 != null ? `${g(gold10)} oro al 10` : '', gold15 != null ? `${g(gold15)} oro al 15` : '', cs15 != null ? `${g(cs15)} CS al 15` : ''].filter(Boolean);
-  return `<p class="mh-lane">contra ${champImg(opp.championName, 'champ sm', 22)} <b>${esc(champName(opp.championName))}</b> (${esc(opp.game)})${parts.length ? ` · ${parts.map(x => `<span class="${x.startsWith('+') ? 'up' : x.startsWith('−') ? 'down' : ''}">${esc(x)}</span>`).join(' · ')}` : ''}${verdict ? ` · <b>${verdict}</b>` : ''}</p>`;
+  const figs = [['Oro al 10', at(10, 'gold')], ['Oro al 15', gold15], ['CS al 15', at(15, 'cs')]]
+    .filter(([, v]) => v != null)
+    .map(([l, v]) => `<span class="mh-lf ${v > 0 ? 'up' : v < 0 ? 'down' : ''}"><small>${l}</small><b>${signed(Math.round(v), x => fmtInt.format(x))}</b></span>`).join('');
+  return `<div class="mh-lane">
+      <span class="mh-lane-vs">contra ${champImg(opp.championName, 'champ sm', 22)} <b>${esc(champName(opp.championName))}</b> <span class="muted">(${esc(opp.game)})</span></span>
+      ${figs ? `<span class="mh-lane-figs">${figs}</span>` : ''}
+      ${verdict ? `<b class="mh-lane-verdict">${verdict}</b>` : ''}
+    </div>`;
+}
+
+// Team order on the page: the challenge player's team first (blue first when they face each other).
+function teamOrder(M) {
+  const ourSides = new Set(M.ours.map(p => p.teamId));
+  const first = ourSides.size === 1 ? [...ourSides][0] : 100;
+  return [...M.teams].sort((a, b) => (a.teamId === first ? 0 : 1) - (b.teamId === first ? 0 : 1) || a.teamId - b.teamId);
 }
 
 // Joins match and derived into one object per participant, with the challenge player (if any).
@@ -106,14 +120,14 @@ function headHtml(M) {
     return `<div class="mh-card ${m.remake ? 'remake' : p.win ? 'win' : 'loss'}">
       ${champImg(p.championName, 'champ')}
       <div class="mh-card-main">
-        <span class="mh-card-name">${playerLink(p.me, avatar(p.me, 'sm'), 'av-link')}${nameHtml(p)}</span>
+        <span class="mh-card-name"><a class="plink av-link" href="${playerHref(p.me)}" style="--c:${p.me.color}" tabindex="-1" aria-hidden="true">${avatar(p.me, 'sm')}</a>${nameHtml(p)}</span>
         <span class="mh-card-sub">${champLink(p.championName, p.me.key)} · ${roleLink(p.teamPosition, p.me.key)} · ${p.kills}/${p.deaths}/${p.assists}${rel ? ` · ${rel}` : ''}</span>
       </div>
       <div class="mh-card-score">${scoreHtml(p)}${badge(M, p)}</div>
       ${laneLine(M, p)}
     </div>`;
   }).join('');
-  const star = (p, lbl) => (p ? `<span>${lbl} <b>${nameHtml(p)}</b> (${champLink(p.championName, p.me?.key || '')}${p.d.score != null ? `, ${dec(p.d.score)}` : ''})</span>` : '');
+  const star = (p, lbl) => (p ? `<span><span class="badge ${lbl.toLowerCase()}">${lbl}</span> <b>${nameHtml(p)}</b> (${champLink(p.championName, p.me?.key || '')}${p.d.score != null ? `, ${dec(p.d.score)}` : ''})</span>` : '');
   return `<div class="mh">
     <p class="mh-back"><a href="#/partidas">Volver al historial</a></p>
     <h2 class="mh-title">${title}</h2>
@@ -142,7 +156,7 @@ function teamHtml(M, t) {
       <h3><span class="side-dot"></span>${esc(t.side.name)} <span class="team-res ${M.m.remake ? 'remake' : t.win ? 'win' : 'loss'}">${res}</span></h3>
       <span class="team-tot"><b>${t.kills}</b> kills · <b>${fmtK(t.gold)}</b> oro</span>
     </header>
-    <div class="team-objs">${objs || '<span class="muted">Sin objetivos</span>'}${bans ? `<span class="bans" title="Campeones vetados"><span class="sr-only">Vetos:</span>${bans}</span>` : ''}</div>
+    <div class="team-objs">${objs || '<span class="muted">Sin objetivos</span>'}${bans ? `<span class="bans" title="Campeones vetados"><small>Vetos</small>${bans}</span>` : ''}</div>
     <div class="prow prow-h" aria-hidden="true"><span class="c-champ"></span><span class="c-name">Jugador</span><span class="c-kda">KDA</span><span class="c-dmg">Daño a campeones</span><span class="c-cs">CS</span><span class="c-gold">Oro</span><span class="c-vis">Visión</span><span class="c-items">Objetos</span><span class="c-score">Nota</span></div>
     ${rows}
   </section>`;
@@ -189,15 +203,14 @@ function awardsHtml(M) {
     if (!vals.length) return '';
     const top = vals.reduce((b, x) => (x.v > b.v ? x : b));
     const side = SIDE[top.p.teamId] || SIDE[100];
-    return `<li class="${top.p.me ? 'is-me' : ''}"${top.p.me ? ` style="--c:${top.p.me.color}"` : ''}><span aria-hidden="true">${a.emoji}</span>
+    return `<li class="${side.cls}${top.p.me ? ' is-me' : ''}"${top.p.me ? ` style="--c:${top.p.me.color}"` : ''}><span aria-hidden="true">${a.emoji}</span>
       <span><small>${esc(a.l)}</small>${champImg(top.p.championName, 'champ sm', 22)}${nameHtml(top.p)} <b>${esc(String(a.f(top.v)))}</b> <i class="side-dot" style="--side:${side.color}" title="${esc(side.name)}"></i></span></li>`;
   }).join('');
   return items ? `<h3 class="cmp-sub mt-awards">Premios de la partida</h3><ul class="mt-awards-list">${items}</ul>` : '';
 }
 
 function summaryHtml(M) {
-  const order = [...M.teams].sort((a, b) => a.teamId - b.teamId);
-  return `<div class="teams">${order.map(t => teamHtml(M, t)).join('')}</div>
+  return `<div class="teams">${teamOrder(M).map(t => teamHtml(M, t)).join('')}</div>
     ${awardsHtml(M)}
     <p class="hint note">Nota de 0 a 10: compara a cada jugador con los otros nueve en lo que más pesa para su rol. MVP es la mejor nota del equipo ganador y ACE la del perdedor. <a href="#/nota">Cómo se calcula la nota</a></p>`;
 }
@@ -257,26 +270,61 @@ const COLS = [
   { g: 'Pings', l: 'Visión', v: p => (p.pings ? (p.pings.enemyVisionPings || 0) + (p.pings.needVisionPings || 0) + (p.pings.visionClearedPings || 0) : null), f: v => v, t: 'Ward enemigo, falta visión y zona limpia' },
 ];
 
+// 49 columns never fit a screen: the table shows one family of columns at a time (all of them only
+// on request, then it scrolls sideways with a fade on the edge that still hides columns).
+const STAT_VIEWS = [
+  { id: 'general', label: 'General', groups: ['General', 'Daño'] },
+  { id: 'linea', label: 'Línea', groups: ['Línea'] },
+  { id: 'recursos', label: 'Oro y objetivos', groups: ['Economía', 'Visión', 'Objetivos'] },
+  { id: 'combate', label: 'Combate', groups: ['Combate', 'Mecánica'] },
+  { id: 'pings', label: 'Pings', groups: ['Pings'] },
+  { id: 'todas', label: 'Todas', groups: null },
+];
+const statView = id => STAT_VIEWS.find(v => v.id === id) || STAT_VIEWS[0];
+
 function statsHtml(M) {
+  const view = statView(st.statView);
+  const cols = view.groups ? COLS.filter(c => view.groups.includes(c.g)) : COLS;
   const groups = [];
-  for (const c of COLS) { const last = groups[groups.length - 1]; if (last && last.g === c.g) last.n++; else groups.push({ g: c.g, n: 1 }); }
-  const head1 = `<tr class="grp"><th class="stick"></th>${groups.map(g => `<th colspan="${g.n}">${esc(g.g)}</th>`).join('')}</tr>`;
-  const head2 = `<tr><th class="stick">Jugador</th>${COLS.map(c => `<th class="r"${c.t ? ` title="${esc(c.t)}"` : ''}>${esc(c.l)}</th>`).join('')}</tr>`;
-  const body = [...M.teams].sort((a, b) => a.teamId - b.teamId).map(t => {
-    const head = `<tr class="team-row ${t.side.cls}"><th class="stick" colspan="1"><span class="side-dot"></span>${esc(t.side.name)}</th><td colspan="${COLS.length}"></td></tr>`;
+  for (const c of cols) { const last = groups[groups.length - 1]; if (last && last.g === c.g) last.n++; else groups.push({ g: c.g, n: 1 }); }
+  const head1 = groups.length > 1 ? `<tr class="grp"><th class="stick"></th>${groups.map(g => `<th colspan="${g.n}">${esc(g.g)}</th>`).join('')}</tr>` : '';
+  const head2 = `<tr><th class="stick">Jugador</th>${cols.map(c => `<th class="r"${c.t ? ` title="${esc(c.t)}"` : ''}>${esc(c.l)}</th>`).join('')}</tr>`;
+  const body = teamOrder(M).map(t => {
+    const head = `<tr class="team-row ${t.side.cls}"><th class="stick" colspan="1"><span class="side-dot"></span>${esc(t.side.name)}</th><td colspan="${cols.length}"></td></tr>`;
     const rows = t.players.map(p => `<tr class="${p.me ? 'is-me' : ''}"${p.me ? ` style="--c:${p.me.color}"` : ''}>
       <th class="stick"><span class="st-who">${champImg(p.championName, 'champ', 28)}${nameHtml(p)}</span></th>
-      ${COLS.map(c => {
+      ${cols.map(c => {
         const v = c.v(p);
         const txt = v == null ? '—' : c.raw ? c.f(v, p, M) : esc(c.f(v, p, M));
-        const cls = c.diff && v != null ? (v > 0 ? ' up' : v < 0 ? ' down' : '') : '';
+        const cls = (c.diff && v != null ? (v > 0 ? ' up' : v < 0 ? ' down' : '') : '') + (c === COLS[0] ? ' st-score' : '');
         return `<td class="r${cls}">${txt}</td>`;
       }).join('')}
     </tr>`).join('');
     return head + rows;
   }).join('');
-  return `<div class="table-scroll st-scroll" tabindex="0" aria-label="Estadísticas de los diez jugadores; desliza para ver más columnas"><table class="board st-table">${`<thead>${head1}${head2}</thead>`}<tbody>${body}</tbody></table></div>
-    <p class="hint note">± = diferencia con su rival directo de línea en ese minuto (en verde si iba por delante). Sin línea de tiempo guardada no hay diferencias.</p>`;
+  const segs = STAT_VIEWS.map(v => `<button type="button" class="seg${v === view ? ' on' : ''}" data-view="${v.id}" aria-pressed="${v === view}">${esc(v.label)}${v.groups ? '' : ` <small>${COLS.length}</small>`}</button>`).join('');
+  const hasDiff = cols.some(c => c.diff);
+  return `<div class="st-bar"><div class="segs st-views" role="group" aria-label="Columnas de la tabla">${segs}</div>
+      <p class="hint st-swipe" aria-hidden="true">Desliza la tabla para ver más columnas</p></div>
+    <div class="st-wrap"><div class="table-scroll st-scroll" tabindex="0" aria-label="Estadísticas de los diez jugadores: ${esc(view.label.toLowerCase())}"><table class="board st-table${view.groups ? ' fit' : ''}">${`<thead>${head1}${head2}</thead>`}<tbody>${body}</tbody></table></div></div>
+    ${hasDiff ? '<p class="hint note">± = diferencia con su rival directo de línea en ese minuto (en verde si iba por delante). Sin línea de tiempo guardada no hay diferencias.</p>' : ''}`;
+}
+
+// The fade on each edge says there are columns hidden on that side; the swipe hint shows only then.
+function wireStats(panel) {
+  const box = panel.querySelector('.st-scroll'), wrap = panel.querySelector('.st-wrap');
+  if (!box || !wrap) return;
+  const sync = () => {
+    const over = box.scrollWidth - box.clientWidth > 2;
+    wrap.classList.toggle('fade-r', over && box.scrollLeft < box.scrollWidth - box.clientWidth - 2);
+    wrap.classList.toggle('fade-l', over && box.scrollLeft > 2);
+    panel.querySelector('.st-bar')?.classList.toggle('scrolls', over);
+  };
+  box.addEventListener('scroll', sync, { passive: true });
+  if (st.ro) st.ro.disconnect();
+  st.ro = new ResizeObserver(sync);
+  st.ro.observe(box);
+  sync();
 }
 
 /* ---------- Gráficas ---------- */
@@ -316,6 +364,11 @@ export function goldDiff(tl, teamOf, team) {
   return pts;
 }
 
+// Line colours: a challenge player in their own colour, anyone else (and a team total) in neutral ink,
+// so the side colours never compete with the player colours on the same chart.
+const NEUTRAL = 'var(--fg)';
+const lineColor = p => (p.me ? p.me.color : NEUTRAL);
+
 function chartsHtml(M) {
   if (M.m.remake) return '<p class="empty">Es un remake: no hay gráficas.</p>';
   if (st.timeline === undefined) return '<p class="empty">Cargando la línea de tiempo…</p>';
@@ -337,8 +390,8 @@ function chartsHtml(M) {
         <div class="segs" role="group" aria-label="Métrica">${seg}</div></div>
       <div class="picks" role="group" aria-label="Jugador destacado">${pick}</div>
       <div class="legend ch-legend">
-        <span class="legend-item" style="--c:${SIDE[focus.teamId].color}"><i></i>${esc(whoName(focus))} (${esc(champName(focus.championName))})</span>
-        ${opp ? `<span class="legend-item" style="--c:${SIDE[opp.teamId].color}"><i class="dash"></i>Rival: ${esc(whoName(opp))} (${esc(champName(opp.championName))})</span>` : ''}
+        <span class="legend-item" style="--c:${lineColor(focus)}"><i></i>${esc(whoName(focus))} (${esc(champName(focus.championName))})</span>
+        ${opp ? `<span class="legend-item" style="--c:${lineColor(opp)}"><i class="dash"></i>Rival: ${esc(whoName(opp))} (${esc(champName(opp.championName))})</span>` : ''}
         <span class="legend-item" style="--c:var(--muted)"><i class="thin"></i>Resto</span>
       </div>
       <div class="chart" id="ch-player"></div>
@@ -356,12 +409,13 @@ function drawCharts(root, M) {
   const goldBox = root.querySelector('#ch-gold');
   if (goldBox) {
     st.charts.push(lineChart(goldBox, {
-      series: [{ id: 'gd', name: 'Ventaja', color: SIDE[team].color, points: gd }],
-      diverging: { pos: SIDE[team].color, neg: SIDE[other].color, posLabel: `${SIDE[team].name} por delante`, negLabel: `${SIDE[other].name} por delante` },
+      series: [{ id: 'gd', name: 'Ventaja', color: NEUTRAL, points: gd }],
+      diverging: { pos: NEUTRAL, neg: 'var(--muted)', posLabel: `${SIDE[team].name} por delante`, negLabel: `${SIDE[other].name} por delante` },
       x: { fmt: v => `${Math.round(v)}′` },
       y: { fmt: v => signed(v, fmtK), zero: true },
       label: 'Ventaja de oro del equipo por minuto',
-      tip: (x, rows) => `<div class="tip-date">Minuto ${Math.round(x)}</div><div class="tip-row"><span>${rows[0].y >= 0 ? esc(SIDE[team].name) : esc(SIDE[other].name)}</span><span>${signed(Math.abs(rows[0].y), v => fmtInt.format(Math.round(v)))} de oro</span></div>`,
+      tip: (x, rows) => `<div class="tip-date">Minuto ${Math.round(x)}</div><div class="tip-row">${Math.round(rows[0].y) === 0 ? '<span>Igualados en oro</span>'
+        : `<span>${esc(SIDE[rows[0].y > 0 ? team : other].name)} por delante</span><span>${fmtInt.format(Math.round(Math.abs(rows[0].y)))} de oro</span>`}</div>`,
     }));
   }
   const box = root.querySelector('#ch-player');
@@ -374,7 +428,7 @@ function drawCharts(root, M) {
       series: M.parts.map(p => ({
         id: p.participantId,
         name: `${whoName(p)} (${champName(p.championName)})`,
-        color: p === focus || p === opp ? SIDE[p.teamId].color : 'var(--muted)',
+        color: p === focus || p === opp ? lineColor(p) : 'var(--muted)',
         emphasis: p === focus, muted: p !== focus && p !== opp, dash: p === opp,
         points: series.get(p.participantId) || [],
       })),
@@ -387,6 +441,7 @@ function drawCharts(root, M) {
 // keepPlaying: the replay is being repainted in place (same tab), so playback continues after it.
 function destroyCharts(keepPlaying = false) {
   st.charts.forEach(c => c.destroy()); st.charts = [];
+  st.ro?.disconnect(); st.ro = null;
   if (st.replay) { st.replay.destroy(keepPlaying); st.replay = null; }
 }
 
@@ -418,10 +473,15 @@ function replayTab(panel, M) {
 }
 
 /* ---------- page ---------- */
+// The hash keeps the tab and, on the stats tab, the column family (?tab=estadisticas&ver=linea).
+function writeTabHash() {
+  const q = st.tab === 'resumen' ? '' : `?tab=${st.tab}${st.tab === 'estadisticas' && st.statView !== 'general' ? `&ver=${st.statView}` : ''}`;
+  replaceHash(`#/partida/${encodeURIComponent(st.id)}${q}`);
+}
+
 function setTab(root, tab) {
   st.tab = tab;
-  const q = tab === 'resumen' ? '' : `?tab=${tab}`;
-  replaceHash(`#/partida/${encodeURIComponent(st.id)}${q}`);
+  writeTabHash();
   root.querySelectorAll('[role="tab"]').forEach(b => {
     const on = b.dataset.tab === tab;
     b.setAttribute('aria-selected', on);
@@ -437,7 +497,16 @@ function renderTab(root) {
   destroyCharts(st.tab === 'reproductor');
   panel.setAttribute('aria-labelledby', `tab-${st.tab}`);
   if (st.tab === 'resumen') panel.innerHTML = summaryHtml(M);
-  else if (st.tab === 'estadisticas') panel.innerHTML = statsHtml(M);
+  else if (st.tab === 'estadisticas') {
+    panel.innerHTML = statsHtml(M);
+    wireStats(panel);
+    panel.querySelectorAll('.st-views .seg').forEach(b => b.addEventListener('click', () => {
+      st.statView = b.dataset.view;
+      writeTabHash();
+      renderTab(root);
+      panel.querySelector(`.st-views .seg[data-view="${st.statView}"]`)?.focus();
+    }));
+  }
   else if (st.tab === 'graficas') {
     panel.innerHTML = chartsHtml(M);
     drawCharts(root, M);
@@ -471,6 +540,7 @@ function render(root) {
   renderTab(root);
   st.rendered = true;
   st.title = M.ours.map(p => `${whoName(p)} (${champName(p.championName)})`).join(', ') || 'Partida';
+  document.dispatchEvent(new Event('soloq:title'));
 }
 
 function message(root, text) {
@@ -488,7 +558,10 @@ function requestIcons(root) {
 function update(root) {
   if (st.error) { message(root, st.error); return; }
   requestIcons(root);
-  if (!st.raw || !store.view) {
+  // the first paint waits for the names and icons too, for DD_WAIT_MS at most (Data Dragon slow or
+  // hung): painting before and again after cut the entry choreography short and showed internal
+  // champion names; the key below repaints once they arrive
+  if (!st.raw || !store.view || (!st.ddReady && !st.ddWaited && store.ddVersion)) {
     if (!st.rendered) root.innerHTML = `<section class="block">${loadingHtml('Cargando partida…', 5)}</section>`;
     return;
   }
@@ -507,8 +580,11 @@ export const matchPage = {
     const rawTab = params.query?.get('tab');
     const tab = rawTab === 'replay' ? 'reproductor' : rawTab;
     const t0 = params.query?.has('t') ? Number(params.query.get('t')) : null;
-    Object.assign(st, { title: null, id, tab: TABS.some(t => t.id === tab) ? tab : 'resumen', data: null, raw: null, error: null, rendered: false, timeline: undefined, focus: null, key: null, ddReady: false, ddAsked: false, replay: null, t0: Number.isFinite(t0) ? t0 : null });
+    const view = params.query?.get('ver');
+    Object.assign(st, { title: null, id, tab: TABS.some(t => t.id === tab) ? tab : 'resumen', statView: statView(view).id, data: null, raw: null, error: null, rendered: false, timeline: undefined, focus: null, key: null, ddReady: false, ddWaited: false, ddAsked: false, replay: null, t0: Number.isFinite(t0) ? t0 : null });
     if (!/^[A-Z0-9]+_\d+$/.test(id)) { st.error = `«${esc(id)}» no es un identificador de partida válido.`; update(root); return; }
+    clearTimeout(st.ddTimer);
+    st.ddTimer = setTimeout(() => { if (st.id !== id) return; st.ddWaited = true; if (root.dataset.route === 'partida') update(root); }, DD_WAIT_MS);
     update(root);
     stateReady()
       .then(() => {

@@ -66,8 +66,11 @@ function setTitle() {
 
 function markNav(nav) {
   document.querySelectorAll('[data-nav]').forEach(a => {
-    if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page');
-    else a.removeAttribute('aria-current');
+    if (a.dataset.nav === nav) {
+      a.setAttribute('aria-current', 'page');
+      // On a narrow screen the tab strip scrolls sideways: keep the current tab in view.
+      a.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    } else a.removeAttribute('aria-current');
   });
 }
 
@@ -142,6 +145,8 @@ export function refresh() {
 
 export function startRouter(el) {
   root = el;
+  // A page whose title depends on data it loads itself (a match, a live game) asks for a new title when it has it.
+  document.addEventListener('soloq:title', setTitle);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   let pending = 0;
   window.addEventListener('scroll', () => {

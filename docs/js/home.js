@@ -49,7 +49,7 @@ const SKELETON = `
     <section class="block" aria-labelledby="hl-h" id="hl-block" hidden>
       <div class="block-head">
         <h2 id="hl-h">Las etiquetas</h2>
-        <p class="hint">Lo que dicen los números de cada uno. Toca una para ver cómo van los seis en ella.</p>
+        <p class="hint">Lo que dicen los números de cada uno. Toca una para ver cómo va cada uno en ella.</p>
       </div>
       <div id="hl" class="hl"></div>
     </section>
@@ -94,6 +94,7 @@ let chartWidth = 0;
 let resizeObs = null;
 
 const fmtInt = new Intl.NumberFormat('es-ES');
+const dec = (x, n = 1) => x.toFixed(n).replace('.', ','); // Spanish decimal comma
 const fmtDur = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const matchHref = id => `#/partida/${encodeURIComponent(id)}`;
 const fmtDayEs = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: TZ });
@@ -109,9 +110,33 @@ const TICK_STEPS = [1, 2, 3, 6, 12, 24, 48, 72, 168, 336].map(h => h * HOUR_MS);
 export function timeTicks(t0, t1, max) {
   const step = TICK_STEPS.find(x => (t1 - t0) / x <= max) || TICK_STEPS[TICK_STEPS.length - 1];
   const ticks = [];
-  for (let t = madridMidnight(t0); t <= t1; t += step) if (t >= t0) ticks.push(t);
+  let first = madridMidnight(t0);
+  // steps of whole days start at the first midnight inside the range (the one before t0 would be
+  // dropped and leave the axis a whole step short: a single tick on a two-week phone chart)
+  if (first < t0 && step >= 24 * HOUR_MS) first = madridMidnight(first + 36 * HOUR_MS);
+  for (let t = first; t <= t1; t += step) if (t >= t0) ticks.push(t);
   const label = t => (step >= 24 * HOUR_MS || madridMidnight(t) === t ? dayLabel(t) : fmtHourEs.format(t));
   return ticks.map(t => ({ t, label: label(t) }));
+}
+
+// Writes html into el only when it changed (the page repaints every minute and on every data
+// refresh), and gives the focus back to the same link or button if it was inside: a keyboard
+// user reading the standings is not thrown back to the top of the page by a repaint.
+const drawn = new WeakMap();
+export function paint(el, html) {
+  if (!el || drawn.get(el) === html) return;
+  const a = document.activeElement;
+  let was = null;
+  if (a && a !== el && el.contains(a)) {
+    const href = a.getAttribute('href');
+    const same = [...el.querySelectorAll(a.tagName)].filter(x => x.getAttribute('href') === href && x.id === a.id);
+    was = { tag: a.tagName, id: a.id, href, i: same.indexOf(a) };
+  }
+  el.innerHTML = html;
+  drawn.set(el, html);
+  if (!was) return;
+  const same = [...el.querySelectorAll(was.tag)].filter(x => x.getAttribute('href') === was.href && x.id === was.id);
+  same[Math.max(0, was.i)]?.focus({ preventScroll: true });
 }
 
 /* ---------- la escalada ---------- */
@@ -119,7 +144,7 @@ function renderRace(v) {
   const box = $('#race');
   const pts = v.order.flatMap(p => [p.current, p.base?.score]).filter(s => s != null);
   if (!pts.length) {
-    box.innerHTML = '<p class="empty">Todavía nadie tiene rango en soloQ. En cuanto alguien termine sus partidas de clasificación aparecerá aquí.</p>';
+    paint(box, '<p class="empty">Todavía nadie tiene rango en soloQ. En cuanto alguien termine sus partidas de clasificación aparecerá aquí.</p>');
     return;
   }
   const lo = Math.max(0, Math.floor((Math.min(...pts) - 60) / 400) * 400);
@@ -160,7 +185,7 @@ function renderRace(v) {
     const label = `${p.name}: ${rankFull(p.rank)}${p.delta != null ? `, ${p.deltaEst ? 'unos ' : ''}${sign(p.delta)} LP desde el inicio` : ''}`;
     return `<div class="lane">${who}<div class="lane-track" role="img" aria-label="${esc(label)}">${track}${bar}${startMark}${avatar(p, '', `left:${x}%`)}${tag}</div></div>`;
   }).join('');
-  box.innerHTML = axis + lanes;
+  paint(box, axis + lanes);
 }
 
 /* ---------- clasificación ---------- */
@@ -189,7 +214,7 @@ function renderBoard(v) {
       <td class="r">${delta}</td>
       <td class="r">${games}</td>
       <td class="r">${p.wr != null ? pct(p.wr) : '—'}</td>
-      <td class="r">${p.kda != null ? p.kda.toFixed(2) : '—'}</td>
+      <td class="r">${p.kda != null ? dec(p.kda, 2) : '—'}</td>
       <td>${streak}</td>
       <td class="muted">${lastGame ? `<a class="quiet" href="${esc(matchHref(lastGame.id))}" title="Ver su última partida">${esc(ago(lastGame.end))}</a>` : '—'}</td>
     </tr>`;
@@ -200,7 +225,7 @@ function renderBoard(v) {
     const tr = e.target.closest('tr[data-href]');
     if (tr) location.hash = tr.dataset.href;
   };
-  $('#board').innerHTML = `<thead><tr><th>#</th><th>Jugador</th><th>Rango</th><th class="r">LP vs inicio</th><th class="r">Partidas</th><th class="r">Winrate</th><th class="r">KDA</th><th>Racha</th><th>Última</th></tr></thead><tbody>${rows}</tbody>`;
+  paint($('#board'), `<thead><tr><th>#</th><th>Jugador</th><th>Rango</th><th class="r">LP vs inicio</th><th class="r">Partidas</th><th class="r">Winrate</th><th class="r">KDA</th><th>Racha</th><th>Última</th></tr></thead><tbody>${rows}</tbody>`);
   const note = $('#board-note');
   note.hidden = !v.players.some(p => p.deltaEst);
   note.textContent = '≈ LP estimados. Riot no da los LP de cada partida, así que el rango de inicio se calcula deshaciendo las partidas jugadas antes del primer registro con los LP que suele ganar y perder cada jugador. Se afina solo a medida que jugáis.';
@@ -210,7 +235,7 @@ function renderBoard(v) {
 function renderChart(v) {
   const box = $('#chart'), legend = $('#legend');
   const ps = v.order.filter(p => p.series.length);
-  legend.innerHTML = ps.map(p => `<a class="legend-item" href="${playerHref(p)}" style="--c:${p.color}"><i></i>${esc(p.name)}</a>`).join('');
+  paint(legend, ps.map(p => `<a class="legend-item" href="${playerHref(p)}" style="--c:${p.color}"><i></i>${esc(p.name)}</a>`).join(''));
   const note = $('#chart-note');
   note.hidden = !ps.some(p => p.deltaEst);
   note.textContent = 'Tramo discontinuo: estimado con las victorias y derrotas de cada uno, porque aún no se registraba su rango.';
@@ -256,7 +281,7 @@ function renderChart(v) {
     out.push(`<line class="g-grid${major ? ' major' : ''}" x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}"/>`);
     if (label) out.push(`<text class="g-label${major ? ' major' : ''}" x="${m.l - 8}" y="${y + 4}" text-anchor="end">${esc(label)}</text>`);
   }
-  for (const { t, label } of timeTicks(t0, t1, narrow ? 4 : 7)) {
+  for (const { t, label } of timeTicks(t0, t1, narrow ? 5 : 7)) {
     const x = X(t);
     const anchor = x - m.l < 24 ? 'start' : W - m.r - x < 24 ? 'end' : 'middle';
     out.push(`<line class="g-grid" x1="${x}" x2="${x}" y1="${H - m.b}" y2="${H - m.b + 4}"/>`);
@@ -280,26 +305,37 @@ function renderChart(v) {
   const svg = box.querySelector('svg'), tip = box.querySelector('.tip'), guide = svg.querySelector('.g-guide');
   const tMax = Math.min(v.now, t1);
   const hide = () => { tip.hidden = true; guide.setAttribute('visibility', 'hidden'); };
-  svg.addEventListener('pointermove', e => {
+  hideChartTip = hide;
+  const move = e => {
     const r = svg.getBoundingClientRect();
     const px = (e.clientX - r.left) * (W / r.width);
     const t = t0 + ((px - m.l) / (W - m.l - m.r)) * (t1 - t0);
     if (t < t0 || t > tMax) { hide(); return; }
-    const gx = X(t);
-    guide.setAttribute('x1', gx); guide.setAttribute('x2', gx); guide.setAttribute('visibility', 'visible');
     const rows = ps.map(p => {
       let val = null, est = false;
       for (const pt of p.series) { if (pt.t <= t) { val = pt.s; est = !!pt.est; } else break; }
       return { p, val, est };
     }).filter(x => x.val != null).sort((a, b) => b.val - a.val);
+    // before anyone's first reading there is nothing to tell: no empty box with just a date
+    if (!rows.length) { hide(); return; }
+    const gx = X(t);
+    guide.setAttribute('x1', gx); guide.setAttribute('x2', gx); guide.setAttribute('visibility', 'visible');
     tip.innerHTML = `<div class="tip-date">${esc(fmtDateTime.format(t))}</div>` + rows.map(x =>
       `<div class="tip-row"><span class="dot" style="--c:${x.p.color}"></span><span>${esc(x.p.name)}</span><span>${x.est ? '≈ ' : ''}${esc(scoreName(x.val))}</span></div>`).join('');
     tip.hidden = false;
     const left = (gx / W) * r.width, tw = tip.offsetWidth;
     tip.style.left = `${left + 14 + tw > r.width ? Math.max(0, left - 14 - tw) : left + 14}px`;
-  });
-  svg.addEventListener('pointerleave', hide);
+  };
+  svg.addEventListener('pointermove', move);
+  // a tap on a phone opens the box (no pointermove without a drag); a finger "leaves" as soon as it
+  // lifts, so on touch the box stays until the next tap outside the chart (like charts.js)
+  svg.addEventListener('pointerdown', move);
+  svg.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
 }
+let hideChartTip = null;
+document.addEventListener('pointerdown', e => {
+  if (hideChartTip && !e.target.closest?.('#chart')) hideChartTip();
+});
 
 /* ---------- premios ---------- */
 // Last game of a player's longest winning (win = true) or losing streak.
@@ -328,11 +364,11 @@ function renderAwards(v) {
       const w = best(elig, p => p.wr);
       add('Francotirador', `Mejor winrate (mín. ${MIN_GAMES} partidas)`, w, pct(w.wr), `${w.wins}V ${w.losses}D`);
       const k = best(elig, p => p.kda);
-      add('Manos limpias', `Mejor KDA (mín. ${MIN_GAMES} partidas)`, k, k.kda.toFixed(2), `${k.avg.k.toFixed(1)} / ${k.avg.d.toFixed(1)} / ${k.avg.a.toFixed(1)} de media`);
+      add('Manos limpias', `Mejor KDA (mín. ${MIN_GAMES} partidas)`, k, dec(k.kda, 2), `${dec(k.avg.k)} / ${dec(k.avg.d)} / ${dec(k.avg.a)} de media`);
       const f = best(elig.filter(p => p.csm != null), p => p.csm);
-      if (f) add('Granjero', 'Más CS por minuto', f, `${f.csm.toFixed(1)} CS/min`);
+      if (f) add('Granjero', 'Más CS por minuto', f, `${dec(f.csm)} CS/min`);
       const e = best(elig.filter(p => p.vpm != null), p => p.vpm);
-      if (e) add('Ojo de halcón', 'Más visión por minuto', e, `${e.vpm.toFixed(2)} /min`);
+      if (e) add('Ojo de halcón', 'Más visión por minuto', e, `${dec(e.vpm, 2)} /min`);
     }
     const ws = best(played, p => p.streak.bestW);
     if (ws.streak.bestW >= 2) { const last = streakEnd(ws.games, true); add('Imparable', 'Racha de victorias más larga', ws, `${ws.streak.bestW} seguidas`, '', last ? matchHref(last.id) : '', 'Ver la última de la racha'); }
@@ -383,7 +419,7 @@ function renderAwards(v) {
     else {
       // the list just got shorter: bring the button back into view instead of leaving the reader below it
       const t = $('#awards-toggle');
-      t?.scrollIntoView({ block: 'center' });
+      keepInView(t);
       t?.focus({ preventScroll: true });
     }
   });
@@ -400,7 +436,7 @@ function newAwards(played, add) {
   award(recs.gold, 'Bolsillos llenos', 'Más oro en una partida', recs.gold && `${fmtInt.format(recs.gold.value)} de oro`);
   if (recs.csm) {
     const r = recs.csm;
-    add('Segadora', 'Mejor CS por minuto en una partida', r.p, `${r.value.toFixed(1)} CS/min`, `${r.g.cs} CS · ${game(r)}`, matchHref(r.g.id));
+    add('Segadora', 'Mejor CS por minuto en una partida', r.p, `${dec(r.value)} CS/min`, `${r.g.cs} CS · ${game(r)}`, matchHref(r.g.id));
   }
   award(recs.longest, 'Maratón', 'La partida más larga', recs.longest && `${fmtDur(recs.longest.value)} min`);
   const day = busiestDay(played);
@@ -416,7 +452,6 @@ function newAwards(played, add) {
 // Awards from stats.json (lane, vision, comebacks, tilt, score), once it has loaded. Each one
 // needs a minimum of games, said on the card; ties go to the player with more games.
 const TILT_MIN = 3; // games played right after a loss
-const dec1 = x => x.toFixed(1).replace('.', ',');
 export function statsAwards(stats, players) {
   if (!stats?.players) return [];
   const out = [];
@@ -438,7 +473,7 @@ export function statsAwards(stats, players) {
   }
   const blind = pick(elig, r => (r.g.vpm == null ? null : -r.g.vpm));
   if (blind) out.push({ title: 'El más ciego', desc: `Menos visión por minuto (mín. ${MIN_GAMES} partidas)`, p: blind.p,
-    value: `${blind.g.vpm.toFixed(2).replace('.', ',')} /min`, extra: `${dec1(blind.g.wardsPlaced ?? 0)} wards y ${dec1(blind.g.controlWards ?? 0)} de control por partida` });
+    value: `${dec(blind.g.vpm, 2)} /min`, extra: `${dec(blind.g.wardsPlaced ?? 0)} wards y ${dec(blind.g.controlWards ?? 0)} de control por partida` });
   const back = pick(elig, r => r.g.comebacks || null);
   if (back) out.push({ title: 'El que más remonta', desc: `Más victorias yendo su equipo 1.000 de oro por detrás al minuto 15 (mín. ${MIN_GAMES} partidas)`, p: back.p,
     value: `${back.g.comebacks} ${back.g.comebacks === 1 ? 'remontada' : 'remontadas'}`, extra: `En ${games(back.g.games)}`,
@@ -454,7 +489,7 @@ export function statsAwards(stats, players) {
   if (best) {
     const tied = tiedWith(elig, r => r.g.score, best);
     out.push({ title: 'Mejor nota media', desc: `Nota de partida de 0 a 10, de media (mín. ${MIN_GAMES} partidas)`, p: best.p,
-      value: dec1(best.g.score), extra: `${games(best.g.games)} · MVP ${best.g.mvp} · ACE ${best.g.ace}${tied.length ? ` · empata con ${tied.join(', ')} (gana quien tiene más partidas)` : ''}`,
+      value: dec(best.g.score), extra: `${games(best.g.games)} · MVP ${best.g.mvp} · ACE ${best.g.ace}${tied.length ? ` · empata con ${tied.join(', ')} (gana quien tiene más partidas)` : ''}`,
       href: '#/nota', link: 'Cómo se calcula' });
   }
   return out;
@@ -466,7 +501,7 @@ function renderH2H(v) {
   const block = $('#h2h-block');
   block.hidden = !pairs.length;
   if (!pairs.length) return;
-  $('#h2h').innerHTML = pairs.map(r => {
+  paint($('#h2h'), pairs.map(r => {
     const rows = [];
     if (r.vs.games) {
       rows.push(`<div class="h2h-row"><span class="sub-h">En contra</span><span class="h2h-score"><b class="${r.vs.aWins > r.vs.bWins ? 'up' : ''}">${r.vs.aWins}</b>–<b class="${r.vs.bWins > r.vs.aWins ? 'up' : ''}">${r.vs.bWins}</b></span><small>${r.vs.games} ${r.vs.games === 1 ? 'partida' : 'partidas'}</small></div>`);
@@ -481,7 +516,14 @@ function renderH2H(v) {
       <div class="h2h-who"><span class="award-win">${playerLink(r.a, avatar(r.a, 'sm'), 'av-link')}${playerLink(r.a, null, 'award-who')}</span><span class="muted">y</span><span class="award-win">${playerLink(r.b, avatar(r.b, 'sm'), 'av-link')}${playerLink(r.b, null, 'award-who')}</span></div>
       ${rows.join('')}${last}<a class="award-link" href="${esc(matchHref(m.id))}">Ver la última partida</a>
     </article>`;
-  }).join('');
+  }).join(''));
+}
+
+// A «see more / see less» button that just shortened its list: if it went off screen, bring it back.
+function keepInView(el) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > innerHeight) el.scrollIntoView({ block: 'center' });
 }
 
 /* ---------- el parte ---------- */
@@ -501,16 +543,23 @@ function renderNews(v) {
   const seen = new Map();
   const items = all.filter(h => { const n = (seen.get(h.kind) || 0) + 1; seen.set(h.kind, n); return n <= 2; });
   if (!items.length) {
-    list.innerHTML = '<li class="news-empty"><p class="empty">Nada nuevo en las últimas 24 horas. Alguien tendrá que jugar.</p></li>';
+    paint(list, '<li class="news-empty"><p class="empty">Nada nuevo en las últimas 24 horas. Alguien tendrá que jugar.</p></li>');
     $('#news-more').hidden = true;
     return;
   }
   const shown = newsOpen ? items : items.slice(0, NEWS_SHOWN);
-  list.innerHTML = shown.map((h, i) => `<li class="news-item${i === 0 ? ' lead' : ''}"><a href="${esc(h.href)}"><span class="news-emoji" aria-hidden="true">${h.emoji}</span><span>${h.html}</span></a></li>`).join('');
+  paint(list, shown.map((h, i) => `<li class="news-item${i === 0 ? ' lead' : ''}"><a href="${esc(h.href)}"><span class="news-emoji" aria-hidden="true">${h.emoji}</span><span>${h.html}</span></a></li>`).join(''));
   const more = $('#news-more');
   more.hidden = items.length <= NEWS_SHOWN;
-  more.innerHTML = `<button type="button" class="btn-link" id="news-toggle">${newsOpen ? 'Ver menos' : `Ver los ${items.length} titulares`}</button>`;
-  more.querySelector('#news-toggle').onclick = () => { newsOpen = !newsOpen; renderNews(v); };
+  paint(more, `<button type="button" class="btn-link" id="news-toggle" aria-expanded="${newsOpen}" aria-controls="news">${newsOpen ? 'Ver menos titulares' : `Ver los ${items.length} titulares`}</button>`);
+  more.querySelector('#news-toggle').onclick = () => {
+    newsOpen = !newsOpen;
+    renderNews(store.view || v);
+    // the button is drawn again: keep the focus on it, and after closing bring it back into view
+    const t = $('#news-toggle');
+    if (!newsOpen) keepInView(t);
+    t?.focus({ preventScroll: true });
+  };
 }
 
 /* ---------- fichas: accesos rápidos ---------- */
@@ -533,7 +582,7 @@ function rolesHtml(p) {
   if (!p.games.length) return '';
   const rows = roleStats(p.games.map(g => (POS_ES[g.position] ? g : { ...g, position: '' })));
   return `<div><p class="sub-h">Roles</p><div class="roles">${rows.map(r =>
-    `<div class="role" title="${esc(`${POS_ES[r.position] || 'Otro'}: ${r.games} partidas, ${r.wins}V ${r.games - r.wins}D, KDA ${r.kda.toFixed(2)}${r.gpm != null ? `, ${Math.round(r.gpm)} oro/min` : ''}`)}"><span>${roleLink(r.position, p.key)}</span><i><span style="width:${(r.games / p.games.length) * 100}%;--c:${p.color}"></span></i><em>${r.games}</em><em>${pct(r.wr)}</em><em>${r.kda.toFixed(1)} KDA</em></div>`).join('')}</div></div>`;
+    `<div class="role" title="${esc(`${POS_ES[r.position] || 'Otro'}: ${r.games} partidas, ${r.wins}V ${r.games - r.wins}D, KDA ${dec(r.kda, 2)}${r.gpm != null ? `, ${Math.round(r.gpm)} oro/min` : ''}`)}"><span>${roleLink(r.position, p.key)}</span><i><span style="width:${(r.games / p.games.length) * 100}%;--c:${p.color}"></span></i><em>${r.games}</em><em>${pct(r.wr)}</em><em>${dec(r.kda)} KDA</em></div>`).join('')}</div></div>`;
 }
 
 export function playerCard(p) {
@@ -542,9 +591,9 @@ export function playerCard(p) {
   const stats = [
     ['Partidas', p.games.length],
     ['Winrate', p.wr != null ? pct(p.wr) : '—'],
-    ['KDA', p.kda != null ? p.kda.toFixed(2) : '—'],
-    ['CS/min', p.csm != null ? p.csm.toFixed(1) : '—'],
-    ['Visión/min', p.vpm != null ? p.vpm.toFixed(2) : '—'],
+    ['KDA', p.kda != null ? dec(p.kda, 2) : '—'],
+    ['CS/min', p.csm != null ? dec(p.csm) : '—'],
+    ['Visión/min', p.vpm != null ? dec(p.vpm, 2) : '—'],
     ['Daño/min', p.dpm != null ? Math.round(p.dpm) : '—'],
   ];
   const gpm = perMinute(p.games, 'gold');
@@ -554,7 +603,7 @@ export function playerCard(p) {
   const today = store.view ? lpSince(p, madridMidnight(Date.now()), store.view.start) : null;
   if (today) stats.push(['LP hoy', `${today.est ? '≈' : ''}${sign(today.lp)}`]);
   const champs = champStats(p.games).slice(0, 4).map(c =>
-    `<div class="champ-row">${champImg(c.champion, '')}<b>${champLink(c.champion, p.key)}</b><span>${c.games} p.</span><span>${pct(c.wins / c.games)}</span><span>${((c.k + c.a) / Math.max(1, c.d)).toFixed(1)} KDA</span></div>`).join('');
+    `<div class="champ-row">${champImg(c.champion, '')}<b>${champLink(c.champion, p.key)}</b><span>${c.games} p.</span><span>${pct(c.wins / c.games)}</span><span>${dec((c.k + c.a) / Math.max(1, c.d))} KDA</span></div>`).join('');
   return `<article class="pcard">
     <div class="pcard-rank">${r ? `<span class="tier-badge ${tierClass(r.tier)}">${esc(rankName(r))}</span><span>${r.lp} LP</span>` : '<span>Sin clasificar</span>'}${season ? `<span>${esc(season)}</span>` : ''}</div>
     ${p.error ? `<p class="err">${esc(p.error)}</p>` : ''}
@@ -567,16 +616,19 @@ export function playerCard(p) {
 /* ---------- page ---------- */
 function update(root) {
   const v = store.view;
+  // only the climb shows while there is nothing to show (loading, error, no players): no empty headings
+  const blocks = root.querySelectorAll('.block:not(#live-games)');
   if (!v) {
+    blocks.forEach((el, i) => { if (i > 0) el.hidden = true; });
     if (store.error) {
-      $('#race').innerHTML = `<p class="empty">No se pudo leer data/${dataFile()}.json (${esc(store.error.message)}). Si abres el archivo directamente desde el disco, sirve la carpeta docs con un servidor local.</p>`;
+      paint($('#race'), `<p class="empty">No se pudo leer data/${dataFile()}.json (${esc(store.error.message)}). Si abres el archivo directamente desde el disco, sirve la carpeta docs con un servidor local.</p>`);
     }
     return;
   }
   const empty = !v.players.length;
-  root.querySelectorAll('.block:not(#live-games)').forEach((el, i) => { if (i > 0) el.hidden = empty; });
+  blocks.forEach((el, i) => { if (i > 0) el.hidden = empty; });
   if (empty) {
-    $('#race').innerHTML = '<p class="empty">Aún no hay datos. Añade los Riot ID en <code>config.json</code> y espera a la primera actualización (cada 20 minutos, o cada pocos si alguien juega) o lánzala a mano desde la pestaña Actions de GitHub. <a href="?demo">Ver cómo queda con datos de ejemplo</a></p>';
+    paint($('#race'), '<p class="empty">Aún no hay datos. Añade los Riot ID en <code>config.json</code> y espera a la primera actualización (cada 20 minutos, o cada pocos si alguien juega) o lánzala a mano desde la pestaña Actions de GitHub. <a href="?demo">Ver cómo queda con datos de ejemplo</a></p>');
     return;
   }
   loadStats().then(s => {
@@ -613,13 +665,13 @@ function renderLabels(v) {
   const got = statsData ? assignLabels(labelPlayers(statsData)) : [];
   block.hidden = !got.length;
   if (!got.length) return;
-  box.innerHTML = v.order.map(p => {
+  paint(box, v.order.map(p => {
     const k = String(p.key || '').toLowerCase();
     const mine = got.filter(g => g.key === k);
     if (!mine.length) return '';
     return `<div class="hl-row" style="--c:${p.color}">${playerLink(p, `${avatar(p)}<b>${esc(p.name)}</b>`, 'hl-who')}
       <ul>${mine.map(g => `<li><a href="#/comparar?etiqueta=${esc(g.label.id)}" title="${esc(g.label.why(g.value))}"><span aria-hidden="true">${g.label.emoji}</span> ${esc(g.label.name)}</a></li>`).join('')}</ul></div>`;
-  }).join('') + '<p class="more"><a class="btn-link" href="#/comparar">Ver todas las etiquetas y la clasificación de cada una</a></p>';
+  }).join('') + '<p class="more"><a class="btn-link" href="#/comparar">Ver todas las etiquetas y la clasificación de cada una</a></p>');
 }
 
 export const homePage = {

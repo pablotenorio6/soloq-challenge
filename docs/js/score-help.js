@@ -30,15 +30,17 @@ const WHY = [
   ['Support', 'No se le pide oro ni farmeo: cuenta sobrevivir, que sus kills sean del equipo, la visión y ayudar. Visión y ayuda no pesan más porque el support casi siempre es el primero de los diez en visión, y con más peso todos los supports sacaban más nota que el resto solo por serlo.'],
 ];
 
+// On a wide screen each row says what it measures in a last column (the list under the table is
+// then hidden); on a narrow one that column goes and the list stays.
 function weightsTable() {
   const roles = Object.keys(WEIGHTS);
   const max = Math.max(...roles.flatMap(r => WEIGHTS[r]));
   return `<div class="table-scroll"><table class="board nota-table">
-    <thead><tr><th>Cuenta</th>${roles.map(r => `<th class="r">${esc(r)}</th>`).join('')}</tr></thead>
+    <thead><tr><th>Cuenta</th>${roles.map(r => `<th class="r">${esc(r)}</th>`).join('')}<th class="nota-what">Qué mide</th></tr></thead>
     <tbody>${METRICS.map(([name, what], i) => `<tr><th scope="row" title="${esc(what)}">${esc(name)}</th>${roles.map(r => {
       const w = WEIGHTS[r][i];
       return `<td class="r">${w ? `<span class="w-cell" style="--w:${(w / max).toFixed(2)}">${w}%</span>` : '<span class="muted">–</span>'}</td>`;
-    }).join('')}</tr>`).join('')}</tbody>
+    }).join('')}<td class="nota-what">${esc(what)}</td></tr>`).join('')}</tbody>
   </table></div>`;
 }
 

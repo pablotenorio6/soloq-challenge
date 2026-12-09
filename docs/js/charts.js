@@ -103,7 +103,7 @@ export function lineChart(box, opts) {
     out.push(`<line class="g-cursor" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" visibility="hidden"/>`);
     out.push(`<line class="g-guide" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" visibility="hidden"/>`);
     out.push(`<rect class="g-hover" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>`);
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(opts.label || '')}">${out.join('')}</svg><div class="tip" hidden></div>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" tabindex="0" aria-label="${esc(`${opts.label || 'Gráfica'}. Flechas izquierda y derecha para recorrerla${opts.onPick ? ', Intro para ver esas partidas' : ''}.`)}">${out.join('')}</svg><div class="tip" hidden></div>`;
     wire();
     if (cursorX != null) setCursor(cursorX);
   }
@@ -111,15 +111,22 @@ export function lineChart(box, opts) {
   function wire() {
     const svg = box.querySelector('svg'), tip = box.querySelector('.tip'), guide = svg.querySelector('.g-guide');
     const xsAll = [...new Set(opts.series.flatMap(s => s.points.map(p => p[0])))].sort((a, b) => a - b);
-    const hide = () => { tip.hidden = true; guide.setAttribute('visibility', 'hidden'); };
+    const hide = () => { tip.hidden = true; guide.setAttribute('visibility', 'hidden'); shown = null; };
+    let shown = null; // the x value the tooltip is on, shared by pointer and keyboard
     const move = e => {
-      const { W, m, X, x0, x1 } = geo;
+      const { W, m, x0, x1 } = geo;
       const r = svg.getBoundingClientRect();
       const px = (e.clientX - r.left) * (W / r.width);
       if (px < m.l - 6 || px > W - m.r + 6) { hide(); return; }
       const xv = x0 + ((px - m.l) / (W - m.l - m.r)) * (x1 - x0);
       let near = xsAll[0];
       for (const x of xsAll) if (Math.abs(x - xv) < Math.abs(near - xv)) near = x;
+      showAt(near);
+    };
+    const showAt = near => {
+      const { W, X } = geo;
+      const r = svg.getBoundingClientRect();
+      shown = near;
       const gx = X(near);
       guide.setAttribute('x1', gx); guide.setAttribute('x2', gx); guide.setAttribute('visibility', 'visible');
       const rows = opts.series.map(s => ({ s, y: valueAt(s.points, near) })).filter(rw => rw.y != null);
@@ -131,6 +138,22 @@ export function lineChart(box, opts) {
       const left = (gx / W) * r.width, tw = tip.offsetWidth;
       tip.style.left = `${left + 14 + tw > r.width ? Math.max(0, left - 14 - tw) : left + 14}px`;
     };
+    // Keyboard: the chart is focusable; arrows walk the points, Home/End jump, Enter picks, Escape hides.
+    svg.addEventListener('keydown', e => {
+      if (!xsAll.length) return;
+      const i = shown == null ? -1 : xsAll.indexOf(shown);
+      let next = null;
+      if (e.key === 'ArrowRight') next = xsAll[Math.min(xsAll.length - 1, i + 1)];
+      else if (e.key === 'ArrowLeft') next = xsAll[i < 0 ? xsAll.length - 1 : Math.max(0, i - 1)];
+      else if (e.key === 'Home') next = xsAll[0];
+      else if (e.key === 'End') next = xsAll[xsAll.length - 1];
+      else if (e.key === 'Escape') { hide(); return; }
+      else if (e.key === 'Enter' && opts.onPick && shown != null) { e.preventDefault(); opts.onPick(shown); return; }
+      if (next == null) return;
+      e.preventDefault();
+      showAt(next);
+    });
+    svg.addEventListener('blur', () => hide());
     svg.addEventListener('pointermove', move);
     svg.addEventListener('pointerdown', move);
     // A finger "leaves" the moment it lifts, which used to hide the tooltip the tap had just opened:

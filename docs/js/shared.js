@@ -65,7 +65,9 @@ export const roleHref = (role, key = '') => historyHref({ jugador: key, rol: rol
 // <a> to a player's page, in their colour; inner is already-escaped HTML (defaults to the name).
 export function playerLink(p, inner = null, cls = '') {
   if (!p) return inner ?? '';
-  return `<a class="plink${cls ? ` ${cls}` : ''}" href="${playerHref(p)}" style="--c:${p.color}">${inner ?? esc(p.name)}</a>`;
+  // An avatar link sits next to the name link to the same page: keep it out of the tab order and the reading.
+  const twin = /(av-link|live-av)/.test(cls) ? ' tabindex="-1" aria-hidden="true"' : '';
+  return `<a class="plink${cls ? ` ${cls}` : ''}" href="${playerHref(p)}" style="--c:${p.color}"${twin}>${inner ?? esc(p.name)}</a>`;
 }
 export function champLink(champion, key = '', text = null) {
   if (!champion) return esc(text ?? '');
@@ -131,11 +133,16 @@ export function recompute() {
 /* ---------- imágenes de Data Dragon ---------- */
 // Champion names and icons live in ddragon.js; re-exported here for the existing pages.
 export { champName, champImg };
+// Riot's starter profile icons (ids 0-29, the grey helmet most accounts keep) read as a broken image
+// at 54-90 px: those players, and anyone without an icon, get a monogram, their initial on their colour.
+const STARTER_ICON_MAX = 29;
 export function avatar(p, cls = '', style = '') {
-  const initials = esc((p.name || '?').trim().slice(0, 2).toUpperCase());
-  const url = profileIconUrl(p.profileIconId);
-  const img = url ? `<img src="${url}" alt="" loading="lazy">` : '';
-  return `<span class="avatar ${cls}" style="--c:${p.color};${style}">${initials}${img}</span>`;
+  const name = (p.name || '?').trim() || '?';
+  const id = Number(p.profileIconId);
+  const url = p.profileIconId != null && Number.isFinite(id) && id > STARTER_ICON_MAX ? profileIconUrl(id) : '';
+  if (!url) return `<span class="avatar mono ${cls}" style="--c:${p.color};${style}">${esc([...name][0].toUpperCase())}</span>`;
+  // under the icon, the initials stay as the fallback of an image that fails to load
+  return `<span class="avatar ${cls}" style="--c:${p.color};${style}">${esc(name.slice(0, 2).toUpperCase())}<img src="${url}" alt="" loading="lazy"></span>`;
 }
 document.addEventListener('error', e => {
   if (e.target instanceof HTMLImageElement) e.target.classList.add('broken');

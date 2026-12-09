@@ -2,6 +2,8 @@
 // data loading and the hash router. Each page lives in its own module under js/.
 import { $, esc, fmtDate, fmtDateTime, ago, store, subscribe, load, recompute, DEMO, refreshMs } from './js/shared.js';
 import { startRouter, refresh } from './js/router.js';
+import { initTheme } from './js/theme.js';
+import './js/motion.js';
 
 /* ---------- cabecera ---------- */
 function renderHeader(v) {
@@ -83,6 +85,7 @@ function renderChrome() {
 }
 
 /* ---------- boot ---------- */
+initTheme();
 subscribe(() => { renderChrome(); refresh(); });
 startRouter($('#main'));
 load(true);

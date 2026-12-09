@@ -32,7 +32,12 @@ const SORTS = {
   corta: { label: 'Más cortas', row: r => -r.duration },
 };
 const MULTI = { 2: 'Doble', 3: 'Triple', 4: 'Cuádruple', 5: 'PENTA' };
-const isDay = x => /^\d{4}-\d{2}-\d{2}$/.test(x || '');
+// a real calendar day (a hand-typed 2026-13-01 or 2026-02-31 is not one)
+const isDay = x => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(x || '')) return false;
+  const t = Date.parse(`${x}T12:00:00Z`);
+  return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === x;
+};
 const fmtDay = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short', timeZone: TZ });
 const fmtHour = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
 const fmtDayEs = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: TZ });
@@ -238,34 +243,48 @@ function entryHtml(row, e, dim) {
     e.fb ? '<span class="flag">Primera sangre</span>' : '',
     e.solo ? `<span class="flag">${e.solo} solo kill${e.solo === 1 ? '' : 's'}</span>` : '',
   ].join('');
-  const items = (e.items || []).length ? `<span class="ment-items">${e.items.slice(0, 6).map(id => itemImg(id, 'ico')).join('')}</span>` : '';
+  // the six item slots as the in-game inventory (three by two), empty slots included
+  const slots = [...(e.items || []).slice(0, 6), 0, 0, 0, 0, 0, 0].slice(0, 6);
+  const items = `<span class="ment-inv hide-sm" aria-label="Objetos">${(e.items || []).length ? slots.map(id => itemImg(id, 'ico')).join('') : ''}</span>`;
   const team = row.kills ? row.kills[String(e.team)] : null;
-  const gd = e.gd15 != null ? `<span class="${e.gd15 >= 0 ? 'up' : 'down'}">${e.gd15 >= 0 ? '+' : ''}${(e.gd15 / 1000).toFixed(1).replace('.', ',')}k al 15</span>` : '';
-  const extra = e.kp != null || e.damage ? `<span class="ment-more">${e.kp != null ? `<span title="Participación en kills">${Math.round(e.kp * 100)}% KP${team != null ? ` de ${team}` : ''}</span>` : ''}
-      <span title="Daño a campeones${e.share != null ? ` (${Math.round(e.share * 100)}% de su equipo)` : ''}">${(e.damage / 1000).toFixed(1).replace('.', ',')}k daño${e.share != null ? ` · ${Math.round(e.share * 100)}%` : ''}</span>
-      <span title="Oro ganado">${(e.gold / 1000).toFixed(1).replace('.', ',')}k oro</span>${gd}${e.vision != null ? `<span title="Puntuación de visión">${e.vision} visión</span>` : ''}${e.pings != null ? `<span title="Pings que hizo en la partida; «?» = enemigo desaparecido">📣 ${e.pings} pings${e.q ? ` · ${e.q} «?»` : ''}</span>` : ''}</span>` : '';
+  const k1 = n => (n / 1000).toFixed(1).replace('.', ',');
+  // the small print: what the three figures on the right do not already say
+  const more = [
+    e.kp != null ? `<span title="Participación en kills">${Math.round(e.kp * 100)}% KP${team != null ? ` de ${team}` : ''}</span>` : '',
+    e.gold ? `<span title="Oro ganado">${k1(e.gold)}k oro</span>` : '',
+    e.gd15 != null ? `<span class="${e.gd15 >= 0 ? 'up' : 'down'}" title="Oro contra su rival de línea al minuto 15">${e.gd15 >= 0 ? '+' : '−'}${k1(Math.abs(e.gd15))}k al 15</span>` : '',
+    e.vision != null ? `<span title="Puntuación de visión">${e.vision} visión</span>` : '',
+    e.pings != null ? `<span title="Pings que hizo en la partida; «?» = enemigo desaparecido">📣 ${e.pings} pings${e.q ? ` · ${e.q} «?»` : ''}</span>` : '',
+  ].filter(Boolean).join('');
+  const extra = more ? `<span class="ment-more">${more}</span>` : '';
+  const dmg = e.damage != null
+    ? `<div class="ment-fig hide-sm" title="Daño a campeones${e.share != null ? ` (${Math.round(e.share * 100)}% de su equipo)` : ''}"><b>${k1(e.damage)}k</b><small>daño${e.share != null ? ` · ${Math.round(e.share * 100)}%` : ''}</small></div>`
+    : '<div class="ment-fig hide-sm"><b class="muted">—</b><small>daño</small></div>';
   const score = e.score != null ? `<a class="score score-link" href="#/nota" title="Nota de la partida (0-10): cómo se calcula">${dec(e.score)}</a>` : '<span class="score muted">—</span>';
   return `<div class="ment ${cls}${dim ? ' dim' : ''}">
-    <span class="game-stripe"></span>
+    <span class="ment-res" title="${resTxt}"><b aria-hidden="true">${resTxt[0]}</b><span class="sr-only">${resTxt}</span></span>
     ${champImg(e.champion, 'champ')}
     <div class="game-main">
-      <span class="game-line">${p ? playerLink(p, null, 'strong') : `<b>${esc(e.key)}</b>`} · ${champLink(e.champion, e.key)}${mates}</span>
-      <span class="game-sub"><span class="res">${resTxt}</span> · ${roleLink(e.role, e.key)}${vs}${flags}</span>
-      ${items}${extra}
+      <span class="game-line">${p ? playerLink(p, null, 'strong') : `<b>${esc(e.key)}</b>`} <span class="ment-champ">${champLink(e.champion, e.key)}</span>${mates}</span>
+      <span class="game-sub">${roleLink(e.role, e.key)}${vs}${flags}</span>
+      ${extra}
     </div>
-    <div class="game-stat">${e.k}/${e.d}/${e.a}<small>${dec(kda)} KDA</small></div>
-    <div class="game-stat hide-sm">${e.cs} CS<small>${mins ? dec(e.cs / mins) : '0'}/min</small></div>
+    ${items}
+    <div class="ment-fig"><b>${e.k}/${e.d}/${e.a}</b><small>${dec(kda)} KDA</small></div>
+    ${dmg}
+    <div class="ment-fig hide-sm"><b>${e.cs}</b><small>CS · ${mins ? dec(e.cs / mins) : '0'}/min</small></div>
     <div class="ment-score">${score}${tag}</div>
   </div>`;
 }
 
-function rowHtml(row, active) {
+// byDay: the list runs under day strips, so a row does not repeat its date.
+function rowHtml(row, active, byDay = false) {
   const ents = row.entries.map(e => entryHtml(row, e, active && !entryMatches(e, filters))).join('');
   const mins = Math.floor(row.duration / 60), secs = String(row.duration % 60).padStart(2, '0');
-  const score = row.kills ? `<span class="muted mrow-kills" title="Kills de cada equipo">${row.kills['100'] ?? 0} – ${row.kills['200'] ?? 0} kills</span>` : '';
+  const kills = row.kills ? `<span class="mrow-kills" title="Kills de cada equipo">${row.kills['100'] ?? 0}–${row.kills['200'] ?? 0} kills</span>` : '';
   return `<li class="mrow linked">
     <a class="cover" href="${esc(matchHref(row.id))}" aria-label="Ver partida del ${esc(`${fmtDay.format(row.end)}, ${fmtHour.format(row.end)}`)}"></a>
-    <div class="mrow-when"><b>${esc(fmtDay.format(row.end))}</b><span>${esc(fmtHour.format(row.end))}</span><span class="muted">${mins}:${secs}</span>${score}<span class="muted mrow-ago">${esc(ago(row.end))}</span></div>
+    <div class="mrow-when"><span class="mrow-hour">${esc(fmtHour.format(row.end))}</span>${byDay ? '' : `<span class="mrow-day">${esc(fmtDay.format(row.end))}</span>`}<span class="mrow-dur" title="Duración">${mins}:${secs} min</span>${kills}<span class="mrow-ago">${esc(ago(row.end))}</span></div>
     <div class="mrow-ents">${ents}</div>
   </li>`;
 }
@@ -294,7 +313,7 @@ function listHtml(rows, all, active, byDay) {
       const label = d === today ? 'Hoy' : d === yesterday ? 'Ayer' : fmtDayLong.format(r.end);
       head = `<li class="mday"><b>${esc(label)}</b><span>${x.n} ${x.n === 1 ? 'partida' : 'partidas'} · <span class="up">${x.w}V</span> <span class="down">${x.l}D</span></span></li>`;
     }
-    return head + rowHtml(r, active);
+    return head + rowHtml(r, active, true);
   }).join('');
 }
 
@@ -324,7 +343,7 @@ function render(root, data) {
   const losses = played.length - wins;
   const sum = f => played.reduce((s, e) => s + (f(e) || 0), 0);
   const scored = played.filter(e => e.score != null);
-  const summary = `${list.length} ${list.length === 1 ? 'partida' : 'partidas'}${hits.length ? ` · ${wins}V ${losses}D${wins + losses ? ` (${Math.round(wins / (wins + losses) * 100)}%)` : ''}` : ''}`
+  const summary = `${list.length} ${list.length === 1 ? 'partida' : 'partidas'}${played.length ? ` · ${wins}V ${losses}D (${Math.round(wins / played.length * 100)}%)` : ''}`
     + (played.length ? ` · KDA ${dec((sum(e => e.k) + sum(e => e.a)) / Math.max(1, sum(e => e.d)))}` : '')
     + (scored.length ? ` · nota media ${dec(scored.reduce((s, e) => s + e.score, 0) / scored.length)}` : '');
   const body = !rows.length ? '<p class="empty">Aún no hay partidas del reto guardadas.</p>'
@@ -400,9 +419,13 @@ function update(root) {
   loadStats().then(data => {
     // don't repaint if the user already left the page
     if (root.dataset.route !== 'partidas') return;
-    // Repaint only when something visible changed (new games, champion names, player list), so the
-    // minute-by-minute refresh doesn't close an open dropdown or drop keyboard focus.
-    const key = `${data.rows?.length}|${data.rows?.[0]?.id}|${store.ddVersion}|${champName('LeeSin')}|${store.view.players.length}|${itemsReady}`;
+    // First paint once champion and item names are in, or DD_WAIT_MS after opening the page if Data
+    // Dragon is slow or hangs: painting before and again after cut the entry choreography short and
+    // showed internal names, but a hung request must not leave the page loading for ever.
+    if (!ddReady && !ddWaited && store.ddVersion) return;
+    // Repaint only when something visible changed (new games, champion and item names, player list),
+    // so the minute-by-minute refresh doesn't close an open dropdown or drop keyboard focus.
+    const key = `${data.rows?.length}|${data.rows?.[0]?.id}|${store.ddVersion}|${ddReady}|${champName('LeeSin')}|${store.view.players.length}`;
     if (key === lastKey) return;
     const scrolled = window.scrollY;
     const again = lastKey !== '';
@@ -417,8 +440,12 @@ function update(root) {
   });
 }
 
-// Item names (tooltips) come from Data Dragon: load them once, then repaint.
-let itemsReady = false;
+// Champion and item names (tooltips) come from Data Dragon, at the version state.json fixes
+// (asked before state.json arrives, Data Dragon would settle on its newest version instead).
+let ddReady = false;
+let ddWaited = false; // DD_WAIT_MS have passed since this visit opened: paint without the names
+let ddTimer = 0;
+export const DD_WAIT_MS = 1500;
 
 export const matchesPage = {
   title: 'Partidas',
@@ -429,8 +456,11 @@ export const matchesPage = {
     shown = Math.max(PAGE, Number(history.state?.shown) || PAGE);
     root.innerHTML = SHELL;
     lastKey = ''; liveHtml = ''; daysSig = '';
+    ddWaited = false;
+    clearTimeout(ddTimer);
+    if (!ddReady) ddTimer = setTimeout(() => { ddWaited = true; if (root.dataset.route === 'partidas') update(root); }, DD_WAIT_MS);
     update(root);
-    if (!itemsReady) loadSets('item').then(() => { itemsReady = true; if (root.dataset.route === 'partidas') update(root); }).catch(() => {});
+    if (!ddReady) stateReady().then(() => loadSets('champion', 'item')).then(() => { ddReady = true; if (root.dataset.route === 'partidas') update(root); });
   },
   update,
 };

@@ -66,12 +66,13 @@ const maxLossesInADay = rows => {
   for (const r of rows) if (!r.win) { const d = madridDay(r.start); n.set(d, (n.get(d) || 0) + 1); }
   return n.size ? Math.max(...n.values()) : 0;
 };
+const comma = (v, n) => v.toFixed(n).replace('.', ',');
 export const METRICS = {
   lp: { value: p => p.delta, fmt: v => `${sign(v)} LP` },
   games: { value: p => p.games?.length ?? null, fmt: v => `${v} partidas` },
-  kda: { value: p => (p.games?.length ? p.kda : null), fmt: v => `KDA ${v.toFixed(2)}` },
+  kda: { value: p => (p.games?.length ? p.kda : null), fmt: v => `KDA ${comma(v, 2)}` },
   dpm: { value: p => p.dpm ?? null, fmt: v => `${Math.round(v)} daño/min` },
-  cspm: { value: p => p.csm ?? null, fmt: v => `${v.toFixed(1)} CS/min` },
+  cspm: { value: p => p.csm ?? null, fmt: v => `${comma(v, 1)} CS/min` },
   mvp: { value: (p, ctx) => statOf(ctx, p, 'mvp'), fmt: v => `${v} MVP` },
   tilt: { value: p => (p.games?.length ? p.streak?.bestL ?? 0 : null), fmt: v => `${v} derrotas seguidas` },
   climb: { value: (p, ctx) => ctx.climb?.get(String(p.key || '').toLowerCase()) ?? null, fmt: v => `${sign(v)} puestos` },
@@ -80,7 +81,7 @@ export const METRICS = {
   fewGames: { value: p => (p.games ? -p.games.length : null), fmt: v => `${-v} partidas` },
   maxDeaths: { value: (p, ctx) => { const r = rowsOf(ctx, p); return r?.length ? Math.max(...r.map(x => x.d || 0)) : null; }, fmt: v => `${v} muertes en una partida` },
   lossDay: { value: (p, ctx) => { const r = rowsOf(ctx, p); return r?.length ? maxLossesInADay(r) : null; }, fmt: v => `${v} derrotas en un día` },
-  worstGame: { value: (p, ctx) => { const r = rowsOf(ctx, p)?.filter(x => x.score != null); return r?.length ? -Math.min(...r.map(x => x.score)) : null; }, fmt: v => `nota ${(-v).toFixed(1).replace('.', ',')}` },
+  worstGame: { value: (p, ctx) => { const r = rowsOf(ctx, p)?.filter(x => x.score != null); return r?.length ? -Math.min(...r.map(x => x.score)) : null; }, fmt: v => `nota ${comma(-v, 1)}` },
 };
 // Revelation and flop need someone to actually move: nobody scores while the best value is 0.
 const NEEDS_POSITIVE = new Set(['climb', 'fall']);
@@ -142,6 +143,36 @@ function nameLink(players, key) {
   return viewPlayer(key) ? `<a class="plink plain" href="#/jugador/${encodeURIComponent(String(key).toLowerCase())}">${name}</a>` : name;
 }
 function keyOf(players, name) { return players.find(p => p.name === name)?.key || null; }
+// The players as chips: in standings order (like the tower and every other list of the six), each
+// with its index in pickem.json (the fallback colour). Players not in the standings go last.
+function chipOrder(players) {
+  const pos = new Map((store.view?.order || []).map((p, i) => [String(p.key || '').toLowerCase(), i]));
+  return players.map((p, i) => ({ p, i })).sort((a, b) => (pos.get(a.p.key) ?? 99) - (pos.get(b.p.key) ?? 99) || a.i - b.i);
+}
+// The form is drawn once (a repaint would lose the input): when the standings arrive after it,
+// its chips move into standings order. A choice that is not a player keeps its end of the row.
+function sortPills(root, players) {
+  const pos = new Map((store.view?.order || []).map((p, i) => [String(p.key || '').toLowerCase(), i]));
+  if (!pos.size) return;
+  const keyOfPick = v => players.find(p => p.key === v || p.name === v)?.key;
+  root.querySelectorAll('#pk-form .pk-pills:not(.pk-tiers)').forEach(box => {
+    const kids = [...box.children];
+    const rank = (el, i) => { const k = keyOfPick(el.querySelector('input')?.value); return pos.has(k) ? pos.get(k) : i === 0 ? -1 : 999; };
+    const sorted = kids.map((el, i) => [rank(el, i), i, el]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+    if (sorted.some((el, i) => el !== kids[i])) box.append(...sorted);
+  });
+}
+
+// The side column (how to vote, how it scores) is taller than many screens: it sticks by its
+// bottom edge once that is in view, so no part of it is out of reach and the column never empties.
+let sideObs = null;
+function stickSide(root) {
+  sideObs?.disconnect();
+  const side = root.querySelector('.pk-side');
+  if (!side || typeof ResizeObserver !== 'function') return;
+  sideObs = new ResizeObserver(() => side.style.setProperty('--side-h', `${Math.ceil(side.offsetHeight)}px`));
+  sideObs.observe(side);
+}
 function rankLine(key) {
   const p = viewPlayer(key);
   if (!p) return '';
@@ -398,7 +429,7 @@ function renderWaiting(root) {
 }
 
 /* open: the form */
-const pillsHtml = (players, name, extra = '') => `<div class="pk-pills">${extra}${players.map((p, i) => `<label class="pk-pill" style="--c:${colorOf(p.key, i)}">
+const pillsHtml = (players, name, extra = '') => `<div class="pk-pills">${extra}${chipOrder(players).map(({ p, i }) => `<label class="pk-pill" style="--c:${colorOf(p.key, i)}">
     <input type="radio" name="${esc(name)}" value="${esc(p.key)}"><span>${esc(p.name)}</span></label>`).join('')}</div>`;
 
 function spicyHtml(players, cats, spicy) {
@@ -411,7 +442,7 @@ function spicyHtml(players, cats, spicy) {
           ${pillsHtml(players, `sp-${c.id}`)}</div>`).join('')}
         <div class="pk-cat" role="radiogroup" aria-label="Liga del ganador">
           <p class="pk-cat-label">👑 ¿A qué liga llega el ganador?<small>El rango de quien acabe primero el 8 de enero. ${POINTS.tier} puntos.</small></p>
-          <div class="pk-pills pk-tiers">${WINNER_TIERS.map(t => `<label class="pk-pill" style="--c:var(--accent)">
+          <div class="pk-pills pk-tiers">${WINNER_TIERS.map(t => `<label class="pk-pill pk-pill-plain">
             <input type="radio" name="tier" value="${t}"><span>${esc(WINNER_TIER_ES[t])}</span></label>`).join('')}</div>
         </div>
       </div>
@@ -419,11 +450,11 @@ function spicyHtml(players, cats, spicy) {
     <fieldset class="pk-set pk-joker">
       <legend>🃏 Comodín</legend>
       <p class="hint">Elige dónde te la juegas: esa categoría puntúa el doble si aciertas y te quita ${POINTS.joker} puntos si fallas.</p>
-      <select id="pk-joker" class="pk-text" aria-label="Comodín">
+      <label class="fl pk-joker-fl"><select id="pk-joker" aria-label="Comodín">
         <option value="">Elige una categoría…</option>
         <optgroup label="Categorías">${cats.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}</optgroup>
         <optgroup label="Picantes">${spicy.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}</optgroup>
-      </select>
+      </select></label>
     </fieldset>`;
 }
 function orderRows(players) {
@@ -476,9 +507,9 @@ function renderOpen(root) {
           <fieldset class="pk-set">
             <legend>Quién apuesta</legend>
             <p class="hint">Tu nombre, tal y como quieres que salga en el destape.</p>
-            <div class="pk-pills">${players.map((p, i) => `<label class="pk-pill" style="--c:${colorOf(p.key, i)}">
+            <div class="pk-pills">${chipOrder(players).map(({ p, i }) => `<label class="pk-pill" style="--c:${colorOf(p.key, i)}">
                 <input type="radio" name="who" value="${esc(p.name)}"><span>${esc(p.name)}</span></label>`).join('')}
-              <label class="pk-pill pk-pill-other" style="--c:var(--muted)">
+              <label class="pk-pill pk-pill-other pk-pill-plain">
                 <input type="radio" name="who" value="${OTHER}"><span>Otro</span></label></div>
             <input id="pk-other" class="pk-text" type="text" maxlength="30" autocomplete="nickname"
               placeholder="Escribe tu nombre" aria-label="Tu nombre" hidden>
@@ -492,16 +523,14 @@ function renderOpen(root) {
           <fieldset class="pk-set">
             <legend>Último</legend>
             <p class="hint">Quién se come el castigo.</p>
-            <div class="pk-pills">${players.map((p, i) => `<label class="pk-pill" style="--c:${colorOf(p.key, i)}">
-                <input type="radio" name="last" value="${esc(p.key)}"><span>${esc(p.name)}</span></label>`).join('')}</div>
+            ${pillsHtml(players, 'last')}
           </fieldset>
           <fieldset class="pk-set">
             <legend>Categorías</legend>
             <p class="hint">Quién de los seis gana cada una al acabar el reto. Un toque en cada fila.</p>
             <div class="pk-cats">${cats.map(c => `<div class="pk-cat" role="radiogroup" aria-label="${esc(c.label)}">
                 <p class="pk-cat-label">${esc(c.label)}${c.hint ? `<small>${esc(c.hint)}</small>` : ''}</p>
-                <div class="pk-pills">${players.map((p, i) => `<label class="pk-pill" style="--c:${colorOf(p.key, i)}">
-                  <input type="radio" name="cat-${esc(c.id)}" value="${esc(p.key)}"><span>${esc(p.name)}</span></label>`).join('')}</div>
+                ${pillsHtml(players, `cat-${c.id}`)}
               </div>`).join('')}</div>
           </fieldset>
           ${spicyHtml(players, cats, spicy)}
@@ -511,7 +540,7 @@ function renderOpen(root) {
             <input id="pk-quote" class="pk-text" type="text" maxlength="${QUOTE_MAX}" autocomplete="off"
               placeholder="Tosta último y le saco 2.000 LP" aria-label="Frase de beef">
             ${spicy.length ? `<p class="hint pk-to-h">¿Para quién va?</p>
-            ${pillsHtml(players, 'quoteTo', `<label class="pk-pill" style="--c:var(--muted)"><input type="radio" name="quoteTo" value="" checked><span>Para todos</span></label>`)}` : ''}
+            ${pillsHtml(players, 'quoteTo', `<label class="pk-pill pk-pill-plain"><input type="radio" name="quoteTo" value="" checked><span>Para todos</span></label>`)}` : ''}
           </fieldset>
           <fieldset class="pk-set pk-send">
             <legend>Enviar</legend>
@@ -536,6 +565,7 @@ function renderOpen(root) {
     ${receivedHtml(model.received || [], players, cats, spicy)}`;
   restoreDraft(root, draft, players, cats, spicy);
   bindForm(root);
+  stickSide(root);
 }
 
 function message(root, text, kind) {
@@ -905,6 +935,7 @@ export const pickemPage = {
         ranking = order;
         list.innerHTML = orderRows(model.data.players || []);
       }
+      sortPills(root, model.data.players || []);
       // Fill the "N.º ahora" subtitles once the standings arrive.
       root.querySelectorAll('.pk-row').forEach(li => {
         const small = li.querySelector('.pk-who small');
@@ -912,5 +943,5 @@ export const pickemPage = {
       });
     }
   },
-  unmount() { gen++; },
+  unmount() { gen++; sideObs?.disconnect(); sideObs = null; },
 };

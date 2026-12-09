@@ -63,6 +63,8 @@ export const pingsSinceText = (stats, shift = 0) => (stats?.pingsSince ? `desde 
 // Every cell of the table opens that player's games in the history, sorted by the stat when the
 // history can sort by it (the rest open the list newest first).
 const ROW_SORT = { pings: 'pings', q: 'interrogaciones', kda: 'kda', kills: 'kills', deaths: 'muertes', dpm: 'dano', goldDiff15: 'oro15', score: 'nota', mvp: 'nota', wr: '', games: '' };
+// What each history order sorts by, for the cell's title (daño/min opens the games by total damage).
+const SORT_ES = { pings: 'pings', interrogaciones: '«?» a su equipo', kda: 'KDA', kills: 'kills', muertes: 'muertes', dano: 'daño', oro15: 'oro al 15 contra su rival', nota: 'nota' };
 const cellHref = (row, key, dates = '') => `#/partidas?jugador=${encodeURIComponent(key)}${ROW_SORT[row.k] ? `&orden=${ROW_SORT[row.k]}` : ''}${dates}`;
 // The history's date filter for a range of the table (Spanish days).
 function rangeQuery(range) {
@@ -318,7 +320,7 @@ function duelHtml(stats) {
       ${champImg(x.ea.champion, 'champ sm', 28)} <b>${esc(champName(x.ea.champion))}</b> ${x.same ? 'con' : 'contra'} ${champImg(x.eb.champion, 'champ sm', 28)} <b>${esc(champName(x.eb.champion))}</b>
       <small>${esc(fmtShort.format(x.r.end + (DEMO ? store.demoShift : 0)))} · ${x.same ? (x.ea.win ? 'ganan juntos' : 'pierden juntos') : `gana ${esc(nameOf(stats, x.ea.win ? st.a : st.b))}`}</small></a></li>`).join('');
   const lead = d.aWins === d.bWins ? 'Empate técnico' : `Gana ${esc(nameOf(stats, d.aWins > d.bWins ? st.a : st.b))}`;
-  return `<div class="duel">
+  return `<div class="duel" style="--ca:${ca};--cb:${cb}">
       <div class="duel-head">
         <div class="duel-side" style="--c:${ca}">${pa ? avatar(pa, 'lg') : ''}${sel('duel-a', st.a)}</div>
         <div class="duel-score"><b>${d.aWins}</b><span>–</span><b>${d.bWins}</b><small>${lead} en estadísticas</small></div>
@@ -415,7 +417,7 @@ function streaksHtml() {
 
 /* ---------- page ---------- */
 const SHARED_STEP = 12;
-const st = { trange: 'todo', sharedShown: SHARED_STEP, picked: null, stats: null, error: null, chart: null, drawn: null, stat: 'dpm', win: '5', range: 'todo', a: null, b: null };
+const st = { panel: 'etiquetas', trange: 'todo', sharedShown: SHARED_STEP, picked: null, stats: null, error: null, chart: null, drawn: null, stat: 'dpm', win: '5', range: 'todo', a: null, b: null };
 // Date range of the chart (Spanish days): [id, label, days back from today or null for all].
 const RANGES = [['todo', 'Todo el reto', null], ['hoy', 'Hoy', 0], ['ayer', 'Ayer', 1], ['3d', '3 días', 2], ['7d', '7 días', 6]];
 function inRange(row, shift, range = st.range) {
@@ -625,7 +627,7 @@ function recordsHtml(stats) {
     }).join('')}</tr>`;
   }).join('');
   return `<div class="table-scroll"><table class="board cmp-table rec-table"><thead><tr><th scope="col"><span class="sr-only">Récord</span></th>${head}</tr></thead><tbody>${body}</tbody></table></div>
-    <p class="hint">La mejor partida de cada uno en cada estadística (con el campeón); en verde, el récord del reto (en rojo si es para avergonzarse). Toca una para abrirla.</p>`;
+    <p class="hint">La mejor partida de cada uno en cada estadística (con el campeón); en amarillo, el récord del reto (en rojo si es para avergonzarse). Toca una para abrirla.</p>`;
 }
 
 // Pure: per-game averages from stats.json rows (what a date range can use), in the shape of
@@ -683,7 +685,7 @@ function tableHtml(stats) {
     const worst = row.better && ranked.length > 1 ? (row.better > 0 ? Math.min(...ranked) : Math.max(...ranked)) : null;
     const cells = vals.map((v, i) => {
       const cls = best === worst || !enough[i] || v == null ? '' : v === best ? ' best' : v === worst ? ' worst' : '';
-      return `<td class="r num${cls}">${v == null ? '—' : `<a class="cmp-cell" href="${esc(cellHref(row, keys[i], rangeQuery(st.trange)))}" title="Ver sus partidas${ROW_SORT[row.k] ? ` ordenadas por ${esc(row.l.toLowerCase())}` : ''}">${esc(row.f(v))}</a>`}</td>`;
+      return `<td class="r num${cls}">${v == null ? '—' : `<a class="cmp-cell" href="${esc(cellHref(row, keys[i], rangeQuery(st.trange)))}" title="Ver sus partidas${ROW_SORT[row.k] ? ` ordenadas por ${esc(SORT_ES[ROW_SORT[row.k]])}` : ''}">${esc(row.f(v))}</a>`}</td>`;
     }).join('');
     const chartable = SERIES.some(s => s.id === row.k);
     const label = chartable ? `<button type="button" class="linkish" data-stat="${row.k}">${esc(row.l)}</button>` : esc(row.l);
@@ -694,7 +696,7 @@ function tableHtml(stats) {
   return `${picker}${ranged && !games ? '<p class="empty">Nadie jugó en esas fechas.</p>' : `<div class="table-scroll"><table class="board cmp-table">
       <thead><tr><th scope="col"><span class="sr-only">Estadística</span></th>${head}</tr></thead>
       <tbody>${body}</tbody></table></div>`}
-    <p class="hint">${ranged ? `Media por partida de ${label === 'Hoy' || label === 'Ayer' ? label.toLowerCase() : `los últimos ${label}`}, con lo que guarda cada fila del historial (las estadísticas que no tiene no salen). En verde el mejor y en rojo el peor de cada fila.` : `Media por partida de todo el reto. En verde el mejor y en rojo el peor de cada fila (solo cuentan quienes tienen ${MIN_GAMES} partidas o más).`} Toca el nombre de una estadística subrayada para verla partida a partida abajo, o una cifra para abrir las partidas de ese jugador ordenadas por ella.</p>`;
+    <p class="hint">${ranged ? `Media por partida de ${label === 'Hoy' || label === 'Ayer' ? label.toLowerCase() : `los últimos ${label}`}, con lo que guarda cada fila del historial (las estadísticas que no tiene no salen). En amarillo el mejor y en rojo el peor de cada fila.` : `Media por partida de todo el reto. En amarillo el mejor y en rojo el peor de cada fila (solo cuentan quienes tienen ${MIN_GAMES} partidas o más).`} Toca el nombre de una estadística subrayada para verla en «Partida a partida», o una cifra para abrir las partidas de ese jugador (ordenadas por esa estadística cuando el historial puede).</p>`;
 }
 
 function chartShell() {
@@ -714,8 +716,10 @@ function renderChart(root) {
   const box = root.querySelector('#cmp-chart');
   if (!box || !st.stats) return;
   if (st.chart) { st.chart.destroy(); st.chart = null; }
+  // drawn when its tab is shown (a hidden box has no width to draw to)
+  if (box.closest('[role="tabpanel"]')?.hidden) return;
   const stat = SERIES.find(s => s.id === st.stat) || SERIES[0];
-  const keys = Object.keys(st.stats.players || {});
+  const keys = keysOf(st.stats); // the standings order, like every table of the page
   const shift0 = DEMO ? store.demoShift : 0;
   const data = seriesOf((st.stats.rows || []).filter(r => inRange(r, shift0)), keys, stat, winOf().n);
   const note = root.querySelector('#cmp-note');
@@ -771,69 +775,126 @@ function render(root, full = true) {
   if (!full && st.drawn === st.stats && st.names === names && root.querySelector('#cmp-chart')) return;
   st.drawn = st.stats;
   st.names = names;
-  const nav = [['cmp-h', 'Etiquetas'], ['cmp-d-h', 'Cara a cara'], ['cmp-p-h', 'Dúos y rivales'], ['cmp-rec-h', 'Récords'], ['cmp-pg-h', 'Pings'], ['cmp-t-h', 'Medias'], ['cmp-c-h', 'Partida a partida'], ['cmp-r-h', 'Roles'], ['cmp-ch-h', 'Campeones'], ['cmp-hr-h', 'Horarios'], ['cmp-s-h', 'Rachas']];
-  root.innerHTML = `<nav class="cmp-nav" aria-label="Secciones de Comparar">${nav.map(([id, l]) => `<a href="#/comparar" data-jump="${id}">${esc(l)}</a>`).join('')}</nav>
-    <section class="block" aria-labelledby="cmp-h">
+  const s = st.stats;
+  const body = {
+    etiquetas: () => labelsHtml(s),
+    'cara-a-cara': () => `<div id="cmp-duel">${duelHtml(s)}</div>`,
+    duos: () => pairsHtml(s),
+    records: () => recordsHtml(s),
+    pings: () => pingsHtml(s),
+    medias: () => `<div id="cmp-table">${tableHtml(s)}</div>`,
+    'partida-a-partida': () => chartShell(),
+    roles: () => rolesTableHtml(s),
+    campeones: () => champsHtml(s),
+    horarios: () => hoursHtml(s),
+    rachas: () => streaksHtml(),
+  };
+  root.innerHTML = `<section class="block cmp-page" aria-labelledby="cmp-h">
       <div class="block-head"><h2 id="cmp-h">Comparar</h2>
         <p class="hint">Los seis frente a frente con todas sus partidas del reto. Para ir sacando el perfil psicológico de cada uno.</p></div>
-      <h3 class="cmp-sub">Etiquetas</h3>
-      ${labelsHtml(st.stats)}
-    </section>
-    <section class="block" aria-labelledby="cmp-d-h">
-      <div class="block-head"><h2 id="cmp-d-h">Cara a cara</h2><p class="hint">Elige a dos: todas las estadísticas una contra otra y las partidas en las que coincidieron.</p></div>
-      <div id="cmp-duel">${duelHtml(st.stats)}</div>
-    </section>
-    <section class="block" aria-labelledby="cmp-p-h">
-      <div class="block-head"><h2 id="cmp-p-h">Dúos y rivales</h2><p class="hint">Cómo les va a cada pareja cuando caen en el mismo equipo y cuando caen en contra.</p></div>
-      ${pairsHtml(st.stats)}
-    </section>
-    <section class="block" aria-labelledby="cmp-rec-h">
-      <div class="block-head"><h2 id="cmp-rec-h">Récords</h2></div>
-      ${recordsHtml(st.stats)}
-    </section>
-    <section class="block" aria-labelledby="cmp-pg-h">
-      <div class="block-head"><h2 id="cmp-pg-h">Pings</h2><p class="hint">Quién echa más «?», quién pide ayuda y quién no abre la boca.</p></div>
-      ${pingsHtml(st.stats)}
-    </section>
-    <section class="block" aria-labelledby="cmp-t-h">
-      <div class="block-head"><h2 id="cmp-t-h">Medias por partida</h2></div>
-      <div id="cmp-table">${tableHtml(st.stats)}</div>
-    </section>
-    <section class="block" aria-labelledby="cmp-c-h">
-      <div class="block-head"><h2 id="cmp-c-h">Partida a partida</h2></div>
-      ${chartShell()}
-    </section>
-    <section class="block" aria-labelledby="cmp-r-h">
-      <div class="block-head"><h2 id="cmp-r-h">Por rol</h2></div>
-      ${rolesTableHtml(st.stats)}
-    </section>
-    <section class="block" aria-labelledby="cmp-ch-h">
-      <div class="block-head"><h2 id="cmp-ch-h">Campeones</h2></div>
-      ${champsHtml(st.stats)}
-    </section>
-    <section class="block" aria-labelledby="cmp-hr-h">
-      <div class="block-head"><h2 id="cmp-hr-h">A qué hora juega cada uno</h2></div>
-      ${hoursHtml(st.stats)}
-    </section>
-    <section class="block" aria-labelledby="cmp-s-h">
-      <div class="block-head"><h2 id="cmp-s-h">Rachas</h2><p class="hint">Victorias y derrotas seguidas en el reto.</p></div>
-      ${streaksHtml()}
+      ${tablistHtml('cmp', 'Secciones de Comparar', SECTIONS, st.panel)}
+      ${SECTIONS.map(x => `<div class="cmp-panel" role="tabpanel" id="cmp-p-${x.id}" aria-labelledby="cmp-t-${x.id}"${x.id === st.panel ? '' : ' hidden'}>
+        ${x.hint ? `<p class="hint cmp-lead">${esc(x.hint)}</p>` : ''}${body[x.id]()}</div>`).join('')}
     </section>`;
   root.querySelectorAll('.duel-sel').forEach(el => el.addEventListener('change', onDuel));
   renderChart(root);
-  // #/comparar?etiqueta=<id>: open the list of every label on that one.
+  // #/comparar?etiqueta=<id>: open the list of every label on that one. Every repaint until the
+  // mount's own load settles applies it again (a repaint rebuilds the closed list).
   if (st.label) {
     const card = root.querySelector(`#lb-${CSS.escape(st.label)}`);
     if (card) {
       card.closest('details').open = true;
       card.classList.add('lb-hit');
       requestAnimationFrame(() => card.scrollIntoView({ block: 'center' }));
-      st.label = null;
     }
   }
 }
 
-const writeQuery = () => history.replaceState(history.state, '', `#/comparar?stat=${st.stat}${st.win !== '5' ? `&media=${st.win}` : ''}${st.range !== 'todo' ? `&fechas=${st.range}` : ''}${st.trange !== 'todo' ? `&tabla=${st.trange}` : ''}${st.a ? `&a=${encodeURIComponent(st.a)}&b=${encodeURIComponent(st.b)}` : ''}`);
+/* ---------- sections as tabs ---------- */
+// One section on screen at a time; the one shown goes in the link (?seccion=<id>).
+export const SECTIONS = [
+  { id: 'etiquetas', l: 'Etiquetas' },
+  { id: 'cara-a-cara', l: 'Cara a cara', hint: 'Elige a dos: todas las estadísticas una contra otra y las partidas en las que coincidieron.' },
+  { id: 'duos', l: 'Dúos y rivales', hint: 'Cómo les va a cada pareja cuando caen en el mismo equipo y cuando caen en contra.' },
+  { id: 'records', l: 'Récords' },
+  { id: 'pings', l: 'Pings', hint: 'Quién echa más «?», quién pide ayuda y quién no abre la boca.' },
+  { id: 'medias', l: 'Medias' },
+  { id: 'partida-a-partida', l: 'Partida a partida' },
+  { id: 'roles', l: 'Roles' },
+  { id: 'campeones', l: 'Campeones' },
+  { id: 'horarios', l: 'Horarios', hint: 'A qué hora juega cada uno.' },
+  { id: 'rachas', l: 'Rachas', hint: 'Victorias y derrotas seguidas en el reto.' },
+];
+
+// A tab strip (role="tablist") over panels whose ids are `${prefix}-p-<id>`; shared with the player page.
+export function tablistHtml(prefix, label, list, current) {
+  return `<div class="cmp-nav" role="tablist" aria-label="${esc(label)}">${list.map(x =>
+    `<button type="button" role="tab" id="${prefix}-t-${x.id}" data-panel="${x.id}" aria-controls="${prefix}-p-${x.id}" aria-selected="${x.id === current}" tabindex="${x.id === current ? 0 : -1}">${esc(x.l)}</button>`).join('')}</div>`;
+}
+
+// Shows one panel of a tab strip and hides the rest. Returns the panel shown (or null). When the
+// strip is stuck to the top (the page was scrolled down), the new panel starts right under it.
+export function showPanel(root, prefix, id) {
+  const panel = root.querySelector(`#${prefix}-p-${CSS.escape(id)}`);
+  if (!panel) return null;
+  const tabs = [...root.querySelectorAll(`[id^="${prefix}-t-"][role="tab"]`)];
+  const from = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+  const to = tabs.findIndex(t => t.dataset.panel === id);
+  tabs.forEach(t => {
+    const on = t.dataset.panel === id;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+  });
+  root.querySelectorAll(`[id^="${prefix}-p-"][role="tabpanel"]`).forEach(p => { p.hidden = p !== panel; });
+  const rail = panel.parentElement.querySelector(':scope > [role="tablist"]');
+  if (rail) {
+    const cs = getComputedStyle(rail);
+    const y = panel.getBoundingClientRect().top + window.scrollY - rail.offsetHeight - (parseFloat(cs.top) || 0) - (parseFloat(cs.marginBottom) || 0);
+    if (window.scrollY > y) window.scrollTo(0, Math.max(0, y));
+    rail.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  }
+  // motion.js plays the panel's entrance
+  panel.dispatchEvent(new CustomEvent('soloq:panel', { bubbles: true, detail: { dir: to < from ? -1 : 1 } }));
+  return panel;
+}
+
+// Arrow keys, Home and End move along a tab strip (and show that tab, like a click).
+export function tabKey(e, pick) {
+  const tab = e.target.closest?.('[role="tab"]');
+  if (!tab) return;
+  const tabs = [...tab.parentElement.querySelectorAll('[role="tab"]')];
+  const i = tabs.indexOf(tab);
+  const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+  if (j == null) return;
+  e.preventDefault();
+  const next = tabs[(j + tabs.length) % tabs.length];
+  pick(next.dataset.panel);
+  next.focus();
+}
+
+// The section a link opens when it does not name one: the label list for ?etiqueta, the duel for
+// ?a&b, the averages for ?tabla, the chart for its own options; the labels otherwise.
+export function sectionOf(query) {
+  const q = query || new URLSearchParams();
+  const want = q.get('seccion');
+  if (want && SECTIONS.some(x => x.id === want)) return want;
+  if (q.get('etiqueta')) return 'etiquetas';
+  if (q.get('a') || q.get('b')) return 'cara-a-cara';
+  if (q.get('tabla')) return 'medias';
+  if (q.get('stat') || q.get('media') || q.get('fechas')) return 'partida-a-partida';
+  return 'etiquetas';
+}
+
+function setPanel(root, id) {
+  if (!SECTIONS.some(x => x.id === id)) return;
+  st.panel = id;
+  writeQuery();
+  showPanel(root, 'cmp', id);
+  // the chart draws once its box has a width (motion.js draws its lines in a task later)
+  if (id === 'partida-a-partida') renderChart(root);
+}
+
+const writeQuery = () => history.replaceState(history.state, '', `#/comparar?seccion=${st.panel}${st.stat !== 'dpm' ? `&stat=${st.stat}` : ''}${st.win !== '5' ? `&media=${st.win}` : ''}${st.range !== 'todo' ? `&fechas=${st.range}` : ''}${st.trange !== 'todo' ? `&tabla=${st.trange}` : ''}${st.a ? `&a=${encodeURIComponent(st.a)}&b=${encodeURIComponent(st.b)}` : ''}`);
 
 function onDuel(e) {
   if (!lastRoot) return;
@@ -857,25 +918,27 @@ function pick(root, id, scroll) {
   st.stat = id;
   writeQuery();
   root.querySelectorAll('.cmp-picks .seg').forEach(b => { const on = b.dataset.stat === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  renderChart(root);
-  if (scroll) root.querySelector('#cmp-c-h')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // a stat name in the averages table opens it in the chart tab
+  if (scroll && st.panel !== 'partida-a-partida') setPanel(root, 'partida-a-partida');
+  else renderChart(root);
 }
 
 let lastRoot = null;
+function onKey(e) {
+  if (lastRoot && e.target.closest?.('.cmp-page > [role="tablist"]')) tabKey(e, id => setPanel(lastRoot, id));
+}
 function onClick(e) {
-  const jump = e.target.closest('[data-jump]');
-  if (jump && lastRoot) {
-    e.preventDefault();
-    lastRoot.querySelector(`#${jump.dataset.jump}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const tab = e.target.closest('.cmp-page > [role="tablist"] [role="tab"]');
+  if (tab && lastRoot) {
+    if (tab.dataset.panel !== st.panel) setPanel(lastRoot, tab.dataset.panel);
     return;
   }
   const du = e.target.closest('[data-duel]');
   if (du && lastRoot) {
     [st.a, st.b] = du.dataset.duel.split('|');
     st.sharedShown = SHARED_STEP;
-    writeQuery();
     redrawDuel();
-    lastRoot.querySelector('#cmp-d-h')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setPanel(lastRoot, 'cara-a-cara');
     return;
   }
   const sh = e.target.closest('[data-shared]');
@@ -916,23 +979,32 @@ export const comparePage = {
   title: 'Comparar',
   mount(root, params) {
     lastRoot = root;
-    const want = params.query?.get('stat');
-    if (want && SERIES.some(s => s.id === want)) st.stat = want;
-    const media = params.query?.get('media');
-    if (media && WINDOWS.some(w => w.id === media)) st.win = media;
-    const qa = params.query?.get('a'), qb = params.query?.get('b');
+    // The link says the chart and table choices (the defaults when it does not); the duel pair
+    // stays from the last visit unless the link names one.
+    const q = params.query || new URLSearchParams();
+    const want = q.get('stat');
+    st.stat = want && SERIES.some(s => s.id === want) ? want : 'dpm';
+    const media = q.get('media');
+    st.win = media && WINDOWS.some(w => w.id === media) ? media : '5';
+    const qa = q.get('a'), qb = q.get('b');
     if (qa) st.a = qa.toLowerCase();
     if (qb) st.b = qb.toLowerCase();
-    const fechas = params.query?.get('fechas');
-    if (fechas && RANGES.some(r => r[0] === fechas)) st.range = fechas;
-    st.label = params.query?.get('etiqueta') || null;
-    const tabla = params.query?.get('tabla');
-    if (tabla && RANGES.some(r => r[0] === tabla)) st.trange = tabla;
+    const fechas = q.get('fechas');
+    st.range = fechas && RANGES.some(r => r[0] === fechas) ? fechas : 'todo';
+    st.label = q.get('etiqueta') || null;
+    const tabla = q.get('tabla');
+    st.trange = tabla && RANGES.some(r => r[0] === tabla) ? tabla : 'todo';
+    st.panel = sectionOf(q);
     st.drawn = null;
     root.addEventListener('click', onClick);
+    root.addEventListener('keydown', onKey);
     render(root);
     loadStats().then(s => { st.stats = s; st.error = null; }).catch(e => { st.error = e; })
-      .finally(() => { if (lastRoot === root && mounted(root)) render(root); });
+      .finally(() => {
+        // false: the stats this visit already painted with are not painted twice
+        if (lastRoot === root && mounted(root)) render(root, false);
+        st.label = null;
+      });
   },
   update(root) {
     loadStats().then(s => {
@@ -943,6 +1015,7 @@ export const comparePage = {
   unmount() {
     if (st.chart) { st.chart.destroy(); st.chart = null; }
     lastRoot?.removeEventListener('click', onClick);
+    lastRoot?.removeEventListener('keydown', onKey);
     lastRoot = null;
   },
 };

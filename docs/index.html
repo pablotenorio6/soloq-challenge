@@ -6,10 +6,11 @@
   <title>SoloQ Challenge</title>
   <meta name="description" content="Clasificación, progreso y estadísticas de nuestro reto de soloQ.">
   <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 26h7v-7h7v-7h7V5h3v24H4z' fill='%23ff7a45'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 26h7v-7h7v-7h7V5h3v24H4z' fill='%23ffc629'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,62.5..125,400..900;1,62.5..125,400..900&family=Archivo:ital,wght@0,400..700;1,400..700&display=swap">
+  <script>try { var t = localStorage.getItem('soloq-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -23,7 +24,8 @@
           <p id="subtitle" class="sub">Cargando datos…</p>
         </div>
       </div>
-      <div class="clock" id="clock" aria-live="polite"></div>
+      <div class="clock" id="clock"></div>
+      <button type="button" class="theme-toggle" id="theme-toggle"></button>
     </div>
     <div class="wrap"><div class="timeline" id="timeline"></div></div>
   </header>
