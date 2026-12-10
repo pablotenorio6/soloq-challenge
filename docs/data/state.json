@@ -16,11 +16,11 @@
   "liveAnalysis": {
    "games": 6,
    "calls": 15,
-   "pending": 597
+   "pending": 582
   },
-  "digest": "f3847701f449c199ccca94750313f71c2bbdf097c1e32a7f7335982fc85b126c",
-  "updatedAt": "2026-12-10T15:02:15Z",
-  "checkedAt": "2026-12-10T15:02:15Z"
+  "digest": "5b581a0c33436fb944950e6eae623a251ebcf42c33304e73ce5a33abc86b6325",
+  "updatedAt": "2026-12-10T15:05:15Z",
+  "checkedAt": "2026-12-10T15:05:15Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -4762,8 +4762,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-10T14:49:50Z",
-   "gameLength": 630,
-   "seenAt": "2026-12-10T15:02:15Z",
+   "gameLength": 809,
+   "seenAt": "2026-12-10T15:05:15Z",
    "gameId": "8072023485"
   },
   {
@@ -4772,8 +4772,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-10T14:49:26Z",
-   "gameLength": 655,
-   "seenAt": "2026-12-10T15:02:15Z",
+   "gameLength": 835,
+   "seenAt": "2026-12-10T15:05:15Z",
    "gameId": "8072011881"
   },
   {
@@ -4782,8 +4782,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-10T14:55:13Z",
-   "gameLength": 309,
-   "seenAt": "2026-12-10T15:02:15Z",
+   "gameLength": 489,
+   "seenAt": "2026-12-10T15:05:15Z",
    "gameId": "8072012178"
   },
   {
@@ -4792,8 +4792,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-10T14:40:40Z",
-   "gameLength": 1183,
-   "seenAt": "2026-12-10T15:02:15Z",
+   "gameLength": 1363,
+   "seenAt": "2026-12-10T15:05:15Z",
    "gameId": "8072000127"
   },
   {
@@ -4802,8 +4802,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-10T14:48:45Z",
-   "gameLength": 701,
-   "seenAt": "2026-12-10T15:02:15Z",
+   "gameLength": 871,
+   "seenAt": "2026-12-10T15:05:15Z",
    "gameId": "8072024459"
   },
   {
@@ -4811,9 +4811,9 @@
    "championId": 48,
    "queueId": 420,
    "soloQ": true,
-   "gameStart": "2026-12-10T15:01:46Z",
-   "gameLength": -88,
-   "seenAt": "2026-12-10T15:02:15Z",
+   "gameStart": "2026-12-10T15:02:31Z",
+   "gameLength": 55,
+   "seenAt": "2026-12-10T15:05:15Z",
    "gameId": "8072017236"
   }
  ]
