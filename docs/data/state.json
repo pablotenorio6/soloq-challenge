@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 209,
+   "stored": 210,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 4,
-   "calls": 15,
-   "pending": 345
+   "games": 3,
+   "calls": 13,
+   "pending": 246
   },
-  "digest": "c3b4cac662270b2cfa2d40dfc711744f62b7975cb7ba41b7a601b59edec00c69",
-  "updatedAt": "2026-12-10T22:26:32Z",
-  "checkedAt": "2026-12-10T22:26:32Z"
+  "digest": "32aa4cd7bdb00086bd1ec93c1a97451e699a41837f245a1e24e073d652c0248a",
+  "updatedAt": "2026-12-10T22:29:32Z",
+  "checkedAt": "2026-12-10T22:29:32Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -2181,9 +2181,9 @@
    "rank": {
     "tier": "SILVER",
     "division": "I",
-    "lp": 55,
+    "lp": 45,
     "wins": 10,
-    "losses": 14,
+    "losses": 15,
     "hotStreak": false
    },
    "startRank": null,
@@ -2347,11 +2347,38 @@
      "lp": 55,
      "wins": 10,
      "losses": 14
+    },
+    {
+     "t": "2026-12-10T22:29:32Z",
+     "tier": "SILVER",
+     "division": "I",
+     "lp": 45,
+     "wins": 10,
+     "losses": 15
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:06:40Z",
    "matches": [
+    {
+     "id": "EUW1_8072575682",
+     "end": 1796941741904,
+     "duration": 1458,
+     "champion": "Sejuani",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 3,
+     "deaths": 8,
+     "assists": 5,
+     "cs": 120,
+     "vision": 27,
+     "damage": 11544,
+     "gold": 8459,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200
+    },
     {
      "id": "EUW1_8072519188",
      "end": 1796939895504,
@@ -5629,8 +5656,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-10T22:06:30Z",
-   "gameLength": 1086,
-   "seenAt": "2026-12-10T22:26:32Z",
+   "gameLength": 1268,
+   "seenAt": "2026-12-10T22:29:32Z",
    "gameId": "8072583639"
   },
   {
@@ -5639,19 +5666,9 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-10T22:22:10Z",
-   "gameLength": 148,
-   "seenAt": "2026-12-10T22:26:32Z",
+   "gameLength": 330,
+   "seenAt": "2026-12-10T22:29:32Z",
    "gameId": "8072598046"
-  },
-  {
-   "key": "hectras#euw",
-   "championId": 113,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-10T22:04:13Z",
-   "gameLength": 1226,
-   "seenAt": "2026-12-10T22:26:32Z",
-   "gameId": "8072575682"
   },
   {
    "key": "noahscissors#6673",
@@ -5659,8 +5676,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-10T22:02:47Z",
-   "gameLength": 1314,
-   "seenAt": "2026-12-10T22:26:32Z",
+   "gameLength": 1447,
+   "seenAt": "2026-12-10T22:29:32Z",
    "gameId": "8072565412"
   }
  ]
