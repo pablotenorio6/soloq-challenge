@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 189,
+   "stored": 190,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 1,
+   "games": 0,
+   "calls": 0,
    "pending": 0
   },
-  "digest": "031e8de6b7fe1f828e4c4cb55ff72717776f620fbaa27bfb9d2cc5ffd973abe1",
-  "updatedAt": "2026-12-10T16:39:36Z",
-  "checkedAt": "2026-12-10T16:39:36Z"
+  "digest": "df0262a1f5e4d01163e7241b7ac1c02f1cb6aad16fd35539dc3ec75bff8db4ac",
+  "updatedAt": "2026-12-10T16:42:11Z",
+  "checkedAt": "2026-12-10T16:42:11Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -3689,12 +3689,12 @@
    "name": "Tostini",
    "riotId": "ColorGina#1270",
    "profileIconId": 29,
-   "level": 35,
+   "level": 36,
    "rank": {
-    "tier": "SILVER",
-    "division": "I",
-    "lp": 75,
-    "wins": 24,
+    "tier": "GOLD",
+    "division": "IV",
+    "lp": 5,
+    "wins": 25,
     "losses": 23,
     "hotStreak": false
    },
@@ -4051,11 +4051,38 @@
      "lp": 75,
      "wins": 24,
      "losses": 23
+    },
+    {
+     "t": "2026-12-10T16:42:11Z",
+     "tier": "GOLD",
+     "division": "IV",
+     "lp": 5,
+     "wins": 25,
+     "losses": 23
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8072089035",
+     "end": 1796920861112,
+     "duration": 1449,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 5,
+     "deaths": 1,
+     "assists": 9,
+     "cs": 219,
+     "vision": 29,
+     "damage": 13059,
+     "gold": 11964,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 200
+    },
     {
      "id": "EUW1_8072085712",
      "end": 1796919079455,
@@ -5098,16 +5125,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "colorgina#1270",
-   "championId": 143,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-10T16:16:21Z",
-   "gameLength": 1286,
-   "seenAt": "2026-12-10T16:39:36Z",
-   "gameId": "8072089035"
-  }
- ]
+ "live": []
 }
