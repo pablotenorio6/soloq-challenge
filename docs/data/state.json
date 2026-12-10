@@ -7,20 +7,26 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 185,
+   "stored": 186,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "hectras#euw",
+    "since": "2026-12-10T15:54:49Z",
+    "games": 21
+   }
+  ],
   "liveAnalysis": {
-   "games": 3,
-   "calls": 11,
-   "pending": 270
+   "games": 1,
+   "calls": 13,
+   "pending": 77
   },
-  "digest": "f68c520b110488ff98db008f099e783a66fec8ac71df91dcb28e05081dc0f70d",
-  "updatedAt": "2026-12-10T15:51:51Z",
-  "checkedAt": "2026-12-10T15:51:51Z"
+  "digest": "d64ad97c488fe02a0890a58bd502f7cba7250998af99ebf3c0c7343874604bb9",
+  "updatedAt": "2026-12-10T15:54:49Z",
+  "checkedAt": "2026-12-10T15:54:49Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -39,9 +45,9 @@
    "rank": {
     "tier": "GOLD",
     "division": "II",
-    "lp": 17,
+    "lp": 7,
     "wins": 24,
-    "losses": 12,
+    "losses": 13,
     "hotStreak": false
    },
    "startRank": null,
@@ -301,11 +307,38 @@
      "lp": 17,
      "wins": 24,
      "losses": 12
+    },
+    {
+     "t": "2026-12-10T15:54:49Z",
+     "tier": "GOLD",
+     "division": "II",
+     "lp": 7,
+     "wins": 24,
+     "losses": 13
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:35:10Z",
    "matches": [
+    {
+     "id": "EUW1_8072039271",
+     "end": 1796918053353,
+     "duration": 1728,
+     "champion": "Naafiri",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 8,
+     "deaths": 13,
+     "assists": 8,
+     "cs": 133,
+     "vision": 15,
+     "damage": 19063,
+     "gold": 11907,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200
+    },
     {
      "id": "EUW1_8072023485",
      "end": 1796915906403,
@@ -4984,33 +5017,13 @@
  ],
  "live": [
   {
-   "key": "sportmild#3294",
-   "championId": 950,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-10T15:24:55Z",
-   "gameLength": 1471,
-   "seenAt": "2026-12-10T15:51:51Z",
-   "gameId": "8072039271"
-  },
-  {
-   "key": "hectras#euw",
-   "championId": 40,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-10T15:34:11Z",
-   "gameLength": 952,
-   "seenAt": "2026-12-10T15:51:51Z",
-   "gameId": "8072051090"
-  },
-  {
    "key": "jaimote#euw",
    "championId": 53,
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-10T15:47:30Z",
-   "gameLength": 158,
-   "seenAt": "2026-12-10T15:51:51Z",
+   "gameLength": 333,
+   "seenAt": "2026-12-10T15:54:49Z",
    "gameId": "8072070552"
   }
  ]
