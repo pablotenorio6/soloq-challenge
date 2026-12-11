@@ -170,7 +170,7 @@ function lpRates(history) {
   };
 }
 
-// "Elo estimado": media de la mediana de rango de sus últimas partidas (sin contar a los del reto;
+// "MMR" (estimado): media de la mediana de rango de sus últimas partidas (sin contar a los del reto;
 // el recolector la guarda en cada partida como gameElo). Riot no da el MMR, esto es lo más parecido.
 export const ELO_GAMES = 5; // RECENT en scripts/soloq/lobby.py
 function estimatedElo(games) {

@@ -2822,21 +2822,21 @@ a.live-chip:hover span { text-decoration: underline; }
 #board td:last-child { white-space: nowrap; }
 
 /* Narrower screens: the standings shrink before they would scroll sideways.
-   Up to 1180 px: no avatar, LP under the badge, headers may wrap. Up to 1000 px: the stat columns (and the Elo) go to
+   Up to 1180 px: no avatar, LP under the badge, headers may wrap. Up to 1000 px: the stat columns (and the MMR) go to
    a line under the name, so every figure is still on screen. */
 @media (max-width: 1180px) {
   #board td.pos { width: 2.9rem; min-width: 2.9rem; padding-right: 8px; font-size: 1.5rem; }
   #board td.pos::before { right: 8px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
   #board .who > .av-link { display: none; }
   #board .who b { font-size: 1.1rem; }
-  #board td:nth-child(3) .nowrap, #board td:nth-child(4) .nowrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; white-space: normal; }
+  #board td:nth-child(3) .nowrap, #board td:nth-child(5) .nowrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; white-space: normal; }
   #board .lp { margin-left: 0; font-size: .85rem; }
   #board .lp-bar { width: 90px; }
   #board thead th { white-space: normal; }
 }
 @media (max-width: 1000px) {
   #board { min-width: 0; }
-  #board th:nth-child(4), #board td:nth-child(4), #board th:nth-child(n+6), #board td:nth-child(n+6) { display: none; }
+  #board th:nth-child(n+5), #board td:nth-child(n+5) { display: none; }
   #board .who small.board-sub { display: block; margin-top: 2px; }
 }
 #board .live { column-gap: 8px; }

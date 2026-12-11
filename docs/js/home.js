@@ -208,7 +208,7 @@ function renderBoard(v) {
       p.games.length ? `${p.wins}V ${p.losses}D` : '',
       p.wr != null ? pct(p.wr) : '',
       p.kda != null ? `KDA ${dec(p.kda, 2)}` : '',
-      p.elo ? `Elo ${esc(rankName(p.elo.rank))}` : '',
+      p.elo ? `MMR ${esc(rankName(p.elo.rank))}` : '',
     ].filter(Boolean).map(x => `<span class="nowrap">${x}</span>`).join(' · ');
     const streak = st && st.n >= 2
       ? `<span class="chip ${st.win ? 'win' : 'loss'}" title="${st.n} ${st.win ? 'victorias' : 'derrotas'} seguidas">${st.n}${st.win ? 'V' : 'D'}</span>`
@@ -222,8 +222,8 @@ function renderBoard(v) {
       <td class="pos">${p.pos ?? '—'}</td>
       <td><div class="who">${playerLink(p, avatar(p), 'av-link')}<div><b>${playerLink(p, null, 'plain')}${lastTag}</b><small>${esc(p.riotId)}</small>${sub ? `<small class="board-sub">${sub}</small>` : ''}${liveLine(p)}${p.error ? `<div class="err">${esc(p.error)}</div>` : ''}</div></div></td>
       <td>${rankCell}</td>
-      <td class="elo-cell">${elo}</td>
       <td class="r">${delta}</td>
+      <td>${elo}</td>
       <td class="r">${games}</td>
       <td class="r">${p.wr != null ? pct(p.wr) : '—'}</td>
       <td class="r">${p.kda != null ? dec(p.kda, 2) : '—'}</td>
@@ -237,7 +237,7 @@ function renderBoard(v) {
     const tr = e.target.closest('tr[data-href]');
     if (tr) location.hash = tr.dataset.href;
   };
-  paint($('#board'), `<thead><tr><th>#</th><th>Jugador</th><th>Rango</th><th title="Media de la mediana de rango de sus últimas ${ELO_GAMES} partidas, sin contaros a vosotros (Riot no da el MMR).">Elo estimado</th><th class="r" title="LP ganados o perdidos desde el inicio del reto">± LP</th><th class="r">Partidas</th><th class="r">Winrate</th><th class="r">KDA</th><th>Racha</th><th>Última</th></tr></thead><tbody>${rows}</tbody>`);
+  paint($('#board'), `<thead><tr><th>#</th><th>Jugador</th><th>Rango</th><th class="r" title="LP ganados o perdidos desde el inicio del reto">± LP</th><th title="Estimado: Riot no da el MMR. Media de la mediana de rango de sus últimas ${ELO_GAMES} partidas, sin contaros a vosotros.">MMR</th><th class="r">Partidas</th><th class="r">Winrate</th><th class="r">KDA</th><th>Racha</th><th>Última</th></tr></thead><tbody>${rows}</tbody>`);
   const note = $('#board-note');
   note.hidden = !v.players.some(p => p.deltaEst);
   note.textContent = '≈ LP estimados. Riot no da los LP de cada partida, así que el rango de inicio se calcula deshaciendo las partidas jugadas antes del primer registro con los LP que suele ganar y perder cada jugador. Se afina solo a medida que jugáis.';
