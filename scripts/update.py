@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from soloq import clips as clip_form, derive, ingest, live as live_games, live_analysis, store  # noqa: E402
+from soloq import clips as clip_form, derive, ingest, live as live_games, live_analysis, lobby, store  # noqa: E402
 from soloq.riot import (MIN_INTERVAL, SERVERS, USER_AGENT, KeyProblem, RiotClient,  # noqa: E402,F401
                         log)
 
@@ -54,6 +54,9 @@ AWAIT_MAX = timedelta(minutes=30)
 # 09/12), a 2-minute window holds about one pass, so this keeps the key (100 every 2 min) at half.
 PASS_CAP = 50
 ANALYSIS_MAX = 22
+# Ranks of the players of each game (soloq/lobby.py, "Elo estimado"): requests per pass when nobody
+# is playing (a pass every 20 min), to fill the old games; while someone plays, what PASS_CAP leaves.
+LOBBY_SLOW = 90
 
 TIERS = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND",
          "MASTER", "GRANDMASTER", "CHALLENGER"]
@@ -380,6 +383,17 @@ def run(config: dict, previous: dict, api_key: str, now: datetime, data_dir: Pat
                                                                     if result["stoppedBy"] else ""))
                     except Exception as e:  # noqa: BLE001 - the analysis must not stop the state update
                         log(f"Live analysis: error ({e})")
+            try:
+                # while someone plays, only what is left under PASS_CAP (passes every ~2.5 min)
+                lobby_calls = max(0, PASS_CAP - client.calls) if live else LOBBY_SLOW
+                result = lobby.update(client, routes[0], routes[2], data_dir, challenge_match_ids(players), cache,
+                                      lobby_calls, iso(now), puuids, {p["key"] for p in players})
+                files += 1 if result["done"] else 0
+                log(f"Lobby ranks: {result['done']} game(s), {result['failed']} failed, {result['pending']} pending")
+            except KeyProblem:
+                raise
+            except Exception as e:  # noqa: BLE001 - the ranks must not stop the state update
+                log(f"Lobby ranks: error ({e})")
         except KeyProblem as e:
             status = "key_error"
             message = "La API key de Riot no es valida o ha caducado. Renueva el secreto RIOT_API_KEY."
@@ -393,6 +407,12 @@ def run(config: dict, previous: dict, api_key: str, now: datetime, data_dir: Pat
     if analysis is None:
         keep = {e.get("gameId") for e in live if e.get("gameId")} if live_analysis.enabled() else set()
         files += live_analysis.cleanup(data_dir, keep, now)
+
+    # Average rank of allies and rivals in every game summary (from lobby.json; never calls Riot).
+    try:
+        lobby.annotate(players, lobby.load(data_dir))
+    except Exception as e:  # noqa: BLE001
+        log(f"Lobby annotate: error ({e})")
 
     # Derived files and stats.json, from the stored files only (also without a key: they never call Riot).
     try:

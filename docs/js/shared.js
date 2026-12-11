@@ -170,6 +170,15 @@ function lpRates(history) {
   };
 }
 
+// "Elo estimado": media de la mediana de rango de sus últimas partidas (sin contar a los del reto;
+// el recolector la guarda en cada partida como gameElo). Riot no da el MMR, esto es lo más parecido.
+export const ELO_GAMES = 10;
+function estimatedElo(games) {
+  const withElo = games.filter(m => Number.isFinite(m.gameElo)).slice(-ELO_GAMES);
+  if (!withElo.length) return null;
+  const score = Math.round(withElo.reduce((s, m) => s + m.gameElo, 0) / withElo.length);
+  return { score, rank: rankFromScore(score), n: withElo.length };
+}
 // Rango al empezar el reto. Es exacto si hay una lectura anterior al inicio o un startRank en config.json.
 // Si no, se parte de la primera lectura y se deshacen las partidas jugadas antes con los LP medios del jugador.
 function baseline(p, start, games, rates) {
@@ -294,6 +303,7 @@ export function buildView(st) {
       dpm: minutes ? sum(games, 'damage') / minutes : null,
       streak: streaks(games),
       rates, current, base,
+      elo: estimatedElo(games),
       delta: current != null && base ? current - base.score : null,
       deltaEst: !!base && !base.exact,
       baseLabel: !base ? '' : base.placed ? 'Inicio (al clasificarse)' : base.exact ? 'Inicio' : 'Inicio estimado',
