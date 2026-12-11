@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 242,
+   "stored": 243,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "hectras#euw",
-    "since": "2026-12-11T13:28:51Z",
-    "games": 30
-   }
-  ],
+  "awaiting": [],
   "liveAnalysis": {
    "games": 1,
-   "calls": 14,
-   "pending": 40
+   "calls": 12,
+   "pending": 28
   },
-  "digest": "694618be474f2a4b440e857484638597e14142101cf72474237f925252c1d370",
-  "updatedAt": "2026-12-11T13:28:51Z",
-  "checkedAt": "2026-12-11T13:28:51Z"
+  "digest": "453193571a4a6b91d57e9d08e5e3b1df216ed1f980b7e1dbb4ab1920a90a0b3c",
+  "updatedAt": "2026-12-11T13:31:49Z",
+  "checkedAt": "2026-12-11T13:31:49Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -2455,10 +2449,10 @@
    "profileIconId": 4534,
    "level": 34,
    "rank": {
-    "tier": "SILVER",
-    "division": "I",
-    "lp": 85,
-    "wins": 12,
+    "tier": "GOLD",
+    "division": "IV",
+    "lp": 15,
+    "wins": 13,
     "losses": 17,
     "hotStreak": false
    },
@@ -2663,11 +2657,38 @@
      "lp": 85,
      "wins": 12,
      "losses": 17
+    },
+    {
+     "t": "2026-12-11T13:31:49Z",
+     "tier": "GOLD",
+     "division": "IV",
+     "lp": 15,
+     "wins": 13,
+     "losses": 17
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:06:40Z",
    "matches": [
+    {
+     "id": "EUW1_8072981142",
+     "end": 1796995767853,
+     "duration": 1148,
+     "champion": "Janna",
+     "position": "UTILITY",
+     "win": true,
+     "remake": false,
+     "kills": 1,
+     "deaths": 1,
+     "assists": 10,
+     "cs": 26,
+     "vision": 55,
+     "damage": 3710,
+     "gold": 5400,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200
+    },
     {
      "id": "EUW1_8072954190",
      "end": 1796994299104,
@@ -6518,8 +6539,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-11T12:58:11Z",
-   "gameLength": 1736,
-   "seenAt": "2026-12-11T13:28:51Z",
+   "gameLength": 1923,
+   "seenAt": "2026-12-11T13:31:49Z",
    "gameId": "8072976089"
   }
  ]
