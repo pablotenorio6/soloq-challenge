@@ -456,8 +456,6 @@ tr.leader .pos { color: var(--accent-ink); }
 .who b { display: block; }
 .who small { color: var(--muted); }
 .lp { font-variant-numeric: tabular-nums; margin-left: 10px; font-weight: 700; }
-.elo-cell { white-space: nowrap; }
-.elo-cell .lp { margin-left: 6px; font-weight: 600; color: var(--muted); }
 .lp-bar { width: 110px; height: 4px; margin-top: 8px; background: var(--surface-2); overflow: hidden; transform: skewX(var(--slant)); }
 .lp-bar span { display: block; height: 100%; background: var(--tier); }
 .big { font: italic 800 1.3rem/1 var(--font-display); font-variation-settings: var(--wide); font-variant-numeric: tabular-nums; }
@@ -466,10 +464,10 @@ tr.leader .pos { color: var(--accent-ink); }
 /* #board is the home standings: rows are stacked strips, the position is a slanted block in the player's colour
    (a.js copies the player colour onto the row as --c), the leader's strip carries the yellow. */
 #board { border-collapse: separate; border-spacing: 0 3px; margin-top: -3px; }
-#board thead th { border-bottom: 0; padding: 6px 12px 5px; background: var(--chrome); color: var(--chrome-muted); }
+#board thead th { border-bottom: 0; padding: 6px 8px 5px; background: var(--chrome); color: var(--chrome-muted); }
 #board thead th:first-child { background: var(--accent); color: var(--on-accent); text-align: center; }
 #board tbody tr { --c: var(--muted); }
-#board td { padding: 10px 12px; border-bottom: 0; background: var(--surface); transition: background-color .2s; }
+#board td { padding: 10px 8px; border-bottom: 0; background: var(--surface); transition: background-color .2s; }
 #board td.pos {
   position: relative; isolation: isolate; width: 4.4rem; min-width: 4.4rem; padding: 0 10px 0 0; text-align: center;
   font: italic 900 2rem/1 var(--font-display); font-variation-settings: var(--wide); color: var(--on-player);
@@ -489,6 +487,7 @@ tr.leader .pos { color: var(--accent-ink); }
 #board tr.last-place td:not(.pos) { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--loss) 70%, transparent); }
 #board .who b { font: italic 800 1.28rem/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .01em; }
 #board .who small { font-size: .78rem; }
+#board .who small.board-sub { display: none; color: var(--text); font-variant-numeric: tabular-nums; }
 #board td.r { font-weight: 600; }
 #board tr.row-link:hover td { background: var(--surface-2); }
 #board tr.row-link:hover td.pos { background: transparent; }
@@ -2821,9 +2820,28 @@ a.live-chip:hover span { text-decoration: underline; }
 
 /* tower: «playing now» in two lines (badge and link, then the detail) and the last column on one line */
 #board td:last-child { white-space: nowrap; }
+
+/* Narrower screens: the standings shrink before they would scroll sideways.
+   Up to 1180 px: no avatar, LP under the badge, headers may wrap. Up to 1000 px: the stat columns (and the Elo) go to
+   a line under the name, so every figure is still on screen. */
+@media (max-width: 1180px) {
+  #board td.pos { width: 2.9rem; min-width: 2.9rem; padding-right: 8px; font-size: 1.5rem; }
+  #board td.pos::before { right: 8px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+  #board .who > .av-link { display: none; }
+  #board .who b { font-size: 1.1rem; }
+  #board td:nth-child(3) .nowrap, #board td:nth-child(4) .nowrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; white-space: normal; }
+  #board .lp { margin-left: 0; font-size: .85rem; }
+  #board .lp-bar { width: 90px; }
+  #board thead th { white-space: normal; }
+}
+@media (max-width: 1000px) {
+  #board { min-width: 0; }
+  #board th:nth-child(4), #board td:nth-child(4), #board th:nth-child(n+6), #board td:nth-child(n+6) { display: none; }
+  #board .who small.board-sub { display: block; margin-top: 2px; }
+}
 #board .live { column-gap: 8px; }
 #board .live .live-go { order: 4; }
-#board .live .live-meta { order: 5; flex-basis: 100%; }
+#board .live .live-meta { order: 5; flex-basis: 100%; white-space: normal; }
 
 /* el parte: an odd last headline closes the grid across both columns */
 .news-item:not(.lead):last-child:nth-child(even) { grid-column: 1 / -1; }
@@ -3014,9 +3032,6 @@ h3.pl-sub { margin-top: 30px; margin-bottom: 10px; color: inherit; }
    on screen without sideways scrolling; games, winrate, KDA, streak and last game are on each player page. */
 @media (max-width: 680px) {
   #board { min-width: 0; }
-  #board th:nth-child(n+5), #board td:nth-child(n+5) { display: none; }
-  #board th:nth-child(4) { white-space: normal; }
-  #board td:nth-child(3) .nowrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; white-space: normal; }
   #board td.pos { width: 2.9rem; min-width: 2.9rem; padding-right: 8px; font-size: 1.5rem; }
   #board td.pos::before { right: 8px; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
   #board td, #board thead th { padding-inline: 6px; }

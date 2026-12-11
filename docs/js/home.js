@@ -200,8 +200,16 @@ function renderBoard(v) {
       : `<span class="big ${dirOf(p.delta)}" title="${p.baseLabel}: ${esc(rankFull(p.base.rank))}">${p.deltaEst ? '≈' : ''}${sign(p.delta)}</span>`;
     const st = p.streak.current;
     const elo = p.elo
-      ? `<span class="nowrap" title="Mediana de rango de cada partida sin contar a los del reto, media de sus últimas ${p.elo.n}">${esc(rankName(p.elo.rank))}<span class="lp">${p.elo.rank.lp} LP</span></span>`
-      : `<span class="muted" title="Aún no hay rangos de sus partidas: se rellenan solos en las próximas actualizaciones">—</span>`;
+      ? `<span class="nowrap" title="Mediana de rango de cada partida sin contar a los del reto, media de sus últimas ${p.elo.n}"><span class="tier-badge ${tierClass(p.elo.rank.tier)}">${esc(rankName(p.elo.rank))}</span><span class="lp">${p.elo.rank.lp} LP</span></span>
+         <div class="lp-bar ${tierClass(p.elo.rank.tier)}"><span style="width:${tierIdx(p.elo.rank.tier) >= 7 ? 100 : Math.min(100, p.elo.rank.lp)}%"></span></div>`
+      : '<span class="muted" title="Aún no hay rangos de sus partidas: se rellenan solos en las próximas actualizaciones">—</span>';
+    // Phones hide the stat columns: the same figures go on a line under the name.
+    const sub = [
+      p.games.length ? `${p.wins}V ${p.losses}D` : '',
+      p.wr != null ? pct(p.wr) : '',
+      p.kda != null ? `KDA ${dec(p.kda, 2)}` : '',
+      p.elo ? `Elo ${esc(rankName(p.elo.rank))}` : '',
+    ].filter(Boolean).map(x => `<span class="nowrap">${x}</span>`).join(' · ');
     const streak = st && st.n >= 2
       ? `<span class="chip ${st.win ? 'win' : 'loss'}" title="${st.n} ${st.win ? 'victorias' : 'derrotas'} seguidas">${st.n}${st.win ? 'V' : 'D'}</span>`
       : '<span class="muted">—</span>';
@@ -212,7 +220,7 @@ function renderBoard(v) {
     const games = p.games.length ? `<a class="quiet" href="${esc(historyHref({ jugador: p.key }))}" title="Ver sus partidas">${p.wins}V ${p.losses}D</a>` : '<span class="muted">0</span>';
     return `<tr class="${rowCls} row-link" data-href="${esc(playerHref(p))}">
       <td class="pos">${p.pos ?? '—'}</td>
-      <td><div class="who">${playerLink(p, avatar(p), 'av-link')}<div><b>${playerLink(p, null, 'plain')}${lastTag}</b><small>${esc(p.riotId)}</small>${liveLine(p)}${p.error ? `<div class="err">${esc(p.error)}</div>` : ''}</div></div></td>
+      <td><div class="who">${playerLink(p, avatar(p), 'av-link')}<div><b>${playerLink(p, null, 'plain')}${lastTag}</b><small>${esc(p.riotId)}</small>${sub ? `<small class="board-sub">${sub}</small>` : ''}${liveLine(p)}${p.error ? `<div class="err">${esc(p.error)}</div>` : ''}</div></div></td>
       <td>${rankCell}</td>
       <td class="elo-cell">${elo}</td>
       <td class="r">${delta}</td>
@@ -229,7 +237,7 @@ function renderBoard(v) {
     const tr = e.target.closest('tr[data-href]');
     if (tr) location.hash = tr.dataset.href;
   };
-  paint($('#board'), `<thead><tr><th>#</th><th>Jugador</th><th>Rango</th><th title="Media de la mediana de rango de sus últimas ${ELO_GAMES} partidas, sin contaros a vosotros (Riot no da el MMR).">Elo estimado</th><th class="r">LP vs inicio</th><th class="r">Partidas</th><th class="r">Winrate</th><th class="r">KDA</th><th>Racha</th><th>Última</th></tr></thead><tbody>${rows}</tbody>`);
+  paint($('#board'), `<thead><tr><th>#</th><th>Jugador</th><th>Rango</th><th title="Media de la mediana de rango de sus últimas ${ELO_GAMES} partidas, sin contaros a vosotros (Riot no da el MMR).">Elo estimado</th><th class="r" title="LP ganados o perdidos desde el inicio del reto">± LP</th><th class="r">Partidas</th><th class="r">Winrate</th><th class="r">KDA</th><th>Racha</th><th>Última</th></tr></thead><tbody>${rows}</tbody>`);
   const note = $('#board-note');
   note.hidden = !v.players.some(p => p.deltaEst);
   note.textContent = '≈ LP estimados. Riot no da los LP de cada partida, así que el rango de inicio se calcula deshaciendo las partidas jugadas antes del primer registro con los LP que suele ganar y perder cada jugador. Se afina solo a medida que jugáis.';
