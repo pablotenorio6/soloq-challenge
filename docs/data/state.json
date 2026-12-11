@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 225,
+   "stored": 226,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 2,
+   "games": 1,
    "calls": 13,
-   "pending": 91
+   "pending": 27
   },
-  "digest": "5a472affef15e0915691c509c3e3b9d98a18fd830b6dbd7c5e46a499498a396a",
-  "updatedAt": "2026-12-11T00:39:40Z",
-  "checkedAt": "2026-12-11T00:39:40Z"
+  "digest": "d6f2f3b5b8f1c5fb487a584f0cbda8a8fa4578df2cd59981e1d453afa4ee1c7b",
+  "updatedAt": "2026-12-11T00:42:38Z",
+  "checkedAt": "2026-12-11T00:42:38Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -1183,8 +1183,8 @@
    "rank": {
     "tier": "GOLD",
     "division": "III",
-    "lp": 65,
-    "wins": 27,
+    "lp": 95,
+    "wins": 28,
     "losses": 16,
     "hotStreak": false
    },
@@ -1509,11 +1509,38 @@
      "lp": 65,
      "wins": 27,
      "losses": 16
+    },
+    {
+     "t": "2026-12-11T00:42:38Z",
+     "tier": "GOLD",
+     "division": "III",
+     "lp": 95,
+     "wins": 28,
+     "losses": 16
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:00:25Z",
    "matches": [
+    {
+     "id": "EUW1_8072717499",
+     "end": 1796949627720,
+     "duration": 1990,
+     "champion": "Khazix",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 6,
+     "deaths": 6,
+     "assists": 10,
+     "cs": 238,
+     "vision": 25,
+     "damage": 25809,
+     "gold": 14336,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200
+    },
     {
      "id": "EUW1_8072687483",
      "end": 1796947268103,
@@ -6053,19 +6080,9 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-11T00:07:05Z",
-   "gameLength": 1842,
-   "seenAt": "2026-12-11T00:39:40Z",
+   "gameLength": 2020,
+   "seenAt": "2026-12-11T00:42:38Z",
    "gameId": "8072705233"
-  },
-  {
-   "key": "bodyunity#5693",
-   "championId": 121,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-11T00:06:47Z",
-   "gameLength": 1861,
-   "seenAt": "2026-12-11T00:39:40Z",
-   "gameId": "8072717499"
   }
  ]
 }
