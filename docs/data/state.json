@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 228,
+   "stored": 229,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 15,
-   "pending": 103
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "f2785cd12f920142c8db173cad5e7413a45f01572a9c70eba4fc90f9e0d08eca",
-  "updatedAt": "2026-12-11T06:51:25Z",
-  "checkedAt": "2026-12-11T06:51:25Z"
+  "digest": "09f7cdb2666338fe8e2ece318c67bafc44ae538ec689d827038b11519605230f",
+  "updatedAt": "2026-12-11T06:54:19Z",
+  "checkedAt": "2026-12-11T06:54:19Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -5928,10 +5928,10 @@
    "rank": {
     "tier": "BRONZE",
     "division": "I",
-    "lp": 45,
+    "lp": 35,
     "wins": 6,
-    "losses": 2,
-    "hotStreak": true
+    "losses": 3,
+    "hotStreak": false
    },
    "startRank": null,
    "history": [
@@ -5966,11 +5966,38 @@
      "lp": 45,
      "wins": 6,
      "losses": 2
+    },
+    {
+     "t": "2026-12-11T06:54:19Z",
+     "tier": "BRONZE",
+     "division": "I",
+     "lp": 35,
+     "wins": 6,
+     "losses": 3
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-10T14:21:08Z",
    "matches": [
+    {
+     "id": "EUW1_8072824528",
+     "end": 1796971948723,
+     "duration": 916,
+     "champion": "Blitzcrank",
+     "position": "UTILITY",
+     "win": false,
+     "remake": false,
+     "kills": 0,
+     "deaths": 2,
+     "assists": 2,
+     "cs": 21,
+     "vision": 34,
+     "damage": 2991,
+     "gold": 3741,
+     "multikill": 0,
+     "pentas": 0,
+     "team": 200
+    },
     {
      "id": "EUW1_8072630616",
      "end": 1796944434232,
@@ -6127,16 +6154,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "jaimote#euw",
-   "championId": 53,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-11T06:36:42Z",
-   "gameLength": 775,
-   "seenAt": "2026-12-11T06:51:25Z",
-   "gameId": "8072824528"
-  }
- ]
+ "live": []
 }
