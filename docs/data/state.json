@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 230,
+   "stored": 231,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 15,
-   "pending": 21
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "4444a194d0b2ba2cadd1522ca7f15e04e594dd222375e170a1f91c2e82b60421",
-  "updatedAt": "2026-12-11T08:08:10Z",
-  "checkedAt": "2026-12-11T08:08:10Z"
+  "digest": "da7a08c6f7d82788c947ff66674586ce26919222974a04c3da59d7fa4e46b8ea",
+  "updatedAt": "2026-12-11T08:11:09Z",
+  "checkedAt": "2026-12-11T08:11:09Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -5924,13 +5924,13 @@
    "name": "El Yeimout",
    "riotId": "Jaimote#EUW",
    "profileIconId": 578,
-   "level": 590,
+   "level": 591,
    "rank": {
     "tier": "BRONZE",
     "division": "I",
-    "lp": 65,
+    "lp": 55,
     "wins": 7,
-    "losses": 3,
+    "losses": 4,
     "hotStreak": false
    },
    "startRank": null,
@@ -5982,11 +5982,38 @@
      "lp": 65,
      "wins": 7,
      "losses": 3
+    },
+    {
+     "t": "2026-12-11T08:11:09Z",
+     "tier": "BRONZE",
+     "division": "I",
+     "lp": 55,
+     "wins": 7,
+     "losses": 4
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-10T14:21:08Z",
    "matches": [
+    {
+     "id": "EUW1_8072833597",
+     "end": 1796976589788,
+     "duration": 1856,
+     "champion": "Trundle",
+     "position": "TOP",
+     "win": false,
+     "remake": false,
+     "kills": 3,
+     "deaths": 6,
+     "assists": 2,
+     "cs": 272,
+     "vision": 35,
+     "damage": 16651,
+     "gold": 12651,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200
+    },
     {
      "id": "EUW1_8072816209",
      "end": 1796974228493,
@@ -6181,16 +6208,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "jaimote#euw",
-   "championId": 48,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-11T07:38:23Z",
-   "gameLength": 1679,
-   "seenAt": "2026-12-11T08:08:10Z",
-   "gameId": "8072833597"
-  }
- ]
+ "live": []
 }
