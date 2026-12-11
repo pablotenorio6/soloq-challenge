@@ -87,6 +87,13 @@ class LobbyTest(unittest.TestCase):
         self.assertEqual((a["gameElo"], a["gameRanked"]), (1100, 3))
         self.assertNotIn("gameElo", b)
 
+    def test_recent_ids_takes_the_last_games_of_each_player(self):
+        players = [
+            {"matches": [{"id": f"A{i}", "end": i} for i in range(8)] + [{"id": "R", "end": 99, "remake": True}]},
+            {"matches": [{"id": "A7", "end": 7}, {"id": "B1", "end": 50}]},
+        ]
+        self.assertEqual(lobby.recent_ids(players, 3), ["B1", "A7", "A6", "A5"])
+
     def test_median_even_count(self):
         self.assertEqual(lobby.median([1000, 1100, 1200, 1301]), 1150)
         self.assertIsNone(lobby.median([]))

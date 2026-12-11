@@ -330,7 +330,9 @@ class CollectorTest(unittest.TestCase):
             data = Path(tmp)
             client = LiveClient()
             state, _ = update.run(CONFIG, {}, "test-key", NOW, data, client=client, ddragon=lambda fallback: "16.23.1")
-            self.assertLessEqual(client.calls, max(update.PASS_CAP, client.calls - state["meta"]["liveAnalysis"]["calls"]))
+            # the analysis spends only what PASS_CAP leaves; the lobby ranks may add their minimum on top
+            self.assertLessEqual(client.calls, max(update.PASS_CAP, client.calls - state["meta"]["liveAnalysis"]["calls"])
+                                 + update.LOBBY_FAST_MIN)
             self.assertLessEqual(state["meta"]["liveAnalysis"]["calls"], update.ANALYSIS_MAX)
             self.assertEqual(state["live"][0]["gameId"], GAME_ID)
             doc = read(data)

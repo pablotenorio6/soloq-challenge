@@ -172,7 +172,7 @@ function lpRates(history) {
 
 // "Elo estimado": media de la mediana de rango de sus últimas partidas (sin contar a los del reto;
 // el recolector la guarda en cada partida como gameElo). Riot no da el MMR, esto es lo más parecido.
-export const ELO_GAMES = 10;
+export const ELO_GAMES = 5; // RECENT en scripts/soloq/lobby.py
 function estimatedElo(games) {
   const withElo = games.filter(m => Number.isFinite(m.gameElo)).slice(-ELO_GAMES);
   if (!withElo.length) return null;

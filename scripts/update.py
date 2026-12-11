@@ -54,9 +54,10 @@ AWAIT_MAX = timedelta(minutes=30)
 # 09/12), a 2-minute window holds about one pass, so this keeps the key (100 every 2 min) at half.
 PASS_CAP = 50
 ANALYSIS_MAX = 22
-# Ranks of the players of each game (soloq/lobby.py, "Elo estimado"): requests per pass when nobody
-# is playing (a pass every 20 min), to fill the old games; while someone plays, what PASS_CAP leaves.
+# Ranks of the players of the last 5 games of each one (soloq/lobby.py, "Elo estimado"): requests per
+# pass when nobody is playing (a pass every 20 min); while someone plays, what PASS_CAP leaves.
 LOBBY_SLOW = 90
+LOBBY_FAST_MIN = 2 * lobby.COST  # always at least two games, or a busy evening would never fill any
 
 TIERS = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND",
          "MASTER", "GRANDMASTER", "CHALLENGER"]
@@ -384,9 +385,10 @@ def run(config: dict, previous: dict, api_key: str, now: datetime, data_dir: Pat
                     except Exception as e:  # noqa: BLE001 - the analysis must not stop the state update
                         log(f"Live analysis: error ({e})")
             try:
-                # while someone plays, only what is left under PASS_CAP (passes every ~2.5 min)
-                lobby_calls = max(0, PASS_CAP - client.calls) if live else LOBBY_SLOW
-                result = lobby.update(client, routes[0], routes[2], data_dir, challenge_match_ids(players), cache,
+                # while someone plays, what is left under PASS_CAP (passes every ~2.5 min), at least two
+                # games: requests are spaced 1.25 s apart, so a pass never goes over the key limit anyway
+                lobby_calls = max(LOBBY_FAST_MIN, PASS_CAP - client.calls) if live else LOBBY_SLOW
+                result = lobby.update(client, routes[0], routes[2], data_dir, lobby.recent_ids(players), cache,
                                       lobby_calls, iso(now), puuids, {p["key"] for p in players})
                 files += 1 if result["done"] else 0
                 log(f"Lobby ranks: {result['done']} game(s), {result['failed']} failed, {result['pending']} pending")

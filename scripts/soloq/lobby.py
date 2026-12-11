@@ -1,8 +1,8 @@
 """Rank of the ten players of every challenge game: the base of the "Elo estimado".
 
 Riot gives no MMR, and a match-v5 game carries no ranks. The closest thing is the rank of the other
-nine players, asked to league-v4. That is their rank *now*, so every new game is looked up in the
-same run that finds it (at most ~20 minutes after it ended); older games are filled in a few per run.
+nine players, asked to league-v4. That is their rank *now*, so only the last RECENT games of each
+player are looked up, in the same run that finds them (at most ~20 minutes after they ended).
 
 Stored in docs/data/lobby.json, without PUUIDs (they change with every API key):
     {"version": 1, "matches": {"EUW1_123": {"at": "2026-12-11T10:00:00Z", "end": 1765400000000,
@@ -25,6 +25,7 @@ TIERS = ["IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND",
          "MASTER", "GRANDMASTER", "CHALLENGER"]
 DIVISIONS = ["IV", "III", "II", "I"]
 MASTER_FLOOR = 2800
+RECENT = 5  # games per player that count for the "Elo estimado" (same as ELO_GAMES in shared.js)
 MIN_RANKED = 3  # a game's median needs at least this many ranked players outside the challenge
 
 
@@ -48,6 +49,16 @@ def load(data_dir: Path) -> dict:
     except (FileNotFoundError, ValueError):
         pass
     return {"version": VERSION, "matches": {}}
+
+
+def recent_ids(players: list, n: int = RECENT) -> list:
+    """The last `n` games (no remakes) of every challenge player, newest first, no repeats."""
+    ends = {}
+    for entry in players:
+        games = sorted((m for m in entry["matches"] if not m.get("remake")), key=lambda m: m.get("end") or 0)
+        for m in games[-n:]:
+            ends[m["id"]] = max(ends.get(m["id"], 0), m.get("end") or 0)
+    return sorted(ends, key=lambda i: (ends[i], i), reverse=True)
 
 
 def solo_score(client, platform: str, puuid: str, ranks: dict):
@@ -90,7 +101,7 @@ def update(client, platform: str, match_route: str, data_dir: Path, match_ids: l
             rows.append([part.get("teamId"), None if key else solo_score(client, platform, part["puuid"], ranks), key])
         known[mid] = {"at": now_iso, "end": info.get("gameEndTimestamp"), "players": rows}
         done += 1
-    # games no longer in the challenge (a player removed from config.json) are dropped
+    # games that are no longer anyone's last RECENT are dropped
     wanted = set(match_ids)
     for mid in [m for m in known if m not in wanted]:
         del known[mid]
