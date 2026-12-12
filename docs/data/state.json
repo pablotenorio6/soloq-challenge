@@ -12,15 +12,21 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "jaimote#euw",
+    "since": "2026-12-12T11:23:55Z",
+    "games": 21
+   }
+  ],
   "liveAnalysis": {
-   "games": 2,
+   "games": 1,
    "calls": 15,
-   "pending": 95
+   "pending": 39
   },
-  "digest": "f980af7a0aa3ce8a9f68a6241cf202f658c2c87f5d52244a58476c62248e5e79",
-  "updatedAt": "2026-12-12T11:21:00Z",
-  "checkedAt": "2026-12-12T11:21:00Z"
+  "digest": "7ce6c0a56335cb96b6465e1bad3090c5cd8eb2303b96369101080a9f61b9cf82",
+  "updatedAt": "2026-12-12T11:23:55Z",
+  "checkedAt": "2026-12-12T11:23:55Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -7496,12 +7502,12 @@
    "name": "El Yeimout",
    "riotId": "Jaimote#EUW",
    "profileIconId": 578,
-   "level": 591,
+   "level": 592,
    "rank": {
     "tier": "SILVER",
-    "division": "IV",
-    "lp": 75,
-    "wins": 12,
+    "division": "III",
+    "lp": 5,
+    "wins": 13,
     "losses": 8,
     "hotStreak": false
    },
@@ -7633,6 +7639,14 @@
      "division": "IV",
      "lp": 75,
      "wins": 12,
+     "losses": 8
+    },
+    {
+     "t": "2026-12-12T11:23:55Z",
+     "tier": "SILVER",
+     "division": "III",
+     "lp": 5,
+     "wins": 13,
      "losses": 8
     }
    ],
@@ -8059,19 +8073,9 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-12T10:54:49Z",
-   "gameLength": 1460,
-   "seenAt": "2026-12-12T11:21:00Z",
+   "gameLength": 1634,
+   "seenAt": "2026-12-12T11:23:55Z",
    "gameId": "8073969008"
-  },
-  {
-   "key": "jaimote#euw",
-   "championId": 48,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-12T10:56:08Z",
-   "gameLength": 1385,
-   "seenAt": "2026-12-12T11:21:00Z",
-   "gameId": "8073962397"
   }
  ]
 }
