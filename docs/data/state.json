@@ -12,15 +12,21 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "bodyunity#5693",
+    "since": "2026-12-12T16:18:39Z",
+    "games": 52
+   }
+  ],
   "liveAnalysis": {
-   "games": 3,
+   "games": 2,
    "calls": 14,
-   "pending": 239
+   "pending": 146
   },
-  "digest": "4fec072190d1b1b3acec68df55de4892b4788840c3e023f6553d0c21c0218cf7",
-  "updatedAt": "2026-12-12T16:15:37Z",
-  "checkedAt": "2026-12-12T16:15:37Z"
+  "digest": "3d34cd0010067173dde9213339b593c93304429057d10c5da0ea0a1550d0b290",
+  "updatedAt": "2026-12-12T16:18:39Z",
+  "checkedAt": "2026-12-12T16:18:39Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -1515,10 +1521,10 @@
    "profileIconId": 4,
    "level": 36,
    "rank": {
-    "tier": "GOLD",
-    "division": "I",
-    "lp": 95,
-    "wins": 35,
+    "tier": "PLATINUM",
+    "division": "IV",
+    "lp": 25,
+    "wins": 36,
     "losses": 17,
     "hotStreak": false
    },
@@ -1914,6 +1920,14 @@
      "division": "I",
      "lp": 95,
      "wins": 35,
+     "losses": 17
+    },
+    {
+     "t": "2026-12-12T16:18:39Z",
+     "tier": "PLATINUM",
+     "division": "IV",
+     "lp": 25,
+     "wins": 36,
      "losses": 17
     }
    ],
@@ -8467,23 +8481,13 @@
  ],
  "live": [
   {
-   "key": "bodyunity#5693",
-   "championId": 121,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-12T15:53:43Z",
-   "gameLength": 1209,
-   "seenAt": "2026-12-12T16:15:37Z",
-   "gameId": "8074239761"
-  },
-  {
    "key": "noahscissors#6673",
    "championId": 245,
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-12T15:54:20Z",
-   "gameLength": 1175,
-   "seenAt": "2026-12-12T16:15:37Z",
+   "gameLength": 1351,
+   "seenAt": "2026-12-12T16:18:39Z",
    "gameId": "8074233138"
   },
   {
@@ -8492,8 +8496,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-12T16:05:08Z",
-   "gameLength": 530,
-   "seenAt": "2026-12-12T16:15:37Z",
+   "gameLength": 705,
+   "seenAt": "2026-12-12T16:18:39Z",
    "gameId": "8074255625"
   }
  ]
