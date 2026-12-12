@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 288,
+   "stored": 289,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "bodyunity#5693",
-    "since": "2026-12-12T01:10:59Z",
-    "games": 48
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "d41ca9373cc973b4ae1063b61f1ffc7e16e312295492042a06b2804412b12b4e",
-  "updatedAt": "2026-12-12T01:10:59Z",
-  "checkedAt": "2026-12-12T01:10:59Z"
+  "digest": "780a0e907b7f8baae0293f6d9db5434647fc2ab5a399602f6a93102c70bc150b",
+  "updatedAt": "2026-12-12T01:13:50Z",
+  "checkedAt": "2026-12-12T01:13:50Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -1496,8 +1490,8 @@
    "rank": {
     "tier": "GOLD",
     "division": "I",
-    "lp": 15,
-    "wins": 32,
+    "lp": 45,
+    "wins": 33,
     "losses": 16,
     "hotStreak": true
    },
@@ -1862,11 +1856,40 @@
      "lp": 15,
      "wins": 32,
      "losses": 16
+    },
+    {
+     "t": "2026-12-12T01:13:50Z",
+     "tier": "GOLD",
+     "division": "I",
+     "lp": 45,
+     "wins": 33,
+     "losses": 16
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:00:25Z",
    "matches": [
+    {
+     "id": "EUW1_8073778236",
+     "end": 1797037897484,
+     "duration": 1405,
+     "champion": "Khazix",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 7,
+     "deaths": 1,
+     "assists": 8,
+     "cs": 222,
+     "vision": 21,
+     "damage": 15944,
+     "gold": 12826,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2408,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8073758937",
      "end": 1797035959169,
@@ -1968,9 +1991,7 @@
      "gold": 14336,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1959,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8072687483",
