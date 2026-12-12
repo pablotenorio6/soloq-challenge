@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 293,
+   "stored": 294,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "noahscissors#6673",
-    "since": "2026-12-12T10:12:39Z",
-    "games": 50
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "21710f7d46480db7df6ef4c1d79b78469b24b3313f716120c79e8425c46456cb",
-  "updatedAt": "2026-12-12T10:12:39Z",
-  "checkedAt": "2026-12-12T10:12:39Z"
+  "digest": "25aa4f7c3f8774dcb34480190576bc6f45a426f7b3087c6314449b831b9d23a8",
+  "updatedAt": "2026-12-12T10:15:13Z",
+  "checkedAt": "2026-12-12T10:15:13Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -4219,6 +4213,27 @@
    "unrankedAt": "2026-12-07T16:59:06Z",
    "matches": [
     {
+     "id": "EUW1_8073933788",
+     "end": 1797070361822,
+     "duration": 1735,
+     "champion": "Ekko",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 4,
+     "deaths": 2,
+     "assists": 3,
+     "cs": 216,
+     "vision": 41,
+     "damage": 18939,
+     "gold": 11650,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2335,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8073711470",
      "end": 1797033524791,
      "duration": 2106,
@@ -4319,9 +4334,7 @@
      "gold": 14965,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2440,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8073330960",
