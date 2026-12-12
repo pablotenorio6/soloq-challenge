@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 289,
+   "stored": 290,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 15,
-   "pending": 46
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "bc9bcfcae8c5d299f6d96e8feb548704da0dfec06ffa905f7c5a882843764283",
-  "updatedAt": "2026-12-12T01:44:06Z",
-  "checkedAt": "2026-12-12T01:44:06Z"
+  "digest": "1f73a964e7c24bc1e92be850de5e619769b5ff4d2425832259c34ad87c70b8be",
+  "updatedAt": "2026-12-12T01:47:05Z",
+  "checkedAt": "2026-12-12T01:47:05Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -1486,12 +1486,12 @@
    "name": "Pini",
    "riotId": "BodyUnity#5693",
    "profileIconId": 4,
-   "level": 35,
+   "level": 36,
    "rank": {
     "tier": "GOLD",
     "division": "I",
-    "lp": 45,
-    "wins": 33,
+    "lp": 75,
+    "wins": 34,
     "losses": 16,
     "hotStreak": true
    },
@@ -1864,11 +1864,40 @@
      "lp": 45,
      "wins": 33,
      "losses": 16
+    },
+    {
+     "t": "2026-12-12T01:47:05Z",
+     "tier": "GOLD",
+     "division": "I",
+     "lp": 75,
+     "wins": 34,
+     "losses": 16
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:00:25Z",
    "matches": [
+    {
+     "id": "EUW1_8073804822",
+     "end": 1797039966964,
+     "duration": 1737,
+     "champion": "Khazix",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 17,
+     "deaths": 1,
+     "assists": 6,
+     "cs": 229,
+     "vision": 28,
+     "damage": 32547,
+     "gold": 16859,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2246,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8073778236",
      "end": 1797037897484,
@@ -1970,9 +1999,7 @@
      "gold": 15019,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2072,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8072717499",
@@ -7836,16 +7863,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "bodyunity#5693",
-   "championId": 121,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-12T01:16:39Z",
-   "gameLength": 1532,
-   "seenAt": "2026-12-12T01:44:06Z",
-   "gameId": "8073804822"
-  }
- ]
+ "live": []
 }
