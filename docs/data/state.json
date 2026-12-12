@@ -12,15 +12,21 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "noahscissors#6673",
+    "since": "2026-12-12T18:30:37Z",
+    "games": 62
+   }
+  ],
   "liveAnalysis": {
-   "games": 3,
+   "games": 2,
    "calls": 15,
-   "pending": 188
+   "pending": 126
   },
-  "digest": "fa99647ab1fd580cb01f17618138bca6da2ee23ae8e31e4ec2bbe9b69fe2ab8e",
-  "updatedAt": "2026-12-12T18:27:45Z",
-  "checkedAt": "2026-12-12T18:27:45Z"
+  "digest": "21ff7f8344395462e854b52e0e528d1fd6d420729f60efaefd69c06922f4218b",
+  "updatedAt": "2026-12-12T18:30:37Z",
+  "checkedAt": "2026-12-12T18:30:37Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -3975,9 +3981,9 @@
    "level": 37,
    "rank": {
     "tier": "GOLD",
-    "division": "II",
-    "lp": 87,
-    "wins": 36,
+    "division": "I",
+    "lp": 17,
+    "wins": 37,
     "losses": 24,
     "hotStreak": false
    },
@@ -4429,6 +4435,14 @@
      "division": "II",
      "lp": 87,
      "wins": 36,
+     "losses": 24
+    },
+    {
+     "t": "2026-12-12T18:30:37Z",
+     "tier": "GOLD",
+     "division": "I",
+     "lp": 17,
+     "wins": 37,
      "losses": 24
     }
    ],
@@ -8742,19 +8756,9 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-12T18:02:12Z",
-   "gameLength": 1419,
-   "seenAt": "2026-12-12T18:27:45Z",
+   "gameLength": 1591,
+   "seenAt": "2026-12-12T18:30:37Z",
    "gameId": "8074382764"
-  },
-  {
-   "key": "noahscissors#6673",
-   "championId": 245,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-12T17:44:02Z",
-   "gameLength": 2477,
-   "seenAt": "2026-12-12T18:27:45Z",
-   "gameId": "8074357990"
   },
   {
    "key": "colorgina#1270",
@@ -8762,8 +8766,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-12T18:26:50Z",
-   "gameLength": -54,
-   "seenAt": "2026-12-12T18:27:45Z",
+   "gameLength": 118,
+   "seenAt": "2026-12-12T18:30:37Z",
    "gameId": "8074406133"
   }
  ]
