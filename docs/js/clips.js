@@ -5,6 +5,7 @@
 // Each card plays its clip in place on demand (the iframe is created on «Ver clip»), so a long
 // list does not load dozens of players.
 import { esc, store, DEMO, loadJson, playerLink, loadingHtml } from './shared.js';
+import { keepUi } from './keep.js';
 
 const ROUTE = 'clips';
 const fmtWhen = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
@@ -39,7 +40,7 @@ export function embedUrl(link, host = location.hostname) {
 }
 
 /* ---------- data ---------- */
-const st = { clips: null, error: null };
+const st = { clips: null, error: null, drawn: '' };
 const mounted = root => root.dataset.route === ROUTE;
 
 // null while state.json has not arrived: how many clips there are is not known yet (not «none»).
@@ -50,10 +51,7 @@ export async function fetchClips() {
     return null;
   }
   if (!(Number(store.state.meta?.clips) > 0)) return [];
-  // not loadJson: that one caches for the whole visit, and clips arrive while the page is open
-  const res = await fetch(`data/clips.json?t=${Date.now()}`, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return (await res.json()).clips || [];
+  return (await loadJson('clips')).clips || [];
 }
 
 function viewOf(key) {
@@ -108,14 +106,21 @@ function cardHtml(c, shift, size = '') {
     </article>`;
 }
 
+// Repaints only what changed: a refresh with the same clips leaves the page (and the focus) alone.
 function render(root, params) {
+  const html = pageHtml(params);
+  if (html === st.drawn && root.querySelector('#clip-h')) return;
+  st.drawn = html;
+  keepUi(root, () => { root.innerHTML = html; });
+}
+
+function pageHtml(params) {
   const sel = String(params?.query?.get('jugador') || '').toLowerCase();
   const head = `<div class="block-head"><h2 id="clip-h">Clips</h2>
       <p class="hint">Las mejores jugadas (y las peores) de los seis. Sube el clip a Medal, YouTube, Twitch, TikTok o Streamable y pega el enlace en el formulario: sale aquí en la siguiente actualización.</p></div>`;
   const top = `<div class="clip-top">${formButton()}</div>`;
   if (st.clips == null) {
-    root.innerHTML = `<section class="block" aria-labelledby="clip-h">${head}${top}${st.error ? `<p class="empty">No se pudieron cargar los clips (${esc(st.error.message)}).</p>` : loadingHtml('Cargando clips…', 3)}</section>`;
-    return;
+    return `<section class="block" aria-labelledby="clip-h">${head}${top}${st.error ? `<p class="empty">No se pudieron cargar los clips (${esc(st.error.message)}).</p>` : loadingHtml('Cargando clips…', 3)}</section>`;
   }
   const shift = DEMO ? store.demoShift : 0;
   const list = sel ? st.clips.filter(c => (c.players || []).includes(sel)) : st.clips;
@@ -123,7 +128,7 @@ function render(root, params) {
   const empty = st.clips.length
     ? `<p class="empty clip-empty">Aún no hay clips de ${esc(p?.name || 'este jugador')}. <a href="#/clips">Ver todos</a></p>`
     : '<p class="empty clip-empty">Aún no hay ningún clip. Sé el primero en dejar a alguien en evidencia.</p>';
-  root.innerHTML = `<section class="block" aria-labelledby="clip-h">${head}
+  return `<section class="block" aria-labelledby="clip-h">${head}
       <div class="clip-bar">${filterHtml(sel)}${top}</div>
       ${list.length ? `<div class="clips">${list.map((c, i, all) => cardHtml(c, shift, clipSizes(all.length)[i])).join('')}</div>` : empty}
     </section>`;
@@ -147,6 +152,7 @@ export const clipsPage = {
   title: 'Clips',
   mount(root, params) {
     lastRoot = root; lastParams = params;
+    st.drawn = '';
     if (st.clips == null) st.error = null; // a failure of an earlier visit is retried, not shown
     root.addEventListener('click', onClick);
     render(root, params);

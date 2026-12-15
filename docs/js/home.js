@@ -7,6 +7,7 @@ import {
   tierIdx, rankName, rankFull, scoreName, tierAt, tierClass,
   champName, champImg, avatar, champStats, store, dataFile, loadingHtml, DEMO, loadJson,
 } from './shared.js';
+import { keepUi } from './keep.js';
 import {
   TZ, madridMidnight, perMinute, pentaCount, roleStats, lpSince,
   gameRecords, busiestDay, groupChampion, headToHead,
@@ -427,8 +428,11 @@ function renderAwards(v) {
   // the minute-by-minute repaint leaves the cards alone when nothing changed (keeps focus)
   const sig = `${awardsOpen}|${html}`;
   if (awardsDrawn.box === box && awardsDrawn.sig === sig) return;
+  const refreshed = awardsDrawn.box === box && awardsDrawn.sig.startsWith(`${awardsOpen}|`); // new data, not the button
   Object.assign(awardsDrawn, { box, sig });
-  box.innerHTML = html;
+  if (refreshed) keepUi(box, () => { box.innerHTML = html; });
+  else box.innerHTML = html;
+  if (refreshed) box.querySelectorAll('.award.extra').forEach(el => { el.style.animation = 'none'; }); // already on screen
   more.hidden = sorted.length <= AWARDS_SHOWN;
   more.innerHTML = `<button type="button" class="btn-link" id="awards-toggle" aria-expanded="${awardsOpen}" aria-controls="awards">${awardsOpen ? 'Ver menos premios' : `Ver los ${sorted.length} premios`}</button>`;
   $('#awards-toggle').addEventListener('click', () => {
@@ -656,7 +660,7 @@ function update(root) {
     statsData = s;
     if (store.view && document.getElementById('awards')) { renderAwards(store.view); renderNews(store.view); renderLabels(store.view); }
   }).catch(() => { /* the awards that need stats.json are left out */ });
-  if (!pickemCfg) loadJson('pickem').then(c => { pickemCfg = c; if (document.getElementById('news')) renderNews(store.view); }).catch(() => {});
+  loadJson('pickem').then(c => { if (c === pickemCfg) return; pickemCfg = c; if (document.getElementById('news')) renderNews(store.view); }).catch(() => {});
   fetchClips().then(c => { if (JSON.stringify(c) !== JSON.stringify(clipsData)) { clipsData = c; if (document.getElementById('news')) renderNews(store.view); } }).catch(() => {});
   renderLiveGames(v);
   renderRace(v);

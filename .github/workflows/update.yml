@@ -87,12 +87,14 @@ jobs:
       # fingerprint (every tracked file of docs/ outside docs/data/) is published as build.txt.
       # New data alone is published at most every MIN_GAP seconds: with someone playing a pass
       # runs every ~3 min, and ~20 Pages deployments an hour made them slow, cancel each other and
-      # fail ("Deployment failed, try again later", 13/12 from 19:00). New code always goes out.
+      # fail ("Deployment failed, try again later", 13/12 from 19:00). New code always goes out, and so
+      # does the last pass of a session (cadence no longer fast): the next one is 20 min away.
       - name: Comprobar si la web esta al dia
         id: check
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
           MIN_GAP: 360
+          CADENCE: ${{ steps.update.outputs.cadence }}
         run: |
           digest() { python3 -c "import json,sys; print(json.load(sys.stdin)['meta']['digest'])" 2>/dev/null; }
           live_state=$(curl -fsSL "${BASE_URL}/data/state.json?t=$(date +%s)" || true)
@@ -101,11 +103,13 @@ jobs:
           here=$(digest < docs/data/state.json)
           code=$(git ls-files -z docs | grep -zv '^docs/data/' | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)
           echo "${code}" > docs/build.txt
+          # The running page compares this with build.txt to notice new code (docs/js/build-check.js).
+          echo "export const BUILD = '${code}';" > docs/js/build.js
           live_code=$(curl -fsSL "${BASE_URL}/build.txt?t=$(date +%s)" 2>/dev/null | tr -d '[:space:]' || true)
           echo "Codigo de la web: aqui ${code}, publicado ${live_code:-ninguno}"
           if [ "$live_code" != "$code" ] || [ "${GITHUB_EVENT_NAME}" = "push" ]; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
-          elif [ "$live" != "$here" ] && [ "${live_age}" -lt "${MIN_GAP}" ]; then
+          elif [ "$live" != "$here" ] && [ "${CADENCE}" = "fast" ] && [ "${live_age}" -lt "${MIN_GAP}" ]; then
             echo "publish=false" >> "$GITHUB_OUTPUT"
             echo "La web tiene datos de hace ${live_age} s: los nuevos salen en la proxima pasada (como mucho una publicacion cada ${MIN_GAP} s)."
           elif [ "$live" != "$here" ]; then

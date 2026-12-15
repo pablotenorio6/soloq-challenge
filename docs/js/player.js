@@ -10,6 +10,7 @@ import { TZ } from './stats.js';
 import { loadStats } from './matches.js';
 import { lineChart } from './charts.js';
 import { minimapSvg } from './minimap.js';
+import { keepUi } from './keep.js';
 import { assignLabels, duelOf, labelPlayers, labelRanking, LABELS, RECORDS, recordsOf, tablistHtml, showPanel, tabKey } from './compare.js';
 
 /* ---------- format ---------- */
@@ -658,9 +659,9 @@ export const playerPage = {
       st.stats = s;
       st.error = null;
       // the user may have left the page while stats.json was downloading
-      if (lastRoot === root && lastParams === params) render(root, params, false);
+      if (lastRoot === root && lastParams === params) keepUi(root, () => render(root, params, false));
     }).catch(() => {});
-    render(root, params, false);
+    keepUi(root, () => render(root, params, false));
   },
   unmount() {
     if (lastRoot) { lastRoot.removeEventListener('click', onClick); lastRoot.removeEventListener('keydown', onKey); }

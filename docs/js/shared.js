@@ -1,6 +1,7 @@
 // Shared helpers for every page: constants, formatting, rank maths, Data Dragon images,
 // the derived view of state.json and the data store (load, ?demo, periodic refresh hooks).
 import { DDRAGON, champName, champImg, champByKey, profileIconUrl, resolveVersion, loadSet } from './ddragon.js';
+import { loadJson, newCheck, lastError } from './fresh.js';
 
 /* ---------- constantes ---------- */
 export const TIERS = ['IRON', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'EMERALD', 'DIAMOND', 'MASTER', 'GRANDMASTER', 'CHALLENGER'];
@@ -15,11 +16,6 @@ export const POS_ES = { TOP: 'Top', JUNGLE: 'Jungla', MIDDLE: 'Mid', BOTTOM: 'AD
 export const MULTI_ES = { 2: 'Doble', 3: 'Triple', 4: 'Cuádruple', 5: 'Pentakill' };
 export { DDRAGON };
 export const DEMO = new URLSearchParams(location.search).has('demo');
-export const REFRESH_MS = 5 * 60 * 1000;
-// While the collector runs in its fast lane (someone in a soloQ game: state.json → meta.cadence
-// "fast", a pass every 2-3 min), the open page asks for new data every minute instead.
-export const REFRESH_FAST_MS = 60 * 1000;
-export const refreshMs = () => (store.state?.meta?.cadence === 'fast' ? REFRESH_FAST_MS : REFRESH_MS);
 export const MIN_GAMES = 5;
 // LP medios por partida mientras no haya lecturas suficientes para medirlos en cada jugador.
 const DEFAULT_GAIN = 24;
@@ -360,24 +356,25 @@ function loadChampions() {
 export const dataFile = () => (DEMO ? 'demo' : 'state');
 
 // Reads state.json (or demo.json with ?demo). On the first failed load the error is kept
-// in store.error so pages can explain it; later failures keep the last good data.
+// in store.error so pages can explain it; later failures keep the last good data. Every call is a
+// new check: the pages repainted at the end ask again for the files they use. Returns whether it worked.
 export async function load(first) {
   const file = dataFile();
+  newCheck();
+  let st;
   try {
-    const res = await fetch(`data/${file}.json?t=${Date.now()}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    let st = await res.json();
-    if (DEMO) st = shiftDemo(st);
-    store.state = st;
-    store.error = null;
-    markReady();
+    st = await loadJson(file);
   } catch (e) {
     if (first) { store.error = e; notify(); }
-    return;
+    return false;
   }
+  if (st !== store.state) store.state = DEMO ? shiftDemo(st) : st;
+  store.error = null;
+  markReady();
   if (!store.ddVersion) store.ddVersion = await resolveVersion(store.state.meta?.ddragonVersion || null);
   recompute();
   loadChampions();
+  return !lastError(file);
 }
 
 // Match files (stats.json, matches/, derived/, timelines/): the demo keeps its own copies under data/demo/.
@@ -405,14 +402,5 @@ export const fmtInt = new Intl.NumberFormat('es-ES');
 export const fmtDur = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 export const playerByKey = key => store.view?.players.find(p => String(p.key || '').toLowerCase() === String(key || '').toLowerCase()) || null;
 
-// Static JSON next to the page (rules.json and future files), cached per session.
-const jsonCache = new Map();
-export function loadJson(name) {
-  if (!jsonCache.has(name)) {
-    jsonCache.set(name, fetch(`data/${name}.json?t=${Date.now()}`, { cache: 'no-store' }).then(res => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    }).catch(e => { jsonCache.delete(name); throw e; }));
-  }
-  return jsonCache.get(name);
-}
+// Any other file under data/ (stats.json, clips.json, rules.json, a match…): see fresh.js.
+export { loadJson };

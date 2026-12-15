@@ -8,6 +8,8 @@ import {
   esc, store, DEMO, POS_ES, ago, liveMinute, queueName, playerByKey, playerLink, matchHref, loadingHtml,
   tierClass, rankName, avatar, fmtInt, stateReady,
 } from './shared.js';
+import { request } from './fresh.js';
+import { keepUi } from './keep.js';
 import { loadSets, champImg, champByKey, champName, spellIcon, runeIcon, skinTileUrl, skinSplashUrl } from './ddragon.js';
 import { buildGame, fmtPoints, fmtPct, fmtDec, scoreLabel, CLASS_ES } from './live-model.js';
 import { DD_WAIT_MS } from './matches.js';
@@ -36,11 +38,11 @@ async function fetchDoc(root, id) {
   st.loading = true;
   try {
     await stateReady(); // demo dates need store.demoShift
-    const res = await fetch(`${file(id)}?t=${Date.now()}`, { cache: 'no-store' });
+    const res = await request(`${file(id)}?t=${Date.now()}`, { read: 'json' });
     if (st.id !== id) return;
-    if (res.status === 404) { st.gone = true; st.doc = null; }
+    if (res.status === 404) { st.gone = true; st.doc = null; st.error = null; }
     else if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    else { st.doc = shift(await res.json()); st.gone = false; st.error = null; }
+    else { st.doc = shift(res.body); st.gone = false; st.error = null; }
   } catch (e) {
     if (st.id !== id) return;
     if (!st.doc) st.error = `No se pudo cargar la partida (${esc(e.message)}).`;
@@ -340,13 +342,14 @@ function paint(root) {
   }
   if (html === st.sig) return;
   st.sig = html;
-  root.innerHTML = `<div class="lg">${html}</div>`;
+  keepUi(root, () => { root.innerHTML = `<div class="lg">${html}</div>`; });
 }
 
 function update(root) {
   if (root.dataset.route !== ROUTE || !st.id) return;
   const checked = store.state?.meta?.checkedAt || null;
-  if (checked && checked !== st.checked && !st.loading) {
+  // (a failed read is tried again on the next repaint)
+  if (checked && (checked !== st.checked || st.error) && /^\d+$/.test(st.id) && !st.loading) {
     const first = st.checked == null;
     st.checked = checked;
     if (!first || !st.doc) fetchDoc(root, st.id);

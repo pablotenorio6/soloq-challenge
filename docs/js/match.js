@@ -14,6 +14,7 @@ import {
 import { lineChart, barHtml } from './charts.js';
 import { mountReplay } from './replay.js';
 import { DD_WAIT_MS } from './matches.js';
+import { keepUi } from './keep.js';
 
 const TABS = [
   { id: 'resumen', label: 'Resumen' },
@@ -445,7 +446,8 @@ function destroyCharts(keepPlaying = false) {
   if (st.replay) { st.replay.destroy(keepPlaying); st.replay = null; }
 }
 
-async function ensureTimeline(root) {
+// again: a second try of one that did not come; the page only changes if it comes this time.
+async function ensureTimeline(root, again = false) {
   if (st.timeline !== undefined || !st.data || st.data.M.m.remake) return;
   const id = st.id;
   let tl;
@@ -454,7 +456,7 @@ async function ensureTimeline(root) {
   } catch { tl = null; }
   if (st.id !== id) return; // another match opened meanwhile: this timeline is not its own
   st.timeline = tl;
-  if (root.dataset.route !== 'partida') return;
+  if (root.dataset.route !== 'partida' || (again && !tl)) return;
   if (st.tab === 'graficas' || st.tab === 'reproductor') renderTab(root);
 }
 
@@ -544,7 +546,8 @@ function render(root) {
 }
 
 function message(root, text) {
-  root.innerHTML = `<section class="block"><div class="block-head"><h2>Partida</h2></div><p class="empty">${text} <a href="#/partidas">Ver el historial</a></p></section>`;
+  if (root.querySelector('.empty')?.dataset.msg === text) return;
+  root.innerHTML = `<section class="block"><div class="block-head"><h2>Partida</h2></div><p class="empty" data-msg="${esc(text)}">${text} <a href="#/partidas">Ver el historial</a></p></section>`;
 }
 
 function requestIcons(root) {
@@ -573,6 +576,36 @@ function update(root) {
   render(root);
 }
 
+function fetchMatch(root) {
+  const id = st.id;
+  stateReady()
+    .then(() => {
+      if (!matchFilesReady()) throw noMatchDataError();
+      return Promise.all([loadJson(matchData(`matches/${id}`)), loadJson(matchData(`derived/${id}`)).catch(() => null)]);
+    })
+    .then(([m, d]) => {
+      if (st.id !== id || st.raw) return;
+      Object.assign(st, { raw: { m, d }, error: null, failed: false });
+      update(root);
+      if (st.tab === 'graficas' || st.tab === 'reproductor') ensureTimeline(root);
+    })
+    .catch(e => {
+      if (st.id !== id || st.raw) return;
+      st.failed = true;
+      st.error = e.code === NO_MATCH_DATA ? esc(e.message) : /404/.test(e.message) ? 'Esta partida no está guardada (puede que aún no se haya descargado o que no sea del reto).' : `No se pudo cargar la partida (${esc(e.message)}).`;
+      if (root.dataset.route === 'partida') update(root);
+    });
+}
+function fetchDerived(root) {
+  const id = st.id;
+  loadJson(matchData(`derived/${id}`)).then(d => {
+    if (st.id !== id || !st.raw || st.raw.d) return;
+    st.raw.d = d;
+    st.key = null; // drawn again with it
+    keepUi(root, () => update(root));
+  }).catch(() => {});
+}
+
 export const matchPage = {
   get title() { return st.title || 'Partida'; },
   mount(root, params) {
@@ -581,23 +614,20 @@ export const matchPage = {
     const tab = rawTab === 'replay' ? 'reproductor' : rawTab;
     const t0 = params.query?.has('t') ? Number(params.query.get('t')) : null;
     const view = params.query?.get('ver');
-    Object.assign(st, { title: null, id, tab: TABS.some(t => t.id === tab) ? tab : 'resumen', statView: statView(view).id, data: null, raw: null, error: null, rendered: false, timeline: undefined, focus: null, key: null, ddReady: false, ddWaited: false, ddAsked: false, replay: null, t0: Number.isFinite(t0) ? t0 : null });
+    Object.assign(st, { title: null, id, tab: TABS.some(t => t.id === tab) ? tab : 'resumen', statView: statView(view).id, data: null, raw: null, error: null, rendered: false, timeline: undefined, focus: null, key: null, failed: false, ddReady: false, ddWaited: false, ddAsked: false, replay: null, t0: Number.isFinite(t0) ? t0 : null });
     if (!/^[A-Z0-9]+_\d+$/.test(id)) { st.error = `«${esc(id)}» no es un identificador de partida válido.`; update(root); return; }
     clearTimeout(st.ddTimer);
     st.ddTimer = setTimeout(() => { if (st.id !== id) return; st.ddWaited = true; if (root.dataset.route === 'partida') update(root); }, DD_WAIT_MS);
     update(root);
-    stateReady()
-      .then(() => {
-        if (!matchFilesReady()) throw noMatchDataError();
-        return Promise.all([loadJson(matchData(`matches/${id}`)), loadJson(matchData(`derived/${id}`)).catch(() => null)]);
-      })
-      .then(([m, d]) => { if (st.id !== id) return; st.raw = { m, d }; update(root); if (st.tab === 'graficas' || st.tab === 'reproductor') ensureTimeline(root); })
-      .catch(e => {
-        if (st.id !== id) return;
-        st.error = e.code === NO_MATCH_DATA ? esc(e.message) : /404/.test(e.message) ? 'Esta partida no está guardada (puede que aún no se haya descargado o que no sea del reto).' : `No se pudo cargar la partida (${esc(e.message)}).`;
-        if (root.dataset.route === 'partida') update(root);
-      });
+    fetchMatch(root);
   },
-  update,
+  update(root) {
+    // Not stored yet, or no network when it opened: asked for again until it is there. Once it is,
+    // only what did not come the first time (the calculated file, the timeline).
+    if (st.failed) fetchMatch(root);
+    else if (st.raw && !st.raw.d) fetchDerived(root);
+    if (st.timeline === null && (st.tab === 'graficas' || st.tab === 'reproductor')) { st.timeline = undefined; ensureTimeline(root, true); }
+    update(root);
+  },
   unmount() { destroyCharts(); st.id = null; },
 };

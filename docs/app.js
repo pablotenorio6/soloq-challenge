@@ -1,8 +1,9 @@
 // Entry point: the parts shared by every page (header, countdown, banner, footer),
 // data loading and the hash router. Each page lives in its own module under js/.
-import { $, esc, fmtDate, fmtDateTime, ago, store, subscribe, load, recompute, DEMO, refreshMs } from './js/shared.js';
+import { $, esc, fmtDate, fmtDateTime, ago, store, subscribe, load, recompute, DEMO } from './js/shared.js';
 import { startRouter, refresh } from './js/router.js';
 import { initTheme } from './js/theme.js';
+import { checkBuild } from './js/build-check.js';
 import './js/motion.js';
 
 /* ---------- cabecera ---------- */
@@ -88,8 +89,28 @@ function renderChrome() {
 initTheme();
 subscribe(() => { renderChrome(); refresh(); });
 startRouter($('#main'));
-load(true);
 setInterval(recompute, 60 * 1000);
-// New data every 5 min, or every minute while someone is playing (see refreshMs).
-function poll() { setTimeout(() => { load(false).finally(poll); }, refreshMs()); }
-if (!DEMO) poll();
+
+// New data and new code: asked for every minute (a 304 with no body when nothing changed, fresh.js),
+// sooner after a failure, and at once when the page comes back: a background tab or a locked phone
+// runs its timers late or not at all.
+const CHECK_MS = 60e3;
+const RETRY_MS = [5e3, 15e3, 30e3];
+const WAKE_GAP_MS = 5e3; // coming back fires several of the events below
+let turn = 0, timer = 0, lastCheck = 0, failures = 0;
+async function check(first = false) {
+  const mine = ++turn; // a newer check replaces one that is still waiting for its answer
+  clearTimeout(timer);
+  lastCheck = Date.now();
+  let ok = false;
+  try { ok = await load(first); } catch (e) { console.error(e); }
+  if (mine !== turn) return;
+  failures = ok ? 0 : failures + 1;
+  if (DEMO) return;
+  timer = setTimeout(check, ok ? CHECK_MS : RETRY_MS[failures - 1] || CHECK_MS);
+  if (ok) checkBuild();
+}
+const wake = () => { if (!DEMO && !document.hidden && Date.now() - lastCheck > WAKE_GAP_MS) check(); };
+document.addEventListener('visibilitychange', wake);
+for (const ev of ['pageshow', 'focus', 'online']) window.addEventListener(ev, wake);
+check(true);

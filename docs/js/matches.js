@@ -5,11 +5,12 @@
 // so a filtered list can be shared and reloaded.
 import {
   esc, store, DEMO, POS_ES, ago, champName, champImg, matchData, matchHref, playerHref, playerLink, champLink, roleLink,
-  playerByKey, refreshMs, stateReady, matchFilesReady, noMatchDataError, NO_MATCH_DATA, replaceHash, loadingHtml,
+  playerByKey, loadJson, stateReady, matchFilesReady, noMatchDataError, NO_MATCH_DATA, replaceHash, loadingHtml,
 } from './shared.js';
 import { TZ, madridDay, gamesPerDay } from './stats.js';
 import { liveStrip } from './live.js';
 import { itemImg, loadSets } from './ddragon.js';
+import { keepUi, onField } from './keep.js';
 
 const PAGE = 25;
 const dec = x => x.toFixed(1).replace('.', ',');
@@ -46,6 +47,7 @@ const dayLabel = ms => fmtDayEs.format(ms);
 let shown = PAGE;
 let filters = {};
 let lastKey = '';
+let lastData = null;
 let liveHtml = '';
 let daysSig = '';
 let fOpen = false; // the folded filters were opened by hand (phone)
@@ -53,21 +55,12 @@ let fOpen = false; // the folded filters were opened by hand (phone)
 const saveShown = () => history.replaceState({ ...(history.state || {}), shown }, '');
 
 /* ---------- data ---------- */
-// stats.json is rebuilt on every collector pass; it is fetched again at most every refreshMs().
-const statsCache = { at: 0, promise: null };
-export function loadStats() {
-  if (!statsCache.promise || Date.now() - statsCache.at > refreshMs()) {
-    statsCache.at = Date.now();
-    const prev = statsCache.promise;
-    statsCache.promise = stateReady()
-      .then(() => {
-        if (!matchFilesReady()) throw noMatchDataError();
-        return fetch(`data/${matchData('stats')}.json?t=${Date.now()}`, { cache: 'no-store' });
-      })
-      .then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
-      .catch(e => { statsCache.promise = prev; statsCache.at = 0; if (prev) return prev; throw e; });
-  }
-  return statsCache.promise;
+// stats.json is rebuilt on every collector pass; asked for again on every check, like state.json
+// (the same object while it has not changed).
+export async function loadStats() {
+  await stateReady();
+  if (!matchFilesReady()) throw noMatchDataError();
+  return loadJson(matchData('stats'));
 }
 
 const resultOf = e => (e.remake ? 'remake' : e.win ? 'victoria' : 'derrota');
@@ -425,15 +418,17 @@ function update(root) {
     if (!ddReady && !ddWaited && store.ddVersion) return;
     // Repaint only when something visible changed (new games, champion and item names, player list),
     // so the minute-by-minute refresh doesn't close an open dropdown or drop keyboard focus.
-    const key = `${data.rows?.length}|${data.rows?.[0]?.id}|${store.ddVersion}|${ddReady}|${champName('LeeSin')}|${store.view.players.length}`;
-    if (key === lastKey) return;
-    const scrolled = window.scrollY;
+    const key = `${store.ddVersion}|${ddReady}|${champName('LeeSin')}|${store.view.players.length}`;
+    if (key === lastKey && data === lastData) return;
     const again = lastKey !== '';
+    if (again && onField(sec)) return; // the next repaint does it, within a minute
     lastKey = key;
-    render(root, data);
-    if (again) window.scrollTo(0, scrolled);
+    lastData = data;
+    if (again) keepUi(root, () => render(root, data));
+    else render(root, data);
   }).catch(e => {
     if (root.dataset.route !== 'partidas') return;
+    lastKey = '';
     const text = e.code === NO_MATCH_DATA ? esc(e.message)
       : `No se pudo leer el historial (data/${esc(matchData('stats'))}.json: ${esc(e.message)}).`;
     sec.innerHTML = `<div class="block-head"><h2>Partidas</h2></div><p class="empty">${text}</p>`;

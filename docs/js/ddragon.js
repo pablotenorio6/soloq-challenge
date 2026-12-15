@@ -1,7 +1,8 @@
 // Data Dragon (Riot's static CDN): version, champion, item, summoner spell and rune names
 // and icons. Each set is fetched once, trimmed to {name, image} and cached in memory and
 // in sessionStorage per version, so moving between pages does not download it again.
-// No dependency on other modules, so any page (and shared.js) can import it.
+// Depends only on fresh.js, so any page (and shared.js) can import it.
+import { request } from './fresh.js';
 
 export const DDRAGON = 'https://ddragon.leagueoflegends.com';
 const LANG = 'es_ES';
@@ -27,8 +28,8 @@ export async function resolveVersion(preferred) {
   const cached = readCache('dd:version');
   if (cached) { dd.version = cached; return dd.version; }
   try {
-    const res = await fetch(`${DDRAGON}/api/versions.json`);
-    const list = res.ok ? await res.json() : [];
+    const res = await request(`${DDRAGON}/api/versions.json`, { read: 'json', cache: 'default' });
+    const list = res.ok ? res.body : [];
     if (list[0]) { dd.version = list[0]; writeCache('dd:version', dd.version); }
   } catch { /* no icons */ }
   return dd.version;
@@ -83,9 +84,9 @@ export function loadSet(name) {
     let data = readCache(key);
     if (!data) {
       try {
-        const res = await fetch(`${DDRAGON}/cdn/${v}/data/${LANG}/${name}.json`);
+        const res = await request(`${DDRAGON}/cdn/${v}/data/${LANG}/${name}.json`, { read: 'json', cache: 'default', timeout: 60e3 });
         if (!res.ok) return null;
-        data = TRIM[name](await res.json());
+        data = TRIM[name](res.body);
         writeCache(key, data);
       } catch { return null; }
     }

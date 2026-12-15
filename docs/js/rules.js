@@ -1,5 +1,6 @@
 // Rules page (#/normas), read from data/rules.json.
 import { esc, loadJson, loadingHtml } from './shared.js';
+import { keepUi } from './keep.js';
 
 const fmtMadrid = new Intl.DateTimeFormat('es-ES', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid',
@@ -34,16 +35,26 @@ function render(root, r) {
     </section>`;
 }
 
+let shown = null; // the rules on screen
+
 export const rulesPage = {
   title: 'Normas',
   mount(root) {
+    shown = null;
     root.innerHTML = `<section class="block">${loadingHtml('Cargando normas…', 3)}</section>`;
+    this.update(root);
+  },
+  // rules.json is edited by hand: repainted only when it changes
+  update(root) {
     loadJson('rules')
-      .then(r => { if (root.dataset.route === 'normas') render(root, r); })
+      .then(r => {
+        if (root.dataset.route !== 'normas' || r === shown) return;
+        shown = r;
+        keepUi(root, () => render(root, r));
+      })
       .catch(e => {
         if (root.dataset.route !== 'normas') return;
         root.innerHTML = `<section class="block"><p class="empty">No se pudo leer data/rules.json (${esc(e.message)}).</p></section>`;
       });
   },
-  update() { /* static content: nothing to refresh */ },
 };

@@ -23,6 +23,7 @@
 //   v1 bets (with 1-vs-1 duels instead of categories) still import: their order and last place
 //   count, their duels do not (the categories replaced them on 09/12/2026).
 import { esc, store, DEMO, loadJson, rankName, sign, score, tierIdx, TIER_ES } from './shared.js';
+import { keepUi } from './keep.js';
 import { madridDay } from './stats.js';
 import { loadStats } from './matches.js';
 
@@ -846,7 +847,12 @@ function betCard(entry, players, i) {
     </article>`;
 }
 
+let closedHtml = ''; // what renderClosed painted last
 function renderClosed(root) {
+  closedHtml = closedPage();
+  root.innerHTML = closedHtml;
+}
+function closedPage() {
   const d = model.data;
   const players = d.players || [];
   const cats = d.categories || [];
@@ -875,7 +881,7 @@ function renderClosed(root) {
       <ol class="pk-blist">${order.map((k, i) => `<li class="pk-brow" style="--c:${colorOf(k, players.findIndex(p => p.key === k))}">
         <span class="pk-pos num">${i + 1}</span><b>${nameLink(players, k)}</b><small>${esc(rankName(viewPlayer(k)?.rank))}</small></li>`).join('')}</ol>
       <p class="hint">Último ahora: <b>${v.lastPlace ? nameLink(players, String(v.lastPlace.key).toLowerCase()) : 'sin decidir'}</b></p></div>` : '';
-  root.innerHTML = `<section class="block" aria-labelledby="pk-h">
+  return `<section class="block" aria-labelledby="pk-h">
       ${head('Pickem', hint)}
       ${bets.length ? `<div class="table-scroll"><table class="board pk-board">
         <thead><tr><th>#</th><th>Quién</th><th class="r">Puntos</th><th><span class="sr-only">Barra</span></th>
@@ -900,6 +906,26 @@ function render(root) {
   return renderClosed(root);
 }
 
+// Once closed there is no form to lose: the bets (when the organizers load them, or more of them) and
+// the points come in by themselves. Repainted only when something on it changes.
+function refreshClosed(root) {
+  const mine = gen;
+  const here = () => mine === gen && mounted(root);
+  const draw = () => {
+    const before = closedHtml;
+    const html = model.mode === 'closed' ? closedPage() : null;
+    if (html != null && html === before && root.querySelector('#pk-h')) return;
+    keepUi(root, () => render(root));
+  };
+  fetchModel().then(m => {
+    if (!here()) return;
+    const isNew = m.mode !== model.mode || m.data !== model.data;
+    if (isNew) { m.stats = model.stats; model = m; }
+    if (model.mode === 'closed') loadStats().then(s => { if (here() && model.mode === 'closed') { model.stats = s; draw(); } }).catch(() => {});
+    if (isNew || model.mode === 'closed') draw();
+  }).catch(() => {});
+}
+
 export const pickemPage = {
   title: 'Pickem',
   mount(root) {
@@ -922,8 +948,8 @@ export const pickemPage = {
   },
   // Called after every data load and once a minute: never repaint the form (it would lose the input).
   update(root) {
-    if (!model) return;
-    if (model.mode === 'closed') return renderClosed(root);
+    if (!model || model.mode === 'loading') return;
+    if (model.mode !== 'open') return refreshClosed(root);
     const count = root.querySelector('#pk-count');
     if (count) count.innerHTML = countdown(model.closesAt);
     if (model.mode === 'open' && Date.now() >= model.closesAt && model.source !== 'demo') return this.mount(root);

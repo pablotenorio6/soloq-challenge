@@ -10,6 +10,7 @@ import { loadStats } from './matches.js';
 import { lineChart } from './charts.js';
 import { champName, champImg } from './ddragon.js';
 import { madridDay, TZ } from './stats.js';
+import { keepUi, onField } from './keep.js';
 
 const ROUTE = 'comparar';
 const dec = (x, n = 1) => (x == null ? '—' : Number(x).toFixed(n).replace('.', ','));
@@ -1009,7 +1010,14 @@ export const comparePage = {
   update(root) {
     loadStats().then(s => {
       if (s !== st.stats) { st.stats = s; st.error = null; }
-      if (mounted(root)) render(root, false);
+      if (!mounted(root) || onField(root)) return; // a drop-down may be open: the next repaint does it
+      // new games: what is unfolded, the scroll of the tables and the games picked on the chart stay
+      const picked = root.querySelector('#cmp-pick')?.innerHTML;
+      keepUi(root, () => {
+        render(root, false);
+        const box = root.querySelector('#cmp-pick');
+        if (box && picked && !box.innerHTML) box.innerHTML = picked;
+      });
     }).catch(() => {});
   },
   unmount() {

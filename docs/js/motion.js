@@ -3,12 +3,15 @@
 // The page is painted by the app's JS on every route change and every data refresh, so a MutationObserver
 // on #main picks up what appears; each choreography runs once per visit to a route (a refresh repaints silently).
 
+import { reloaded } from './build-check.js';
+
 const main = document.getElementById('main');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const WINDOW_MS = 6000; // after this long a visit counts as settled: later repaints are data refreshes
 const OUT = 'cubic-bezier(.2, .8, .2, 1)';
 
-let visitStart = performance.now();
+// a page that loaded itself again for new code is the same visit: nothing comes in twice
+let visitStart = reloaded ? -Infinity : performance.now();
 let done = new Set();
 let tabClick = 0;
 let filterAt = 0; // a history filter was just changed: the list deals in again
@@ -355,7 +358,7 @@ main.addEventListener('click', e => {
 main.addEventListener('change', e => { if (e.target.closest('#fbox')) filterAt = performance.now(); });
 
 // the light sweep across the masthead, once per page load
-if (!reduce.matches) document.querySelector('.masthead')?.classList.add('swept');
+if (!reduce.matches && !reloaded) document.querySelector('.masthead')?.classList.add('swept');
 schedule();
 
 /* ---------- comparar group: compare, pickem, clips ---------- */
