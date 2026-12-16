@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 507,
+   "stored": 508,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "noahscissors#6673",
-    "since": "2026-12-16T20:48:43Z",
-    "games": 80
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "32a078a53e5a5810fc005558ebb6c9d8ab02d29e7874307337995ad3cdccb044",
-  "updatedAt": "2026-12-16T20:48:43Z",
-  "checkedAt": "2026-12-16T20:48:43Z"
+  "digest": "2b50c8fd9c220cf903bc392a466fe6e8a9a7b9fd0985573b137a95293c431926",
+  "updatedAt": "2026-12-16T20:51:25Z",
+  "checkedAt": "2026-12-16T20:51:25Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -6331,9 +6325,9 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "IV",
-    "lp": 87,
+    "lp": 77,
     "wins": 45,
-    "losses": 31,
+    "losses": 32,
     "hotStreak": false
    },
    "startRank": null,
@@ -6913,11 +6907,40 @@
      "lp": 87,
      "wins": 45,
      "losses": 31
+    },
+    {
+     "t": "2026-12-16T20:51:25Z",
+     "tier": "PLATINUM",
+     "division": "IV",
+     "lp": 77,
+     "wins": 45,
+     "losses": 32
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:59:06Z",
    "matches": [
+    {
+     "id": "EUW1_8078700398",
+     "end": 1797454163651,
+     "duration": 1694,
+     "champion": "Ekko",
+     "position": "MIDDLE",
+     "win": false,
+     "remake": false,
+     "kills": 12,
+     "deaths": 5,
+     "assists": 3,
+     "cs": 200,
+     "vision": 26,
+     "damage": 27950,
+     "gold": 12854,
+     "multikill": 4,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2233,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8078644004",
      "end": 1797451468734,
@@ -7019,9 +7042,7 @@
      "gold": 13057,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2359,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8075692207",
