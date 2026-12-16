@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 497,
+   "stored": 498,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "sportmild#3294",
-    "since": "2026-12-16T14:38:54Z",
-    "games": 88
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "3713f6a2c506405909cf70436bab72259092599bd8929a6278fb212f273b089f",
-  "updatedAt": "2026-12-16T14:38:54Z",
-  "checkedAt": "2026-12-16T14:38:54Z"
+  "digest": "64bbc72aea443f4512f9dc4da39bcd49aeedeb5235aa59bf50dfa1916d576c94",
+  "updatedAt": "2026-12-16T14:41:33Z",
+  "checkedAt": "2026-12-16T14:41:33Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -45,9 +39,9 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "II",
-    "lp": 17,
+    "lp": 7,
     "wins": 44,
-    "losses": 43,
+    "losses": 44,
     "hotStreak": false
    },
    "startRank": null,
@@ -715,11 +709,40 @@
      "lp": 17,
      "wins": 44,
      "losses": 43
+    },
+    {
+     "t": "2026-12-16T14:41:33Z",
+     "tier": "PLATINUM",
+     "division": "II",
+     "lp": 7,
+     "wins": 44,
+     "losses": 44
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:35:10Z",
    "matches": [
+    {
+     "id": "EUW1_8078315661",
+     "end": 1797431961550,
+     "duration": 2310,
+     "champion": "Aurora",
+     "position": "TOP",
+     "win": false,
+     "remake": false,
+     "kills": 11,
+     "deaths": 4,
+     "assists": 10,
+     "cs": 305,
+     "vision": 45,
+     "damage": 46196,
+     "gold": 17862,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2209,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8078012078",
      "end": 1797381926772,
@@ -821,9 +844,7 @@
      "gold": 15897,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2208,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8077238039",
