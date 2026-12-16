@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 498,
+   "stored": 499,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "hectras#euw",
-    "since": "2026-12-16T16:18:10Z",
-    "games": 50
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "a2f8d9251315d36c47f1d9a62e979f5afb02cdf9605cdd34f8f1d7aa8217c976",
-  "updatedAt": "2026-12-16T16:18:10Z",
-  "checkedAt": "2026-12-16T16:18:10Z"
+  "digest": "14f55f1d5d9698007bf39b8c17fac5d961e1e1264eeac396906d5384c3befe77",
+  "updatedAt": "2026-12-16T16:20:47Z",
+  "checkedAt": "2026-12-16T16:20:47Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -5206,6 +5200,27 @@
    "unrankedAt": "2026-12-07T17:06:40Z",
    "matches": [
     {
+     "id": "EUW1_8078401488",
+     "end": 1797437899640,
+     "duration": 1717,
+     "champion": "Janna",
+     "position": "UTILITY",
+     "win": true,
+     "remake": false,
+     "kills": 1,
+     "deaths": 4,
+     "assists": 13,
+     "cs": 36,
+     "vision": 72,
+     "damage": 3980,
+     "gold": 7814,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1435,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8078291697",
      "end": 1797428326607,
      "duration": 306,
@@ -5306,9 +5321,7 @@
      "gold": 8259,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1921,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8077256207",
