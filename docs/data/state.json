@@ -11,16 +11,16 @@
    "pending": 0
   },
   "clips": 0,
-  "cadence": "slow",
+  "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 0,
-   "calls": 0,
-   "pending": 0
+   "games": 1,
+   "calls": 14,
+   "pending": 104
   },
-  "digest": "873bb597f564c64276bf4452f7fa796ebbf1777996192768b13baad5f0fbf374",
-  "updatedAt": "2026-12-17T10:21:28Z",
-  "checkedAt": "2026-12-17T10:21:28Z"
+  "digest": "878a5015c407268633cc33f2207d2a9ee8fbc7a6f963dd82ebb2babaa19fdb72",
+  "updatedAt": "2026-12-17T10:42:53Z",
+  "checkedAt": "2026-12-17T10:42:53Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -14165,5 +14165,16 @@
    "error": null
   }
  ],
- "live": []
+ "live": [
+  {
+   "key": "jaimote#euw",
+   "championId": 48,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2026-12-17T10:28:49Z",
+   "gameLength": 737,
+   "seenAt": "2026-12-17T10:42:53Z",
+   "gameId": "8079142608"
+  }
+ ]
 }
