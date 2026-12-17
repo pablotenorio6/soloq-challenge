@@ -12,15 +12,21 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "joinjesus#4825",
+    "since": "2026-12-17T17:59:23Z",
+    "games": 29
+   }
+  ],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 12,
-   "pending": 74
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "6b174df85d095e734b02675f910ef3cae595415bcdbfd11b2d8d41c480751fb1",
-  "updatedAt": "2026-12-17T17:56:10Z",
-  "checkedAt": "2026-12-17T17:56:10Z"
+  "digest": "7e0bc9e9e5a14afa49e737a12ff9d13eba331a3f1b9292b08399b7ae7b0c45bd",
+  "updatedAt": "2026-12-17T17:59:23Z",
+  "checkedAt": "2026-12-17T17:59:23Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -9056,9 +9062,9 @@
    "rank": {
     "tier": "SILVER",
     "division": "I",
-    "lp": 82,
+    "lp": 72,
     "wins": 14,
-    "losses": 13,
+    "losses": 14,
     "hotStreak": false
    },
    "startRank": null,
@@ -9254,6 +9260,14 @@
      "lp": 82,
      "wins": 14,
      "losses": 13
+    },
+    {
+     "t": "2026-12-17T17:59:23Z",
+     "tier": "SILVER",
+     "division": "I",
+     "lp": 72,
+     "wins": 14,
+     "losses": 14
     }
    ],
    "frozenAt": null,
@@ -14589,16 +14603,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "joinjesus#4825",
-   "championId": 245,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-17T17:28:35Z",
-   "gameLength": 1549,
-   "seenAt": "2026-12-17T17:56:10Z",
-   "gameId": "8079460562"
-  }
- ]
+ "live": []
 }
