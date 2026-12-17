@@ -12,15 +12,26 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "bodyunity#5693",
+    "since": "2026-12-17T23:07:13Z",
+    "games": 99
+   },
+   {
+    "key": "sportmild#3294",
+    "since": "2026-12-17T23:07:13Z",
+    "games": 99
+   }
+  ],
   "liveAnalysis": {
-   "games": 2,
-   "calls": 15,
-   "pending": 52
+   "games": 1,
+   "calls": 14,
+   "pending": 20
   },
-  "digest": "8d8f3afa88725718dab7208949b19efe1b800139f41581e981b304e1d534ab6d",
-  "updatedAt": "2026-12-17T23:04:07Z",
-  "checkedAt": "2026-12-17T23:04:07Z"
+  "digest": "c5a7b70df69edc8b2fabfe9374bdc9c38844cca9d286df6d4df8300bd43ad45d",
+  "updatedAt": "2026-12-17T23:07:13Z",
+  "checkedAt": "2026-12-17T23:07:13Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -14734,33 +14745,13 @@
  ],
  "live": [
   {
-   "key": "sportmild#3294",
-   "championId": 85,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-17T22:36:31Z",
-   "gameLength": 1542,
-   "seenAt": "2026-12-17T23:04:07Z",
-   "gameId": "8079857713"
-  },
-  {
-   "key": "bodyunity#5693",
-   "championId": 121,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-17T22:36:31Z",
-   "gameLength": 1542,
-   "seenAt": "2026-12-17T23:04:07Z",
-   "gameId": "8079857713"
-  },
-  {
    "key": "noahscissors#6673",
    "championId": 245,
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-17T22:34:19Z",
-   "gameLength": 1677,
-   "seenAt": "2026-12-17T23:04:07Z",
+   "gameLength": 1864,
+   "seenAt": "2026-12-17T23:07:13Z",
    "gameId": "8079859470"
   }
  ]
