@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 519,
+   "stored": 520,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "bodyunity#5693",
-    "since": "2026-12-17T01:24:24Z",
-    "games": 94
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "cf2567cf741fa174f6566515096610d9907dd8d9429e3512e6bb2d92e3e82360",
-  "updatedAt": "2026-12-17T01:24:24Z",
-  "checkedAt": "2026-12-17T01:24:24Z"
+  "digest": "434e964339484c1c3af673a8eb80150fc94de8abb1cc6dfee07f2023b9dca5d8",
+  "updatedAt": "2026-12-17T01:27:24Z",
+  "checkedAt": "2026-12-17T01:27:24Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -2576,9 +2570,9 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "I",
-    "lp": 30,
+    "lp": 20,
     "wins": 52,
-    "losses": 40,
+    "losses": 41,
     "hotStreak": false
    },
    "startRank": null,
@@ -3318,11 +3312,40 @@
      "lp": 30,
      "wins": 52,
      "losses": 40
+    },
+    {
+     "t": "2026-12-17T01:27:24Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 20,
+     "wins": 52,
+     "losses": 41
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:00:25Z",
    "matches": [
+    {
+     "id": "EUW1_8079008615",
+     "end": 1797470699895,
+     "duration": 1637,
+     "champion": "Diana",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 4,
+     "deaths": 10,
+     "assists": 3,
+     "cs": 164,
+     "vision": 22,
+     "damage": 20093,
+     "gold": 10434,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2010,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8078982974",
      "end": 1797468749915,
@@ -3424,9 +3447,7 @@
      "gold": 17092,
      "multikill": 2,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2280,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8078601157",
