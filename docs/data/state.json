@@ -18,9 +18,9 @@
    "calls": 0,
    "pending": 0
   },
-  "digest": "0b07dfc77ae2e9befdef005f60eb0c561deca2a99948a9a70608ef302509d81b",
-  "updatedAt": "2026-12-17T14:26:02Z",
-  "checkedAt": "2026-12-17T14:26:02Z"
+  "digest": "12bcfdf6c4ebc936014e0a50c19db439a8229ff487c8c0cd82ad5f21620aa161",
+  "updatedAt": "2026-12-17T14:47:32Z",
+  "checkedAt": "2026-12-17T14:47:32Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -8894,8 +8894,8 @@
    "rank": {
     "tier": "SILVER",
     "division": "I",
-    "lp": 52,
-    "wins": 13,
+    "lp": 82,
+    "wins": 14,
     "losses": 13,
     "hotStreak": false
    },
@@ -9083,6 +9083,14 @@
      "division": "I",
      "lp": 52,
      "wins": 13,
+     "losses": 13
+    },
+    {
+     "t": "2026-12-17T14:47:32Z",
+     "tier": "SILVER",
+     "division": "I",
+     "lp": 82,
+     "wins": 14,
      "losses": 13
     }
    ],
