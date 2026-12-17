@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 537,
+   "stored": 538,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "slow",
+  "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 0,
-   "calls": 0,
-   "pending": 0
+   "games": 1,
+   "calls": 11,
+   "pending": 107
   },
-  "digest": "7c42e36da5bc0c8b8e84e8c30c764908ba78ab4e71758a487cec6be62b425d01",
-  "updatedAt": "2026-12-17T16:18:45Z",
-  "checkedAt": "2026-12-17T16:18:45Z"
+  "digest": "cb590069f3542d306079d7c88b2c839b0c7793da265e2e71fc409f0f43fe827a",
+  "updatedAt": "2026-12-17T17:01:36Z",
+  "checkedAt": "2026-12-17T17:01:36Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -2626,7 +2626,7 @@
     "division": "I",
     "lp": 40,
     "wins": 53,
-    "losses": 42,
+    "losses": 43,
     "hotStreak": false
    },
    "startRank": null,
@@ -3390,11 +3390,40 @@
      "lp": 40,
      "wins": 53,
      "losses": 42
+    },
+    {
+     "t": "2026-12-17T17:01:36Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 40,
+     "wins": 53,
+     "losses": 43
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:00:25Z",
    "matches": [
+    {
+     "id": "EUW1_8079386321",
+     "end": 1797525647074,
+     "duration": 644,
+     "champion": "Khazix",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 4,
+     "deaths": 0,
+     "assists": 0,
+     "cs": 80,
+     "vision": 8,
+     "damage": 2401,
+     "gold": 5017,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2221,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8079355135",
      "end": 1797524273157,
@@ -3496,9 +3525,7 @@
      "gold": 11500,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2226,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8078932771",
@@ -14508,5 +14535,16 @@
    "error": null
   }
  ],
- "live": []
+ "live": [
+  {
+   "key": "sportmild#3294",
+   "championId": 84,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2026-12-17T16:52:32Z",
+   "gameLength": 445,
+   "seenAt": "2026-12-17T17:01:36Z",
+   "gameId": "8079416978"
+  }
+ ]
 }
