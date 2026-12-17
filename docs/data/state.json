@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 528,
+   "stored": 530,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 2,
-   "calls": 14,
-   "pending": 62
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "85ea767f6d49fd9f55ac56bfdf04ed1f5c024d046b9483aaba76742c7864b950",
-  "updatedAt": "2026-12-17T12:49:12Z",
-  "checkedAt": "2026-12-17T12:49:12Z"
+  "digest": "01904953f6ef0377e3c853162df3c8580d4a3deefe3c807a557a0e8e5f04deb6",
+  "updatedAt": "2026-12-17T12:52:13Z",
+  "checkedAt": "2026-12-17T12:52:13Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -39,8 +39,8 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "I",
-    "lp": 7,
-    "wins": 48,
+    "lp": 37,
+    "wins": 49,
     "losses": 46,
     "hotStreak": false
    },
@@ -765,11 +765,40 @@
      "lp": 7,
      "wins": 48,
      "losses": 46
+    },
+    {
+     "t": "2026-12-17T12:52:13Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 37,
+     "wins": 49,
+     "losses": 46
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:35:10Z",
    "matches": [
+    {
+     "id": "EUW1_8079194295",
+     "end": 1797511872052,
+     "duration": 1543,
+     "champion": "Naafiri",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 4,
+     "deaths": 0,
+     "assists": 8,
+     "cs": 224,
+     "vision": 20,
+     "damage": 20283,
+     "gold": 13026,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2189,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8079181820",
      "end": 1797509987327,
@@ -871,9 +900,7 @@
      "gold": 18370,
      "multikill": 2,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2015,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8078509648",
@@ -5179,8 +5206,8 @@
    "rank": {
     "tier": "GOLD",
     "division": "I",
-    "lp": 35,
-    "wins": 26,
+    "lp": 65,
+    "wins": 27,
     "losses": 26,
     "hotStreak": true
    },
@@ -5569,11 +5596,40 @@
      "lp": 35,
      "wins": 26,
      "losses": 26
+    },
+    {
+     "t": "2026-12-17T12:52:13Z",
+     "tier": "GOLD",
+     "division": "I",
+     "lp": 65,
+     "wins": 27,
+     "losses": 26
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:06:40Z",
    "matches": [
+    {
+     "id": "EUW1_8079197765",
+     "end": 1797511809201,
+     "duration": 2129,
+     "champion": "Janna",
+     "position": "UTILITY",
+     "win": true,
+     "remake": false,
+     "kills": 2,
+     "deaths": 9,
+     "assists": 23,
+     "cs": 30,
+     "vision": 136,
+     "damage": 8900,
+     "gold": 11142,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1949,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8078893592",
      "end": 1797460564919,
@@ -5675,9 +5731,7 @@
      "gold": 12874,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1976,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8077527970",
@@ -14273,26 +14327,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "sportmild#3294",
-   "championId": 950,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-17T12:24:58Z",
-   "gameLength": 1340,
-   "seenAt": "2026-12-17T12:49:12Z",
-   "gameId": "8079194295"
-  },
-  {
-   "key": "hectras#euw",
-   "championId": 40,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-17T12:14:10Z",
-   "gameLength": 1991,
-   "seenAt": "2026-12-17T12:49:12Z",
-   "gameId": "8079197765"
-  }
- ]
+ "live": []
 }
