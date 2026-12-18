@@ -18,9 +18,9 @@
    "calls": 0,
    "pending": 0
   },
-  "digest": "8e5002ca3b75ae8beeb803143d2b3231c6a312a0cf008f8cddec89efff5f4a51",
-  "updatedAt": "2026-12-18T20:52:37Z",
-  "checkedAt": "2026-12-18T20:52:37Z"
+  "digest": "4a8b30f22923dcefc6efc5f435e1154b5fa60573d8901cfb5f1d3cfb4456eda4",
+  "updatedAt": "2026-12-18T21:14:22Z",
+  "checkedAt": "2026-12-18T21:14:22Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -10430,7 +10430,7 @@
    "name": "Tostini",
    "riotId": "ColorGina#1270",
    "profileIconId": 29,
-   "level": 43,
+   "level": 44,
    "rank": {
     "tier": "PLATINUM",
     "division": "III",
