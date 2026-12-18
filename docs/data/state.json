@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 561,
+   "stored": 562,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 2,
+   "games": 1,
    "calls": 10,
-   "pending": 192
+   "pending": 76
   },
-  "digest": "f10e27bb68d005671970f3c880e19d146fe44e3d2890ac2c3a7fddcb624638a1",
-  "updatedAt": "2026-12-18T13:46:34Z",
-  "checkedAt": "2026-12-18T13:46:34Z"
+  "digest": "d068cdd8f1736e1a6998fb483b8174bcf9462ee873f7e41a77791bacc28ff31c",
+  "updatedAt": "2026-12-18T13:49:46Z",
+  "checkedAt": "2026-12-18T13:49:46Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -7123,10 +7123,10 @@
    "level": 39,
    "rank": {
     "tier": "PLATINUM",
-    "division": "II",
-    "lp": 7,
+    "division": "III",
+    "lp": 97,
     "wins": 50,
-    "losses": 34,
+    "losses": 35,
     "hotStreak": false
    },
    "startRank": null,
@@ -7770,11 +7770,40 @@
      "lp": 7,
      "wins": 50,
      "losses": 34
+    },
+    {
+     "t": "2026-12-18T13:49:46Z",
+     "tier": "PLATINUM",
+     "division": "III",
+     "lp": 97,
+     "wins": 50,
+     "losses": 35
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:59:06Z",
    "matches": [
+    {
+     "id": "EUW1_8080213798",
+     "end": 1797601648006,
+     "duration": 2148,
+     "champion": "Taliyah",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 4,
+     "deaths": 9,
+     "assists": 12,
+     "cs": 264,
+     "vision": 35,
+     "damage": 29756,
+     "gold": 14940,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2283,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8080146161",
      "end": 1797594532023,
@@ -7876,9 +7905,7 @@
      "gold": 22418,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2362,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8078812365",
@@ -15201,23 +15228,13 @@
  ],
  "live": [
   {
-   "key": "noahscissors#6673",
-   "championId": 163,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-18T13:11:09Z",
-   "gameLength": 2020,
-   "seenAt": "2026-12-18T13:46:34Z",
-   "gameId": "8080213798"
-  },
-  {
    "key": "jaimote#euw",
    "championId": 48,
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-18T13:26:39Z",
-   "gameLength": 1094,
-   "seenAt": "2026-12-18T13:46:34Z",
+   "gameLength": 1286,
+   "seenAt": "2026-12-18T13:49:46Z",
    "gameId": "8080229602"
   }
  ]
