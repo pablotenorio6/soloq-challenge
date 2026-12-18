@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 554,
+   "stored": 555,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "jaimote#euw",
-    "since": "2026-12-18T08:55:16Z",
-    "games": 43
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "27482b320e1baa3acfc9bd14ba3c75852831010396d887b1cafa199c6d8a595c",
-  "updatedAt": "2026-12-18T08:55:16Z",
-  "checkedAt": "2026-12-18T08:55:16Z"
+  "digest": "9dfca4b5bd45e2549dd6f5813aa8ce0c5300dfdba2052ce7d2e7f10cf8bc52bb",
+  "updatedAt": "2026-12-18T08:58:12Z",
+  "checkedAt": "2026-12-18T08:58:12Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -14186,6 +14180,27 @@
    "unrankedAt": "2026-12-10T14:21:08Z",
    "matches": [
     {
+     "id": "EUW1_8080075683",
+     "end": 1797584142678,
+     "duration": 1751,
+     "champion": "Tristana",
+     "position": "MIDDLE",
+     "win": false,
+     "remake": false,
+     "kills": 6,
+     "deaths": 7,
+     "assists": 3,
+     "cs": 237,
+     "vision": 29,
+     "damage": 26694,
+     "gold": 12873,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1703,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8079313162",
      "end": 1797522031046,
      "duration": 2148,
@@ -14305,9 +14320,7 @@
      "gold": 18323,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1718,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8079109598",
