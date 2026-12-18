@@ -14,13 +14,13 @@
   "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
+   "games": 2,
    "calls": 12,
-   "pending": 54
+   "pending": 160
   },
-  "digest": "dfad3a88827ed6a85995976e968877f157c7226c0263e776737b38bb8bdbb821",
-  "updatedAt": "2026-12-18T14:33:48Z",
-  "checkedAt": "2026-12-18T14:33:48Z"
+  "digest": "ca84a502b296d716a23f95caf7d8f6690904228bac65ae63adf273e0bb1b75c9",
+  "updatedAt": "2026-12-18T14:36:54Z",
+  "checkedAt": "2026-12-18T14:36:54Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -15255,13 +15255,23 @@
  ],
  "live": [
   {
+   "key": "noahscissors#6673",
+   "championId": 245,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2026-12-18T14:36:38Z",
+   "gameLength": -92,
+   "seenAt": "2026-12-18T14:36:54Z",
+   "gameId": "8080282893"
+  },
+  {
    "key": "jaimote#euw",
    "championId": 48,
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-18T14:12:37Z",
-   "gameLength": 1167,
-   "seenAt": "2026-12-18T14:33:48Z",
+   "gameLength": 1353,
+   "seenAt": "2026-12-18T14:36:54Z",
    "gameId": "8080264778"
   }
  ]
