@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 585,
+   "stored": 586,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 2,
-   "calls": 12,
-   "pending": 46
+   "games": 1,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "ad6c154c50d09797d2e819110af9901eafa7b4b622d5be162865cbd73fc4063b",
-  "updatedAt": "2026-12-19T17:58:47Z",
-  "checkedAt": "2026-12-19T17:58:47Z"
+  "digest": "360635ed10a6779d330733e8400c9bbb728aeba2deda174299e7c87538c6b923",
+  "updatedAt": "2026-12-19T18:01:55Z",
+  "checkedAt": "2026-12-19T18:01:55Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -11673,6 +11673,27 @@
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
     {
+     "id": "EUW1_8081489485",
+     "end": 1797703139974,
+     "duration": 2053,
+     "champion": "LeeSin",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 8,
+     "deaths": 3,
+     "assists": 9,
+     "cs": 221,
+     "vision": 20,
+     "damage": 16200,
+     "gold": 15127,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1870,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8081427428",
      "end": 1797700836775,
      "duration": 2234,
@@ -11773,9 +11794,7 @@
      "gold": 11670,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1760,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8081017798",
@@ -15878,19 +15897,9 @@
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-19T17:57:11Z",
-   "gameLength": 85,
-   "seenAt": "2026-12-19T17:58:47Z",
+   "gameLength": 286,
+   "seenAt": "2026-12-19T18:01:55Z",
    "gameId": "8081523560"
-  },
-  {
-   "key": "colorgina#1270",
-   "championId": 64,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-19T17:24:16Z",
-   "gameLength": 1933,
-   "seenAt": "2026-12-19T17:58:47Z",
-   "gameId": "8081489485"
   },
   {
    "key": "jaimote#euw",
@@ -15898,8 +15907,8 @@
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-19T17:57:11Z",
-   "gameLength": 85,
-   "seenAt": "2026-12-19T17:58:47Z",
+   "gameLength": 286,
+   "seenAt": "2026-12-19T18:01:55Z",
    "gameId": "8081523560"
   }
  ]
