@@ -12,15 +12,21 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "colorgina#1270",
+    "since": "2026-12-19T18:30:48Z",
+    "games": 152
+   }
+  ],
   "liveAnalysis": {
-   "games": 2,
-   "calls": 13,
-   "pending": 93
+   "games": 1,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "7381f3ccd9366595127daffedde775d62fc8b25a76055ff065ffe76a3798f4dd",
-  "updatedAt": "2026-12-19T18:27:25Z",
-  "checkedAt": "2026-12-19T18:27:25Z"
+  "digest": "1d970737691d4cc4c6cd912305c856b664355cab0daa3edb6a277711f6b1f7c0",
+  "updatedAt": "2026-12-19T18:30:48Z",
+  "checkedAt": "2026-12-19T18:30:48Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -10460,11 +10466,11 @@
    "level": 45,
    "rank": {
     "tier": "PLATINUM",
-    "division": "III",
-    "lp": 99,
-    "wins": 74,
+    "division": "II",
+    "lp": 21,
+    "wins": 75,
     "losses": 76,
-    "hotStreak": false
+    "hotStreak": true
    },
    "startRank": null,
    "history": [
@@ -11666,6 +11672,14 @@
      "division": "III",
      "lp": 99,
      "wins": 74,
+     "losses": 76
+    },
+    {
+     "t": "2026-12-19T18:30:48Z",
+     "tier": "PLATINUM",
+     "division": "II",
+     "lp": 21,
+     "wins": 75,
      "losses": 76
     }
    ],
@@ -15897,19 +15911,9 @@
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-19T18:19:44Z",
-   "gameLength": 442,
-   "seenAt": "2026-12-19T18:27:25Z",
+   "gameLength": 658,
+   "seenAt": "2026-12-19T18:30:48Z",
    "gameId": "8081543970"
-  },
-  {
-   "key": "colorgina#1270",
-   "championId": 62,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-19T18:04:05Z",
-   "gameLength": 1295,
-   "seenAt": "2026-12-19T18:27:25Z",
-   "gameId": "8081530513"
   },
   {
    "key": "jaimote#euw",
@@ -15917,8 +15921,8 @@
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-19T18:19:44Z",
-   "gameLength": 442,
-   "seenAt": "2026-12-19T18:27:25Z",
+   "gameLength": 658,
+   "seenAt": "2026-12-19T18:30:48Z",
    "gameId": "8081543970"
   }
  ]
