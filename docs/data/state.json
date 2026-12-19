@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 572,
+   "stored": 573,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-19T01:02:43Z",
-    "games": 139
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "07fd5025b3a79459571314a3cde428eb2c36ed0d51e72d4780d38457ea774684",
-  "updatedAt": "2026-12-19T01:02:43Z",
-  "checkedAt": "2026-12-19T01:02:43Z"
+  "digest": "ae44a05a94f1fd580994f9bae6ed414cca3c2fa639a2630068b9ea6f989454b0",
+  "updatedAt": "2026-12-19T01:05:35Z",
+  "checkedAt": "2026-12-19T01:05:35Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -11556,6 +11550,27 @@
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
     {
+     "id": "EUW1_8080935944",
+     "end": 1797642191292,
+     "duration": 2146,
+     "champion": "LeeSin",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 9,
+     "deaths": 4,
+     "assists": 8,
+     "cs": 210,
+     "vision": 21,
+     "damage": 19592,
+     "gold": 13921,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1888,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8080919364",
      "end": 1797639743305,
      "duration": 212,
@@ -11656,9 +11671,7 @@
      "gold": 14796,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1833,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8077639965",
