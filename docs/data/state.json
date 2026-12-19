@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 591,
+   "stored": 592,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "sportmild#3294",
-    "since": "2026-12-19T20:09:14Z",
-    "games": 105
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "b43e7149e37a81f361d1faa60d5ab1a3c42c085475abdf65bc711a4d555d2d49",
-  "updatedAt": "2026-12-19T20:09:14Z",
-  "checkedAt": "2026-12-19T20:09:14Z"
+  "digest": "c4a4d0cbd22989deba3b826595602d5e1774aaa9371d281e70c64c5307de009b",
+  "updatedAt": "2026-12-19T20:12:22Z",
+  "checkedAt": "2026-12-19T20:12:22Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -44,11 +38,11 @@
    "level": 41,
    "rank": {
     "tier": "EMERALD",
-    "division": "IV",
-    "lp": 94,
-    "wins": 55,
+    "division": "III",
+    "lp": 22,
+    "wins": 56,
     "losses": 48,
-    "hotStreak": false
+    "hotStreak": true
    },
    "startRank": null,
    "history": [
@@ -843,11 +837,40 @@
      "lp": 94,
      "wins": 55,
      "losses": 48
+    },
+    {
+     "t": "2026-12-19T20:12:22Z",
+     "tier": "EMERALD",
+     "division": "III",
+     "lp": 22,
+     "wins": 56,
+     "losses": 48
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:35:10Z",
    "matches": [
+    {
+     "id": "EUW1_8081635562",
+     "end": 1797710969036,
+     "duration": 2005,
+     "champion": "Tristana",
+     "position": "MIDDLE",
+     "win": true,
+     "remake": false,
+     "kills": 23,
+     "deaths": 5,
+     "assists": 8,
+     "cs": 280,
+     "vision": 27,
+     "damage": 64915,
+     "gold": 22881,
+     "multikill": 3,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2161,
+     "gameRanked": 8
+    },
     {
      "id": "EUW1_8081614090",
      "end": 1797708675711,
