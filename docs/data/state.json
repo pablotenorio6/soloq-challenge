@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 589,
+   "stored": 590,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "sportmild#3294",
-    "since": "2026-12-19T19:30:54Z",
-    "games": 104
-   }
-  ],
+  "awaiting": [],
   "liveAnalysis": {
    "games": 1,
-   "calls": 11,
-   "pending": 72
+   "calls": 10,
+   "pending": 61
   },
-  "digest": "6733ec9913e2ff5447a6d65e5dea23e6096a8807c3228f08fedf1052f2ce4faf",
-  "updatedAt": "2026-12-19T19:30:54Z",
-  "checkedAt": "2026-12-19T19:30:54Z"
+  "digest": "71bc9b4a3ab402f1903ab58cad3932f082921dadd2ad0df81ab0f72aa126ff70",
+  "updatedAt": "2026-12-19T19:34:13Z",
+  "checkedAt": "2026-12-19T19:34:13Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -848,6 +842,25 @@
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:35:10Z",
    "matches": [
+    {
+     "id": "EUW1_8081614090",
+     "end": 1797708675711,
+     "duration": 69,
+     "champion": "Aurora",
+     "position": "MIDDLE",
+     "win": true,
+     "remake": true,
+     "kills": 0,
+     "deaths": 0,
+     "assists": 0,
+     "cs": 1,
+     "vision": 0,
+     "damage": 229,
+     "gold": 530,
+     "multikill": 0,
+     "pentas": 0,
+     "team": 200
+    },
     {
      "id": "EUW1_8081586218",
      "end": 1797708129368,
@@ -15984,8 +15997,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-19T19:16:20Z",
-   "gameLength": 777,
-   "seenAt": "2026-12-19T19:30:54Z",
+   "gameLength": 971,
+   "seenAt": "2026-12-19T19:34:13Z",
    "gameId": "8081613492"
   }
  ]
