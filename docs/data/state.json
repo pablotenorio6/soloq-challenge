@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 580,
+   "stored": 581,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 12,
-   "pending": 94
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "2dd7c64717616465359329b2b61f67cb887c076d984d3f3edb80c96ec0d9388f",
-  "updatedAt": "2026-12-19T05:11:48Z",
-  "checkedAt": "2026-12-19T05:11:48Z"
+  "digest": "201b3cec7ae6f55458ec658433f27adb6dccbde877baca9e41c62c7824ec4d8f",
+  "updatedAt": "2026-12-19T05:15:03Z",
+  "checkedAt": "2026-12-19T05:15:03Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -10430,13 +10430,13 @@
    "name": "Tostini",
    "riotId": "ColorGina#1270",
    "profileIconId": 29,
-   "level": 44,
+   "level": 45,
    "rank": {
     "tier": "PLATINUM",
-    "division": "II",
-    "lp": 10,
+    "division": "III",
+    "lp": 92,
     "wins": 72,
-    "losses": 73,
+    "losses": 74,
     "hotStreak": false
    },
    "startRank": null,
@@ -11600,11 +11600,40 @@
      "lp": 10,
      "wins": 72,
      "losses": 73
+    },
+    {
+     "t": "2026-12-19T05:15:03Z",
+     "tier": "PLATINUM",
+     "division": "III",
+     "lp": 92,
+     "wins": 72,
+     "losses": 74
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8081025975",
+     "end": 1797657236367,
+     "duration": 1360,
+     "champion": "LeeSin",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 6,
+     "deaths": 6,
+     "assists": 3,
+     "cs": 132,
+     "vision": 15,
+     "damage": 9469,
+     "gold": 9351,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1810,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8081024836",
      "end": 1797655570227,
@@ -11706,9 +11735,7 @@
      "gold": 12631,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1898,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8080979794",
@@ -15728,16 +15755,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "colorgina#1270",
-   "championId": 64,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-19T04:50:45Z",
-   "gameLength": 1157,
-   "seenAt": "2026-12-19T05:11:48Z",
-   "gameId": "8081025975"
-  }
- ]
+ "live": []
 }
