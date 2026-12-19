@@ -11,16 +11,16 @@
    "pending": 0
   },
   "clips": 0,
-  "cadence": "slow",
+  "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 0,
-   "calls": 0,
-   "pending": 0
+   "games": 1,
+   "calls": 11,
+   "pending": 108
   },
-  "digest": "a25b4a6ecd27aebc4c7d7d76b552abb38d2cb9c5f5039f9ecc8b3334a85a27d6",
-  "updatedAt": "2026-12-19T13:50:33Z",
-  "checkedAt": "2026-12-19T13:50:33Z"
+  "digest": "e22a58aae2bc799f8b5e466451338bc2d2c4377c4d9022a634b02da40d09223a",
+  "updatedAt": "2026-12-19T16:13:02Z",
+  "checkedAt": "2026-12-19T16:13:02Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -15809,5 +15809,16 @@
    "error": null
   }
  ],
- "live": []
+ "live": [
+  {
+   "key": "joinjesus#4825",
+   "championId": 201,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2026-12-19T15:57:40Z",
+   "gameLength": 818,
+   "seenAt": "2026-12-19T16:13:02Z",
+   "gameId": "8081377366"
+  }
+ ]
 }
