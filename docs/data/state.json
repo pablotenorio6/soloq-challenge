@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 581,
+   "stored": 582,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-19T05:49:09Z",
-    "games": 148
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "5ec78748d31fd6beb66fdacaecc14bbc99e3457e9bdc7a978e8c6f6620bcd1cb",
-  "updatedAt": "2026-12-19T05:49:09Z",
-  "checkedAt": "2026-12-19T05:49:09Z"
+  "digest": "dd5ad4b0d7840881d1e01ccb7cb91a15bc6b58751803f0633eb49de27af4ad93",
+  "updatedAt": "2026-12-19T05:52:04Z",
+  "checkedAt": "2026-12-19T05:52:04Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -10440,9 +10434,9 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "III",
-    "lp": 92,
+    "lp": 74,
     "wins": 72,
-    "losses": 74,
+    "losses": 75,
     "hotStreak": false
    },
    "startRank": null,
@@ -11614,11 +11608,40 @@
      "lp": 92,
      "wins": 72,
      "losses": 74
+    },
+    {
+     "t": "2026-12-19T05:52:04Z",
+     "tier": "PLATINUM",
+     "division": "III",
+     "lp": 74,
+     "wins": 72,
+     "losses": 75
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8081021371",
+     "end": 1797659382541,
+     "duration": 1924,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 2,
+     "deaths": 6,
+     "assists": 6,
+     "cs": 209,
+     "vision": 23,
+     "damage": 27508,
+     "gold": 12637,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1841,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8081025975",
      "end": 1797657236367,
@@ -11720,9 +11743,7 @@
      "gold": 9284,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1818,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8080991994",
