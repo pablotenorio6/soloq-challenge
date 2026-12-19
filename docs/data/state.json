@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 573,
+   "stored": 574,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-19T01:33:07Z",
-    "games": 140
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "f79b01112f5bbd41749c52a18ac9c5997e874c0753534d434ba150a04c83a520",
-  "updatedAt": "2026-12-19T01:33:07Z",
-  "checkedAt": "2026-12-19T01:33:07Z"
+  "digest": "c58de0c11f71136db66658e9488423c0e099dcc070e89a6cf6a5c2a04812b8b4",
+  "updatedAt": "2026-12-19T01:35:58Z",
+  "checkedAt": "2026-12-19T01:35:58Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -10440,9 +10434,9 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "III",
-    "lp": 76,
+    "lp": 58,
     "wins": 68,
-    "losses": 70,
+    "losses": 71,
     "hotStreak": false
    },
    "startRank": null,
@@ -11550,11 +11544,40 @@
      "lp": 76,
      "wins": 68,
      "losses": 70
+    },
+    {
+     "t": "2026-12-19T01:35:58Z",
+     "tier": "PLATINUM",
+     "division": "III",
+     "lp": 58,
+     "wins": 68,
+     "losses": 71
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8080956289",
+     "end": 1797643990994,
+     "duration": 1517,
+     "champion": "LeeSin",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 8,
+     "deaths": 5,
+     "assists": 3,
+     "cs": 173,
+     "vision": 14,
+     "damage": 11517,
+     "gold": 11086,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1795,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8080935944",
      "end": 1797642191292,
@@ -11656,9 +11679,7 @@
      "gold": 11754,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1841,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8080635781",
