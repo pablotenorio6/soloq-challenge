@@ -15,12 +15,12 @@
   "awaiting": [],
   "liveAnalysis": {
    "games": 1,
-   "calls": 12,
-   "pending": 67
+   "calls": 11,
+   "pending": 55
   },
-  "digest": "63d56e861360c11a56fa60c122d4da969b4647d3318ba7c84445c7302791958e",
-  "updatedAt": "2026-12-20T15:59:32Z",
-  "checkedAt": "2026-12-20T15:59:32Z"
+  "digest": "ca5e61a7e282bd5a48710e02c87f861e03bf8a7962423f3732adfdf845c6959e",
+  "updatedAt": "2026-12-20T16:02:37Z",
+  "checkedAt": "2026-12-20T16:02:37Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -16610,8 +16610,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-20T15:49:30Z",
-   "gameLength": 497,
-   "seenAt": "2026-12-20T15:59:32Z",
+   "gameLength": 686,
+   "seenAt": "2026-12-20T16:02:37Z",
    "gameId": "8082465680"
   }
  ]
