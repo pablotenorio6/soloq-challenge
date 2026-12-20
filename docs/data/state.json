@@ -14,13 +14,13 @@
   "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 3,
-   "calls": 12,
-   "pending": 314
+   "games": 4,
+   "calls": 14,
+   "pending": 300
   },
-  "digest": "97f136b5a97a0cc4c8a8550b6e323acc41a005c8b00de0aca95bf827a23e3b8d",
-  "updatedAt": "2026-12-20T17:46:25Z",
-  "checkedAt": "2026-12-20T17:46:25Z"
+  "digest": "be09bb366bf0121423f113cc2b0598d93ae81976ec7649ccd9ad32ba984b3e25",
+  "updatedAt": "2026-12-20T17:49:41Z",
+  "checkedAt": "2026-12-20T17:49:41Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -16799,9 +16799,29 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-20T17:29:35Z",
-   "gameLength": 898,
-   "seenAt": "2026-12-20T17:46:25Z",
+   "gameLength": 1094,
+   "seenAt": "2026-12-20T17:49:41Z",
    "gameId": "8082587677"
+  },
+  {
+   "key": "bodyunity#5693",
+   "championId": 31,
+   "queueId": 2400,
+   "soloQ": false,
+   "gameStart": "2026-12-20T17:48:54Z",
+   "gameLength": 26,
+   "seenAt": "2026-12-20T17:49:41Z",
+   "gameId": "8082613694"
+  },
+  {
+   "key": "hectras#euw",
+   "championId": 54,
+   "queueId": 2400,
+   "soloQ": false,
+   "gameStart": "2026-12-20T17:48:54Z",
+   "gameLength": 26,
+   "seenAt": "2026-12-20T17:49:41Z",
+   "gameId": "8082613694"
   },
   {
    "key": "joinjesus#4825",
@@ -16809,8 +16829,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-20T17:35:01Z",
-   "gameLength": 578,
-   "seenAt": "2026-12-20T17:46:25Z",
+   "gameLength": 772,
+   "seenAt": "2026-12-20T17:49:41Z",
    "gameId": "8082593684"
   },
   {
@@ -16819,9 +16839,19 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-20T17:35:46Z",
-   "gameLength": 534,
-   "seenAt": "2026-12-20T17:46:25Z",
+   "gameLength": 728,
+   "seenAt": "2026-12-20T17:49:41Z",
    "gameId": "8082588073"
+  },
+  {
+   "key": "jaimote#euw",
+   "championId": 526,
+   "queueId": 2400,
+   "soloQ": false,
+   "gameStart": "2026-12-20T17:48:54Z",
+   "gameLength": 26,
+   "seenAt": "2026-12-20T17:49:41Z",
+   "gameId": "8082613694"
   }
  ]
 }
