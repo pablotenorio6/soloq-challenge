@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 633,
+   "stored": 635,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "sportmild#3294",
-    "since": "2026-12-20T23:15:17Z",
-    "games": 111
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
-   "games": 2,
-   "calls": 9,
-   "pending": 100
+   "games": 1,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "a13e8ba663fefb4dce1feeebdd508bc3aade7d1c535b2b9d2e8cfeac177663da",
-  "updatedAt": "2026-12-20T23:15:17Z",
-  "checkedAt": "2026-12-20T23:15:17Z"
+  "digest": "9da6019f006a1138cedbaf905532c34daeeed24c474b7a313d64b7b9981358fe",
+  "updatedAt": "2026-12-20T23:18:28Z",
+  "checkedAt": "2026-12-20T23:18:28Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -44,9 +38,9 @@
    "level": 41,
    "rank": {
     "tier": "EMERALD",
-    "division": "IV",
-    "lp": 99,
-    "wins": 57,
+    "division": "III",
+    "lp": 25,
+    "wins": 58,
     "losses": 52,
     "hotStreak": false
    },
@@ -891,11 +885,40 @@
      "lp": 99,
      "wins": 57,
      "losses": 52
+    },
+    {
+     "t": "2026-12-20T23:18:28Z",
+     "tier": "EMERALD",
+     "division": "III",
+     "lp": 25,
+     "wins": 58,
+     "losses": 52
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:35:10Z",
    "matches": [
+    {
+     "id": "EUW1_8083012351",
+     "end": 1797808559265,
+     "duration": 1995,
+     "champion": "Aurora",
+     "position": "TOP",
+     "win": true,
+     "remake": false,
+     "kills": 10,
+     "deaths": 7,
+     "assists": 13,
+     "cs": 231,
+     "vision": 24,
+     "damage": 45487,
+     "gold": 15172,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2101,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8082708654",
      "end": 1797795125458,
@@ -997,9 +1020,7 @@
      "gold": 15508,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2260,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8081635562",
@@ -3023,14 +3044,14 @@
    "name": "Pini",
    "riotId": "BodyUnity#5693",
    "profileIconId": 3785,
-   "level": 41,
+   "level": 42,
    "rank": {
     "tier": "EMERALD",
     "division": "III",
-    "lp": 44,
+    "lp": 31,
     "wins": 62,
-    "losses": 48,
-    "hotStreak": true
+    "losses": 49,
+    "hotStreak": false
    },
    "startRank": null,
    "history": [
@@ -3921,11 +3942,40 @@
      "lp": 44,
      "wins": 62,
      "losses": 48
+    },
+    {
+     "t": "2026-12-20T23:18:28Z",
+     "tier": "EMERALD",
+     "division": "III",
+     "lp": 31,
+     "wins": 62,
+     "losses": 49
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:00:25Z",
    "matches": [
+    {
+     "id": "EUW1_8083019931",
+     "end": 1797808677869,
+     "duration": 2117,
+     "champion": "Jayce",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 7,
+     "deaths": 13,
+     "assists": 7,
+     "cs": 192,
+     "vision": 26,
+     "damage": 31339,
+     "gold": 16021,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2368,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8082940397",
      "end": 1797806209299,
@@ -4027,9 +4077,7 @@
      "gold": 10696,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2102,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8082005043",
@@ -11076,7 +11124,7 @@
    "name": "Tostini",
    "riotId": "ColorGina#1270",
    "profileIconId": 29,
-   "level": 46,
+   "level": 47,
    "rank": {
     "tier": "PLATINUM",
     "division": "I",
@@ -17151,23 +17199,13 @@
  ],
  "live": [
   {
-   "key": "bodyunity#5693",
-   "championId": 126,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-20T22:42:10Z",
-   "gameLength": 1881,
-   "seenAt": "2026-12-20T23:15:17Z",
-   "gameId": "8083019931"
-  },
-  {
    "key": "jaimote#euw",
    "championId": 26,
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-20T23:13:28Z",
-   "gameLength": 100,
-   "seenAt": "2026-12-20T23:15:17Z",
+   "gameLength": 291,
+   "seenAt": "2026-12-20T23:18:28Z",
    "gameId": "8083058902"
   }
  ]
