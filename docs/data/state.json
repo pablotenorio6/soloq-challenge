@@ -14,13 +14,13 @@
   "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 2,
-   "calls": 11,
-   "pending": 68
+   "games": 3,
+   "calls": 14,
+   "pending": 172
   },
-  "digest": "9e223a117a8ef069f60e4e9e6cdab04450e779a0f2c9c5bf75402ab3b297ee68",
-  "updatedAt": "2026-12-20T18:05:47Z",
-  "checkedAt": "2026-12-20T18:05:47Z"
+  "digest": "b506496eb8232b496368743038f399cedf8405731cd885754102c22079c2f0b7",
+  "updatedAt": "2026-12-20T18:09:21Z",
+  "checkedAt": "2026-12-20T18:09:21Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -16853,8 +16853,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-20T17:29:35Z",
-   "gameLength": 2069,
-   "seenAt": "2026-12-20T18:05:47Z",
+   "gameLength": 2274,
+   "seenAt": "2026-12-20T18:09:21Z",
    "gameId": "8082587677"
   },
   {
@@ -16863,8 +16863,8 @@
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-20T17:48:54Z",
-   "gameLength": 1002,
-   "seenAt": "2026-12-20T18:05:47Z",
+   "gameLength": 1206,
+   "seenAt": "2026-12-20T18:09:21Z",
    "gameId": "8082613694"
   },
   {
@@ -16873,9 +16873,19 @@
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-20T17:48:54Z",
-   "gameLength": 1002,
-   "seenAt": "2026-12-20T18:05:47Z",
+   "gameLength": 1206,
+   "seenAt": "2026-12-20T18:09:21Z",
    "gameId": "8082613694"
+  },
+  {
+   "key": "colorgina#1270",
+   "championId": 143,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2026-12-20T18:08:15Z",
+   "gameLength": -41,
+   "seenAt": "2026-12-20T18:09:21Z",
+   "gameId": "8082638600"
   },
   {
    "key": "jaimote#euw",
@@ -16883,8 +16893,8 @@
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-20T17:48:54Z",
-   "gameLength": 1002,
-   "seenAt": "2026-12-20T18:05:47Z",
+   "gameLength": 1206,
+   "seenAt": "2026-12-20T18:09:21Z",
    "gameId": "8082613694"
   }
  ]
