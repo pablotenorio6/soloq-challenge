@@ -7,7 +7,7 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 663,
+   "stored": 664,
    "pending": 0
   },
   "clips": 0,
@@ -18,9 +18,9 @@
    "calls": 0,
    "pending": 0
   },
-  "digest": "fec48e42629610739c4fdd6e1c0e823c5f9f6a5ee23e285e81928905a4ab9675",
-  "updatedAt": "2026-12-21T22:07:13Z",
-  "checkedAt": "2026-12-21T22:07:13Z"
+  "digest": "7d1e90dd49d878b5e1d10f88d3f9ccdbd3472a675f7fc86f34efcf717a5b7c24",
+  "updatedAt": "2026-12-21T22:28:50Z",
+  "checkedAt": "2026-12-21T22:28:50Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -11425,8 +11425,8 @@
    "rank": {
     "tier": "EMERALD",
     "division": "IV",
-    "lp": 0,
-    "wins": 93,
+    "lp": 19,
+    "wins": 94,
     "losses": 89,
     "hotStreak": false
    },
@@ -12895,11 +12895,40 @@
      "lp": 0,
      "wins": 93,
      "losses": 89
+    },
+    {
+     "t": "2026-12-21T22:28:50Z",
+     "tier": "EMERALD",
+     "division": "IV",
+     "lp": 19,
+     "wins": 94,
+     "losses": 89
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8083971350",
+     "end": 1797891894682,
+     "duration": 916,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 1,
+     "deaths": 0,
+     "assists": 5,
+     "cs": 154,
+     "vision": 9,
+     "damage": 4819,
+     "gold": 7045,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1905,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8083922748",
      "end": 1797890703650,
@@ -13001,9 +13030,7 @@
      "gold": 13656,
      "multikill": 2,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2009,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8083600676",
@@ -16414,7 +16441,7 @@
    "name": "El Yeimout",
    "riotId": "Jaimote#EUW",
    "profileIconId": 578,
-   "level": 596,
+   "level": 597,
    "rank": {
     "tier": "GOLD",
     "division": "I",
