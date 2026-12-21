@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 655,
+   "stored": 656,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 12,
-   "pending": 15
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "f7f92ae328da520aa0e4786f3b696b66e2fdeffe9f01910c0e90816afbe52082",
-  "updatedAt": "2026-12-21T18:36:54Z",
-  "checkedAt": "2026-12-21T18:36:54Z"
+  "digest": "e36973b8bf666a273ee82b8f475f55aca8f4c3d6565fe7fa4df6751f425ee717",
+  "updatedAt": "2026-12-21T18:40:26Z",
+  "checkedAt": "2026-12-21T18:40:26Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -11344,10 +11344,10 @@
    "rank": {
     "tier": "EMERALD",
     "division": "IV",
-    "lp": 4,
+    "lp": 0,
     "wins": 92,
-    "losses": 85,
-    "hotStreak": true
+    "losses": 86,
+    "hotStreak": false
    },
    "startRank": null,
    "history": [
@@ -12774,11 +12774,40 @@
      "lp": 4,
      "wins": 92,
      "losses": 85
+    },
+    {
+     "t": "2026-12-21T18:40:26Z",
+     "tier": "EMERALD",
+     "division": "IV",
+     "lp": 0,
+     "wins": 92,
+     "losses": 86
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8083650909",
+     "end": 1797878329974,
+     "duration": 1694,
+     "champion": "LeeSin",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 11,
+     "deaths": 3,
+     "assists": 5,
+     "cs": 195,
+     "vision": 30,
+     "damage": 22811,
+     "gold": 13656,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2009,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8083600676",
      "end": 1797875444984,
@@ -12880,9 +12909,7 @@
      "gold": 16825,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1893,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8083341297",
@@ -17737,16 +17764,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "colorgina#1270",
-   "championId": 64,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-21T18:10:05Z",
-   "gameLength": 1504,
-   "seenAt": "2026-12-21T18:36:54Z",
-   "gameId": "8083650909"
-  }
- ]
+ "live": []
 }
