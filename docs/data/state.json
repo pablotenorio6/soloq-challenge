@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 662,
+   "stored": 663,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-21T22:04:26Z",
-    "games": 183
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "6fbbee9cf5a5f0d569b38f215750be00f8b36c837e8fa6c1d297260c89cbd1c2",
-  "updatedAt": "2026-12-21T22:04:26Z",
-  "checkedAt": "2026-12-21T22:04:26Z"
+  "digest": "fec48e42629610739c4fdd6e1c0e823c5f9f6a5ee23e285e81928905a4ab9675",
+  "updatedAt": "2026-12-21T22:07:13Z",
+  "checkedAt": "2026-12-21T22:07:13Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -11433,7 +11427,7 @@
     "division": "IV",
     "lp": 0,
     "wins": 93,
-    "losses": 88,
+    "losses": 89,
     "hotStreak": false
    },
    "startRank": null,
@@ -12893,11 +12887,40 @@
      "lp": 0,
      "wins": 93,
      "losses": 88
+    },
+    {
+     "t": "2026-12-21T22:07:13Z",
+     "tier": "EMERALD",
+     "division": "IV",
+     "lp": 0,
+     "wins": 93,
+     "losses": 89
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8083922748",
+     "end": 1797890703650,
+     "duration": 2125,
+     "champion": "MonkeyKing",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 7,
+     "deaths": 3,
+     "assists": 7,
+     "cs": 269,
+     "vision": 46,
+     "damage": 21792,
+     "gold": 15143,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2004,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8083804976",
      "end": 1797885713145,
@@ -12999,9 +13022,7 @@
      "gold": 12020,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2040,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8083555313",
