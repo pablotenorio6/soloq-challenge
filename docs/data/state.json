@@ -12,15 +12,21 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "colorgina#1270",
+    "since": "2026-12-21T17:50:37Z",
+    "games": 178
+   }
+  ],
   "liveAnalysis": {
-   "games": 2,
+   "games": 1,
    "calls": 12,
-   "pending": 200
+   "pending": 86
   },
-  "digest": "3afddbafea66741e1cebfe36d611cf01e4e9b5bcf5f35f52301a02a6d8fa38d1",
-  "updatedAt": "2026-12-21T17:47:35Z",
-  "checkedAt": "2026-12-21T17:47:35Z"
+  "digest": "7fbd0232c4cb849523fcbe8b936ec3cd53b4d0825e5dda6f0a450cf8fd98323d",
+  "updatedAt": "2026-12-21T17:50:37Z",
+  "checkedAt": "2026-12-21T17:50:37Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -11315,12 +11321,12 @@
    "profileIconId": 29,
    "level": 47,
    "rank": {
-    "tier": "PLATINUM",
-    "division": "I",
-    "lp": 88,
-    "wins": 91,
+    "tier": "EMERALD",
+    "division": "IV",
+    "lp": 9,
+    "wins": 92,
     "losses": 85,
-    "hotStreak": false
+    "hotStreak": true
    },
    "startRank": null,
    "history": [
@@ -12730,6 +12736,14 @@
      "division": "I",
      "lp": 88,
      "wins": 91,
+     "losses": 85
+    },
+    {
+     "t": "2026-12-21T17:50:37Z",
+     "tier": "EMERALD",
+     "division": "IV",
+     "lp": 9,
+     "wins": 92,
      "losses": 85
     }
    ],
@@ -17682,19 +17696,9 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-21T17:37:07Z",
-   "gameLength": 517,
-   "seenAt": "2026-12-21T17:47:35Z",
+   "gameLength": 699,
+   "seenAt": "2026-12-21T17:50:37Z",
    "gameId": "8083618695"
-  },
-  {
-   "key": "colorgina#1270",
-   "championId": 64,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-21T17:20:34Z",
-   "gameLength": 1516,
-   "seenAt": "2026-12-21T17:47:35Z",
-   "gameId": "8083600676"
   }
  ]
 }
