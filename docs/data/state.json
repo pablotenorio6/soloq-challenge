@@ -12,15 +12,21 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "sportmild#3294",
+    "since": "2026-12-22T12:46:03Z",
+    "games": 115
+   }
+  ],
   "liveAnalysis": {
    "games": 3,
-   "calls": 10,
-   "pending": 245
+   "calls": 12,
+   "pending": 271
   },
-  "digest": "6ecf9450e8e014b7db1478e8df39da1b7b383436fcc887b25263d07d80ea88c7",
-  "updatedAt": "2026-12-22T12:42:39Z",
-  "checkedAt": "2026-12-22T12:42:39Z"
+  "digest": "9b5a9cdce533c56a3f24fed5969bba8b7937504b053abd41f8979694e2aff062",
+  "updatedAt": "2026-12-22T12:46:03Z",
+  "checkedAt": "2026-12-22T12:46:03Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -18279,24 +18285,24 @@
  ],
  "live": [
   {
-   "key": "sportmild#3294",
-   "championId": 893,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-22T12:16:52Z",
-   "gameLength": 1438,
-   "seenAt": "2026-12-22T12:42:39Z",
-   "gameId": "8084341886"
-  },
-  {
    "key": "hectras#euw",
    "championId": 40,
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T12:25:42Z",
-   "gameLength": 911,
-   "seenAt": "2026-12-22T12:42:39Z",
+   "gameLength": 1113,
+   "seenAt": "2026-12-22T12:46:03Z",
    "gameId": "8084352695"
+  },
+  {
+   "key": "joinjesus#4825",
+   "championId": 245,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2026-12-22T12:44:07Z",
+   "gameLength": 10,
+   "seenAt": "2026-12-22T12:46:03Z",
+   "gameId": "8084358079"
   },
   {
    "key": "jaimote#euw",
@@ -18304,8 +18310,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T12:28:40Z",
-   "gameLength": 738,
-   "seenAt": "2026-12-22T12:42:39Z",
+   "gameLength": 926,
+   "seenAt": "2026-12-22T12:46:03Z",
    "gameId": "8084345403"
   }
  ]
