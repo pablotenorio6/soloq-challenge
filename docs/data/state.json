@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 698,
+   "stored": 699,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "jaimote#euw",
-    "since": "2026-12-22T21:34:06Z",
-    "games": 66
-   }
-  ],
+  "awaiting": [],
   "liveAnalysis": {
    "games": 4,
-   "calls": 11,
-   "pending": 396
+   "calls": 10,
+   "pending": 387
   },
-  "digest": "ae48bdb8d6ad100e5dd87b6029b6a2058872adc255f240d914af4afd500a5270",
-  "updatedAt": "2026-12-22T21:34:06Z",
-  "checkedAt": "2026-12-22T21:34:06Z"
+  "digest": "ca6a193b3343c996a92964a83ca269df416fd9aa0fa07a3c740aac6d8e586f5c",
+  "updatedAt": "2026-12-22T21:36:35Z",
+  "checkedAt": "2026-12-22T21:36:35Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -17149,13 +17143,13 @@
    "name": "El Yeimout",
    "riotId": "Jaimote#EUW",
    "profileIconId": 578,
-   "level": 597,
+   "level": 598,
    "rank": {
     "tier": "GOLD",
     "division": "I",
-    "lp": 52,
+    "lp": 38,
     "wins": 39,
-    "losses": 23,
+    "losses": 24,
     "hotStreak": false
    },
    "startRank": null,
@@ -17631,11 +17625,40 @@
      "lp": 52,
      "wins": 39,
      "losses": 23
+    },
+    {
+     "t": "2026-12-22T21:36:35Z",
+     "tier": "GOLD",
+     "division": "I",
+     "lp": 38,
+     "wins": 39,
+     "losses": 24
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-10T14:21:08Z",
    "matches": [
+    {
+     "id": "EUW1_8084897171",
+     "end": 1797975275385,
+     "duration": 913,
+     "champion": "Malphite",
+     "position": "TOP",
+     "win": false,
+     "remake": false,
+     "kills": 1,
+     "deaths": 2,
+     "assists": 1,
+     "cs": 76,
+     "vision": 5,
+     "damage": 8329,
+     "gold": 4376,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1619,
+     "gameRanked": 8
+    },
     {
      "id": "EUW1_8084836252",
      "end": 1797973788252,
@@ -17737,9 +17760,7 @@
      "gold": 8799,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1930,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8084335612",
@@ -18911,8 +18932,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T21:10:04Z",
-   "gameLength": 1338,
-   "seenAt": "2026-12-22T21:34:06Z",
+   "gameLength": 1482,
+   "seenAt": "2026-12-22T21:36:35Z",
    "gameId": "8084891588"
   },
   {
@@ -18921,8 +18942,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T21:19:48Z",
-   "gameLength": 756,
-   "seenAt": "2026-12-22T21:34:06Z",
+   "gameLength": 899,
+   "seenAt": "2026-12-22T21:36:35Z",
    "gameId": "8084898088"
   },
   {
@@ -18931,8 +18952,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T21:17:53Z",
-   "gameLength": 874,
-   "seenAt": "2026-12-22T21:34:06Z",
+   "gameLength": 1017,
+   "seenAt": "2026-12-22T21:36:35Z",
    "gameId": "8084899699"
   },
   {
@@ -18941,8 +18962,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T21:28:06Z",
-   "gameLength": 263,
-   "seenAt": "2026-12-22T21:34:06Z",
+   "gameLength": 406,
+   "seenAt": "2026-12-22T21:36:35Z",
    "gameId": "8084917535"
   }
  ]
