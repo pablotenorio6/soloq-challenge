@@ -7,7 +7,7 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 714,
+   "stored": 715,
    "pending": 0
   },
   "clips": 0,
@@ -15,12 +15,12 @@
   "awaiting": [],
   "liveAnalysis": {
    "games": 4,
-   "calls": 9,
-   "pending": 257
+   "calls": 10,
+   "pending": 280
   },
-  "digest": "00516098073974ce0b55ea0c7d44d3cba0ff39b6ba074a63316694ceaf364184",
-  "updatedAt": "2026-12-22T23:45:11Z",
-  "checkedAt": "2026-12-22T23:45:11Z"
+  "digest": "ec224432b7ce03346fc6dd7ff6822d9783441d45592bf07273c1a51cc7f78d82",
+  "updatedAt": "2026-12-22T23:48:39Z",
+  "checkedAt": "2026-12-22T23:48:39Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -39,10 +39,10 @@
    "rank": {
     "tier": "EMERALD",
     "division": "II",
-    "lp": 1,
-    "wins": 64,
+    "lp": 49,
+    "wins": 65,
     "losses": 57,
-    "hotStreak": false
+    "hotStreak": true
    },
    "startRank": null,
    "history": [
@@ -981,11 +981,40 @@
      "lp": 1,
      "wins": 64,
      "losses": 57
+    },
+    {
+     "t": "2026-12-22T23:48:39Z",
+     "tier": "EMERALD",
+     "division": "II",
+     "lp": 49,
+     "wins": 65,
+     "losses": 57
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:35:10Z",
    "matches": [
+    {
+     "id": "EUW1_8085047312",
+     "end": 1797983246708,
+     "duration": 1749,
+     "champion": "Lux",
+     "position": "UTILITY",
+     "win": true,
+     "remake": false,
+     "kills": 1,
+     "deaths": 7,
+     "assists": 13,
+     "cs": 40,
+     "vision": 73,
+     "damage": 17298,
+     "gold": 8331,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2101,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8084984035",
      "end": 1797979373507,
@@ -1087,9 +1116,7 @@
      "gold": 12315,
      "multikill": 2,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2279,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8084635164",
@@ -12204,7 +12231,7 @@
    "name": "Tostini",
    "riotId": "ColorGina#1270",
    "profileIconId": 29,
-   "level": 48,
+   "level": 49,
    "rank": {
     "tier": "PLATINUM",
     "division": "I",
@@ -19332,23 +19359,13 @@
  ],
  "live": [
   {
-   "key": "sportmild#3294",
-   "championId": 99,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-22T23:17:47Z",
-   "gameLength": 1540,
-   "seenAt": "2026-12-22T23:45:11Z",
-   "gameId": "8085047312"
-  },
-  {
    "key": "bodyunity#5693",
    "championId": 121,
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T23:15:50Z",
-   "gameLength": 1658,
-   "seenAt": "2026-12-22T23:45:11Z",
+   "gameLength": 1861,
+   "seenAt": "2026-12-22T23:48:39Z",
    "gameId": "8085048105"
   },
   {
@@ -19357,9 +19374,19 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T23:27:06Z",
-   "gameLength": 985,
-   "seenAt": "2026-12-22T23:45:11Z",
+   "gameLength": 1188,
+   "seenAt": "2026-12-22T23:48:39Z",
    "gameId": "8085057351"
+  },
+  {
+   "key": "colorgina#1270",
+   "championId": 64,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2026-12-22T23:48:50Z",
+   "gameLength": -114,
+   "seenAt": "2026-12-22T23:48:39Z",
+   "gameId": "8085086930"
   },
   {
    "key": "jaimote#euw",
@@ -19367,8 +19394,8 @@
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-22T23:39:48Z",
-   "gameLength": 316,
-   "seenAt": "2026-12-22T23:45:11Z",
+   "gameLength": 519,
+   "seenAt": "2026-12-22T23:48:39Z",
    "gameId": "8085075141"
   }
  ]
