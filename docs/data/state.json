@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 706,
+   "stored": 707,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "joinjesus#4825",
-    "since": "2026-12-22T22:26:33Z",
-    "games": 50
-   }
-  ],
+  "awaiting": [],
   "liveAnalysis": {
    "games": 2,
-   "calls": 10,
-   "pending": 186
+   "calls": 9,
+   "pending": 176
   },
-  "digest": "66b1932eca073637e7fb0b06de68311401cb590bd42324a2abe0c5541199fa5c",
-  "updatedAt": "2026-12-22T22:26:33Z",
-  "checkedAt": "2026-12-22T22:26:33Z"
+  "digest": "f6773e16a4d7c0b62be188611209babb4f718bac56ad8cd9737c16c95d42db16",
+  "updatedAt": "2026-12-22T22:30:11Z",
+  "checkedAt": "2026-12-22T22:30:11Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -10763,9 +10757,9 @@
    "rank": {
     "tier": "GOLD",
     "division": "II",
-    "lp": 12,
+    "lp": 2,
     "wins": 24,
-    "losses": 24,
+    "losses": 25,
     "hotStreak": false
    },
    "startRank": null,
@@ -11129,11 +11123,40 @@
      "lp": 12,
      "wins": 24,
      "losses": 24
+    },
+    {
+     "t": "2026-12-22T22:30:11Z",
+     "tier": "GOLD",
+     "division": "II",
+     "lp": 2,
+     "wins": 24,
+     "losses": 25
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T17:41:48Z",
    "matches": [
+    {
+     "id": "EUW1_8084948098",
+     "end": 1797978423928,
+     "duration": 1941,
+     "champion": "Ekko",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 8,
+     "deaths": 8,
+     "assists": 4,
+     "cs": 237,
+     "vision": 33,
+     "damage": 22117,
+     "gold": 14342,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1571,
+     "gameRanked": 8
+    },
     {
      "id": "EUW1_8084899699",
      "end": 1797976090807,
@@ -11235,9 +11258,7 @@
      "gold": 16490,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2077,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8084428195",
@@ -19127,8 +19148,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T22:20:05Z",
-   "gameLength": 280,
-   "seenAt": "2026-12-22T22:26:33Z",
+   "gameLength": 506,
+   "seenAt": "2026-12-22T22:30:11Z",
    "gameId": "8084984035"
   },
   {
@@ -19137,8 +19158,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T22:02:58Z",
-   "gameLength": 1293,
-   "seenAt": "2026-12-22T22:26:33Z",
+   "gameLength": 1539,
+   "seenAt": "2026-12-22T22:30:11Z",
    "gameId": "8084963926"
   }
  ]
