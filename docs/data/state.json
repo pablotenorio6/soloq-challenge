@@ -14,13 +14,13 @@
   "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 2,
-   "calls": 10,
-   "pending": 173
+   "games": 3,
+   "calls": 12,
+   "pending": 279
   },
-  "digest": "97428c4d8164ebfeb12e85bf5fcb0f8e073556c5eec2774a85d8fb61681c4985",
-  "updatedAt": "2026-12-22T12:23:45Z",
-  "checkedAt": "2026-12-22T12:23:45Z"
+  "digest": "1a9fd078d80dcad61cb5cd10a1961baca05cdc96adf125a9ff2473187572e35e",
+  "updatedAt": "2026-12-22T12:26:58Z",
+  "checkedAt": "2026-12-22T12:26:58Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -18257,9 +18257,19 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T12:16:52Z",
-   "gameLength": 304,
-   "seenAt": "2026-12-22T12:23:45Z",
+   "gameLength": 495,
+   "seenAt": "2026-12-22T12:26:58Z",
    "gameId": "8084341886"
+  },
+  {
+   "key": "hectras#euw",
+   "championId": 40,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2026-12-22T12:25:42Z",
+   "gameLength": -32,
+   "seenAt": "2026-12-22T12:26:58Z",
+   "gameId": "8084352695"
   },
   {
    "key": "joinjesus#4825",
@@ -18267,8 +18277,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-22T12:04:08Z",
-   "gameLength": 1073,
-   "seenAt": "2026-12-22T12:23:45Z",
+   "gameLength": 1264,
+   "seenAt": "2026-12-22T12:26:58Z",
    "gameId": "8084327422"
   }
  ]
