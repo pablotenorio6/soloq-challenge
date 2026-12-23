@@ -11,16 +11,16 @@
    "pending": 0
   },
   "clips": 0,
-  "cadence": "slow",
+  "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 0,
-   "calls": 0,
-   "pending": 0
+   "games": 1,
+   "calls": 11,
+   "pending": 107
   },
-  "digest": "9e5218a0914cc2b3a3395e1617abb9894e1a0d3b62db66ca4bc95009a2b70534",
-  "updatedAt": "2026-12-23T19:51:04Z",
-  "checkedAt": "2026-12-23T19:51:04Z"
+  "digest": "18d08bf9b164e9c4508e325bbc7aeb55d8aab28915fd5be0197d7f332d6e7d15",
+  "updatedAt": "2026-12-23T20:12:44Z",
+  "checkedAt": "2026-12-23T20:12:44Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -20094,5 +20094,16 @@
    "error": null
   }
  ],
- "live": []
+ "live": [
+  {
+   "key": "noahscissors#6673",
+   "championId": 245,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2026-12-23T20:01:14Z",
+   "gameLength": 583,
+   "seenAt": "2026-12-23T20:12:44Z",
+   "gameId": "8085779985"
+  }
+ ]
 }
