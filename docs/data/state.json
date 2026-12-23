@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 721,
+   "stored": 722,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-23T02:09:17Z",
-    "games": 198
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "7c866630a390e1a7ee6edb9186fdeefe1c3a7673806975b9eb9973ba851e270a",
-  "updatedAt": "2026-12-23T02:09:17Z",
-  "checkedAt": "2026-12-23T02:09:17Z"
+  "digest": "00a16d4341c3dcfdf868ddd3b9937a5c24215d0b8180a7210632e6aacd5f705f",
+  "updatedAt": "2026-12-23T02:12:25Z",
+  "checkedAt": "2026-12-23T02:12:25Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -12321,10 +12315,10 @@
    "level": 49,
    "rank": {
     "tier": "PLATINUM",
-    "division": "I",
-    "lp": 0,
+    "division": "II",
+    "lp": 79,
     "wins": 98,
-    "losses": 98,
+    "losses": 99,
     "hotStreak": false
    },
    "startRank": null,
@@ -13904,11 +13898,40 @@
      "lp": 0,
      "wins": 98,
      "losses": 98
+    },
+    {
+     "t": "2026-12-23T02:12:25Z",
+     "tier": "PLATINUM",
+     "division": "II",
+     "lp": 79,
+     "wins": 98,
+     "losses": 99
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8085150376",
+     "end": 1797991800373,
+     "duration": 1905,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 3,
+     "deaths": 8,
+     "assists": 10,
+     "cs": 206,
+     "vision": 13,
+     "damage": 21313,
+     "gold": 11899,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1867,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8085135098",
      "end": 1797989578058,
@@ -14010,9 +14033,7 @@
      "gold": 8909,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1950,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8084963926",
