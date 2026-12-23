@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 744,
+   "stored": 745,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-23T21:41:14Z",
-    "games": 206
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "f1769dcc05ed483c544111347bd0c246551a3d6f10151b74b9c8d0c908485dc1",
-  "updatedAt": "2026-12-23T21:41:14Z",
-  "checkedAt": "2026-12-23T21:41:14Z"
+  "digest": "c696c68f371072f4254eff1a680ef9dd45508e79591573810a4cf5181d0f133e",
+  "updatedAt": "2026-12-23T21:44:23Z",
+  "checkedAt": "2026-12-23T21:44:23Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -12594,8 +12588,8 @@
     "division": "I",
     "lp": 28,
     "wins": 103,
-    "losses": 101,
-    "hotStreak": true
+    "losses": 102,
+    "hotStreak": false
    },
    "startRank": null,
    "history": [
@@ -14246,11 +14240,40 @@
      "lp": 28,
      "wins": 103,
      "losses": 101
+    },
+    {
+     "t": "2026-12-23T21:44:23Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 28,
+     "wins": 103,
+     "losses": 102
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8085876323",
+     "end": 1798062122584,
+     "duration": 1413,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 2,
+     "deaths": 6,
+     "assists": 6,
+     "cs": 181,
+     "vision": 12,
+     "damage": 14071,
+     "gold": 9512,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1893,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8085595839",
      "end": 1798047851447,
@@ -14352,9 +14375,7 @@
      "gold": 12432,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1965,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8085391568",
