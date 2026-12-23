@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 726,
+   "stored": 727,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "jaimote#euw",
-    "since": "2026-12-23T12:39:01Z",
-    "games": 71
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "dc62feb07e8092754362fbeb180c7c5a44006a5f8f7e5053a212e7e9e8b71104",
-  "updatedAt": "2026-12-23T12:39:01Z",
-  "checkedAt": "2026-12-23T12:39:01Z"
+  "digest": "beabad049ac7aa72c96a4ba963e1f6893cb68951ac1267c30b9bbaabd2392f45",
+  "updatedAt": "2026-12-23T12:42:04Z",
+  "checkedAt": "2026-12-23T12:42:04Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -18306,6 +18300,27 @@
    "unrankedAt": "2026-12-10T14:21:08Z",
    "matches": [
     {
+     "id": "EUW1_8085346577",
+     "end": 1798029566010,
+     "duration": 2132,
+     "champion": "Trundle",
+     "position": "TOP",
+     "win": false,
+     "remake": false,
+     "kills": 3,
+     "deaths": 11,
+     "assists": 7,
+     "cs": 286,
+     "vision": 20,
+     "damage": 19047,
+     "gold": 16141,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1712,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8085322425",
      "end": 1798027152289,
      "duration": 779,
@@ -18406,9 +18421,7 @@
      "gold": 4376,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1619,
-     "gameRanked": 8
+     "team": 100
     },
     {
      "id": "EUW1_8084836252",
