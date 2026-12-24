@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 760,
+   "stored": 761,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "jaimote#euw",
-    "since": "2026-12-24T12:11:33Z",
-    "games": 74
-   }
-  ],
+  "awaiting": [],
   "liveAnalysis": {
    "games": 1,
-   "calls": 11,
-   "pending": 78
+   "calls": 9,
+   "pending": 69
   },
-  "digest": "d4a89fac8a637a8c2488cd134cb15d06f06d5af4a8392880d0949697d45a4809",
-  "updatedAt": "2026-12-24T12:11:33Z",
-  "checkedAt": "2026-12-24T12:11:33Z"
+  "digest": "ada52e398c3985f965d0b49b46f3294b5988f29099aaaaea361bc5bf615a6bf8",
+  "updatedAt": "2026-12-24T12:14:36Z",
+  "checkedAt": "2026-12-24T12:14:36Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -19167,6 +19161,27 @@
    "unrankedAt": "2026-12-10T14:21:08Z",
    "matches": [
     {
+     "id": "EUW1_8086322988",
+     "end": 1798114307711,
+     "duration": 2091,
+     "champion": "Malphite",
+     "position": "TOP",
+     "win": true,
+     "remake": false,
+     "kills": 3,
+     "deaths": 5,
+     "assists": 11,
+     "cs": 249,
+     "vision": 21,
+     "damage": 24264,
+     "gold": 12982,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1585,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8085495223",
      "end": 1798041335354,
      "duration": 1485,
@@ -19267,9 +19282,7 @@
      "gold": 11892,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1745,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8085016834",
@@ -20593,8 +20606,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-24T11:57:45Z",
-   "gameLength": 720,
-   "seenAt": "2026-12-24T12:11:33Z",
+   "gameLength": 905,
+   "seenAt": "2026-12-24T12:14:36Z",
    "gameId": "8086342591"
   }
  ]
