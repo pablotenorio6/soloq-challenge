@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 753,
+   "stored": 754,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-24T03:05:50Z",
-    "games": 215
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "2c89ac98f2469d66d90ddf42103dbdeb27da7e804cf5a161ba05a8b1557258d1",
-  "updatedAt": "2026-12-24T03:05:50Z",
-  "checkedAt": "2026-12-24T03:05:50Z"
+  "digest": "7986b0477f585a10cda2a331e417d34c0cbb950a27607cadf3139ae88af89bf5",
+  "updatedAt": "2026-12-24T03:08:40Z",
+  "checkedAt": "2026-12-24T03:08:40Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -12594,8 +12588,8 @@
     "division": "I",
     "lp": 60,
     "wins": 108,
-    "losses": 105,
-    "hotStreak": true
+    "losses": 106,
+    "hotStreak": false
    },
    "startRank": null,
    "history": [
@@ -14318,11 +14312,40 @@
      "lp": 60,
      "wins": 108,
      "losses": 105
+    },
+    {
+     "t": "2026-12-24T03:08:40Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 60,
+     "wins": 108,
+     "losses": 106
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8086174685",
+     "end": 1798081586350,
+     "duration": 2189,
+     "champion": "MonkeyKing",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 9,
+     "deaths": 10,
+     "assists": 11,
+     "cs": 195,
+     "vision": 35,
+     "damage": 35318,
+     "gold": 15679,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1856,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8086151384",
      "end": 1798079164625,
@@ -14424,9 +14447,7 @@
      "gold": 16031,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1805,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8086009288",
