@@ -18,9 +18,9 @@
    "calls": 0,
    "pending": 0
   },
-  "digest": "27621da7cc019de6e6c4926ae11a861177c72db9998f31a02022da63e4dda8bd",
-  "updatedAt": "2026-12-24T12:55:24Z",
-  "checkedAt": "2026-12-24T12:55:24Z"
+  "digest": "aa218701001991801992d7b427c8f874f23717e00efd35ca295c92538fec0327",
+  "updatedAt": "2026-12-24T13:17:00Z",
+  "checkedAt": "2026-12-24T13:17:00Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -20655,14 +20655,14 @@
  ],
  "live": [
   {
-   "key": "hectras#euw",
-   "championId": 104,
+   "key": "jaimote#euw",
+   "championId": 126,
    "queueId": 2400,
    "soloQ": false,
-   "gameStart": "2026-12-24T12:33:05Z",
-   "gameLength": 1324,
-   "seenAt": "2026-12-24T12:55:24Z",
-   "gameId": "8086363905"
+   "gameStart": "2026-12-24T12:59:00Z",
+   "gameLength": 1020,
+   "seenAt": "2026-12-24T13:17:00Z",
+   "gameId": "8086389661"
   }
  ]
 }
