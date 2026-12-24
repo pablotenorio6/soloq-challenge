@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 749,
+   "stored": 750,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 11,
-   "pending": 66
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "ad3e8a8e18804d35afaf4b418671fd617f38173a696b936a5c4a00d5905f9979",
-  "updatedAt": "2026-12-24T00:37:58Z",
-  "checkedAt": "2026-12-24T00:37:58Z"
+  "digest": "aa7933a3e018a4b0235b57240537c193907cf627ad8a2eb58d36ac75a210a456",
+  "updatedAt": "2026-12-24T00:41:03Z",
+  "checkedAt": "2026-12-24T00:41:03Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -12585,9 +12585,9 @@
    "level": 50,
    "rank": {
     "tier": "PLATINUM",
-    "division": "II",
-    "lp": 84,
-    "wins": 104,
+    "division": "I",
+    "lp": 3,
+    "wins": 105,
     "losses": 105,
     "hotStreak": false
    },
@@ -14280,11 +14280,40 @@
      "lp": 84,
      "wins": 104,
      "losses": 105
+    },
+    {
+     "t": "2026-12-24T00:41:03Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 3,
+     "wins": 105,
+     "losses": 105
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8086085369",
+     "end": 1798072787505,
+     "duration": 1719,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 7,
+     "deaths": 2,
+     "assists": 12,
+     "cs": 221,
+     "vision": 31,
+     "damage": 24871,
+     "gold": 13161,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1822,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8086059777",
      "end": 1798070540100,
@@ -14386,9 +14415,7 @@
      "gold": 9512,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1893,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8085595839",
@@ -20283,16 +20310,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "colorgina#1270",
-   "championId": 143,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-24T00:10:37Z",
-   "gameLength": 1536,
-   "seenAt": "2026-12-24T00:37:58Z",
-   "gameId": "8086085369"
-  }
- ]
+ "live": []
 }
