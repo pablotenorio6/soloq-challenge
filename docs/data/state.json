@@ -11,16 +11,16 @@
    "pending": 0
   },
   "clips": 0,
-  "cadence": "slow",
+  "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
    "games": 1,
-   "calls": 0,
-   "pending": 0
+   "calls": 11,
+   "pending": 107
   },
-  "digest": "aa218701001991801992d7b427c8f874f23717e00efd35ca295c92538fec0327",
-  "updatedAt": "2026-12-24T13:17:00Z",
-  "checkedAt": "2026-12-24T13:17:00Z"
+  "digest": "34d430298e2977dcb58bfbd841df8f5767a0f55931992daf996e96f44d6f7306",
+  "updatedAt": "2026-12-24T13:38:23Z",
+  "checkedAt": "2026-12-24T13:38:23Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -18628,7 +18628,7 @@
    "name": "El Yeimout",
    "riotId": "Jaimote#EUW",
    "profileIconId": 578,
-   "level": 598,
+   "level": 599,
    "rank": {
     "tier": "PLATINUM",
     "division": "IV",
@@ -20655,14 +20655,14 @@
  ],
  "live": [
   {
-   "key": "jaimote#euw",
-   "championId": 126,
-   "queueId": 2400,
-   "soloQ": false,
-   "gameStart": "2026-12-24T12:59:00Z",
-   "gameLength": 1020,
-   "seenAt": "2026-12-24T13:17:00Z",
-   "gameId": "8086389661"
+   "key": "noahscissors#6673",
+   "championId": 245,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2026-12-24T13:25:43Z",
+   "gameLength": 654,
+   "seenAt": "2026-12-24T13:38:23Z",
+   "gameId": "8086394284"
   }
  ]
 }
