@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 766,
+   "stored": 767,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "noahscissors#6673",
-    "since": "2026-12-25T19:49:05Z",
-    "games": 100
-   }
-  ],
+  "awaiting": [],
   "liveAnalysis": {
    "games": 1,
-   "calls": 9,
-   "pending": 99
+   "calls": 7,
+   "pending": 92
   },
-  "digest": "151bdf157101e922c1388cb051e213d06f8572b5514d4093085386450d08d889",
-  "updatedAt": "2026-12-25T19:49:05Z",
-  "checkedAt": "2026-12-25T19:49:05Z"
+  "digest": "a77706618724561b95a6598479807e6ba3f159136b9a3f8a5b1ff080aad742b2",
+  "updatedAt": "2026-12-25T19:52:11Z",
+  "checkedAt": "2026-12-25T19:52:11Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -8676,13 +8670,13 @@
    "name": "Ausini",
    "riotId": "NoahScissors#6673",
    "profileIconId": 907,
-   "level": 40,
+   "level": 41,
    "rank": {
     "tier": "PLATINUM",
     "division": "I",
-    "lp": 27,
+    "lp": 17,
     "wins": 56,
-    "losses": 40,
+    "losses": 41,
     "hotStreak": false
    },
    "startRank": null,
@@ -9422,11 +9416,40 @@
      "lp": 27,
      "wins": 56,
      "losses": 40
+    },
+    {
+     "t": "2026-12-25T19:52:11Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 17,
+     "wins": 56,
+     "losses": 41
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:59:06Z",
    "matches": [
+    {
+     "id": "EUW1_8087469915",
+     "end": 1798228177453,
+     "duration": 1490,
+     "champion": "Ekko",
+     "position": "MIDDLE",
+     "win": false,
+     "remake": false,
+     "kills": 1,
+     "deaths": 8,
+     "assists": 1,
+     "cs": 179,
+     "vision": 9,
+     "damage": 8849,
+     "gold": 7914,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2134,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8087059909",
      "end": 1798193150564,
@@ -9528,9 +9551,7 @@
      "gold": 14982,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2213,
-     "gameRanked": 8
+     "team": 200
     },
     {
      "id": "EUW1_8085682347",
@@ -20747,8 +20768,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-25T19:44:21Z",
-   "gameLength": 184,
-   "seenAt": "2026-12-25T19:49:05Z",
+   "gameLength": 371,
+   "seenAt": "2026-12-25T19:52:11Z",
    "gameId": "8087484319"
   }
  ]
