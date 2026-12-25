@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 765,
+   "stored": 766,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 11,
-   "pending": 19
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "6ebf9998e45cf60c60c1e6d1daa9eb0ee8199b76ba32a8cafcc1e4ec606751a2",
-  "updatedAt": "2026-12-25T10:03:02Z",
-  "checkedAt": "2026-12-25T10:03:02Z"
+  "digest": "be15d9332b1aba4d0a4e1a2a273d71e8672fa541592e4c026368079fd45b25dc",
+  "updatedAt": "2026-12-25T10:06:09Z",
+  "checkedAt": "2026-12-25T10:06:09Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -9414,6 +9414,27 @@
    "unrankedAt": "2026-12-07T16:59:06Z",
    "matches": [
     {
+     "id": "EUW1_8087059909",
+     "end": 1798193150564,
+     "duration": 1709,
+     "champion": "Lillia",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 3,
+     "deaths": 5,
+     "assists": 4,
+     "cs": 193,
+     "vision": 30,
+     "damage": 22601,
+     "gold": 10282,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2430,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8086394284",
      "end": 1798121435987,
      "duration": 2662,
@@ -9514,9 +9535,7 @@
      "gold": 12407,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2366,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8085609298",
@@ -20707,16 +20726,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "noahscissors#6673",
-   "championId": 876,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-25T09:36:51Z",
-   "gameLength": 1465,
-   "seenAt": "2026-12-25T10:03:02Z",
-   "gameId": "8087059909"
-  }
- ]
+ "live": []
 }
