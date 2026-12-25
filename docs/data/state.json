@@ -18,9 +18,9 @@
    "calls": 0,
    "pending": 0
   },
-  "digest": "73202b300d4ad310aad57916bda74ace16756b1a64ba3880b3476c0ad13dd49e",
-  "updatedAt": "2026-12-25T01:21:05Z",
-  "checkedAt": "2026-12-25T01:21:05Z"
+  "digest": "8e05dcdd4bd0bad23724adad1dfeb8ecf91bc5c9c2f08a57fc49705cfd301d54",
+  "updatedAt": "2026-12-25T01:42:39Z",
+  "checkedAt": "2026-12-25T01:42:39Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -35,7 +35,7 @@
    "name": "Teno",
    "riotId": "SportMild#3294",
    "profileIconId": 29,
-   "level": 42,
+   "level": 43,
    "rank": {
     "tier": "EMERALD",
     "division": "II",
