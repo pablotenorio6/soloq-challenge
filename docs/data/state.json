@@ -7,20 +7,26 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 771,
+   "stored": 772,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "joinjesus#4825",
+    "since": "2026-12-25T21:15:08Z",
+    "games": 55
+   }
+  ],
   "liveAnalysis": {
-   "games": 3,
-   "calls": 9,
-   "pending": 142
+   "games": 1,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "3c8d01b7b2be3e73c6dc0a6e8a03f48968dc8d8531c225a8accf775e8c3028e7",
-  "updatedAt": "2026-12-25T21:11:32Z",
-  "checkedAt": "2026-12-25T21:11:32Z"
+  "digest": "a06e8ff3ff9d234dd5c4169dd604d3be191e6cc2626804174eb9decf28780d33",
+  "updatedAt": "2026-12-25T21:15:08Z",
+  "checkedAt": "2026-12-25T21:15:08Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -8701,8 +8707,8 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "I",
-    "lp": 7,
-    "wins": 56,
+    "lp": 37,
+    "wins": 57,
     "losses": 42,
     "hotStreak": false
    },
@@ -9459,11 +9465,40 @@
      "lp": 7,
      "wins": 56,
      "losses": 42
+    },
+    {
+     "t": "2026-12-25T21:15:08Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 37,
+     "wins": 57,
+     "losses": 42
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:59:06Z",
    "matches": [
+    {
+     "id": "EUW1_8087548408",
+     "end": 1798233191778,
+     "duration": 1790,
+     "champion": "Ekko",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 8,
+     "deaths": 3,
+     "assists": 7,
+     "cs": 253,
+     "vision": 26,
+     "damage": 17812,
+     "gold": 15105,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2167,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8087501934",
      "end": 1798229729976,
@@ -9565,9 +9600,7 @@
      "gold": 15164,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2340,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8085779985",
@@ -11424,8 +11457,8 @@
    "rank": {
     "tier": "GOLD",
     "division": "III",
-    "lp": 62,
-    "wins": 24,
+    "lp": 92,
+    "wins": 25,
     "losses": 29,
     "hotStreak": false
    },
@@ -11829,6 +11862,14 @@
      "division": "III",
      "lp": 62,
      "wins": 24,
+     "losses": 29
+    },
+    {
+     "t": "2026-12-25T21:15:08Z",
+     "tier": "GOLD",
+     "division": "III",
+     "lp": 92,
+     "wins": 25,
      "losses": 29
     }
    ],
@@ -20871,33 +20912,13 @@
  ],
  "live": [
   {
-   "key": "noahscissors#6673",
-   "championId": 245,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-25T20:42:50Z",
-   "gameLength": 1630,
-   "seenAt": "2026-12-25T21:11:32Z",
-   "gameId": "8087548408"
-  },
-  {
-   "key": "joinjesus#4825",
-   "championId": 39,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-25T20:44:43Z",
-   "gameLength": 1519,
-   "seenAt": "2026-12-25T21:11:32Z",
-   "gameId": "8087556118"
-  },
-  {
    "key": "jaimote#euw",
    "championId": 99,
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-25T21:10:30Z",
-   "gameLength": 63,
-   "seenAt": "2026-12-25T21:11:32Z",
+   "gameLength": 281,
+   "seenAt": "2026-12-25T21:15:08Z",
    "gameId": "8087592058"
   }
  ]
