@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 784,
+   "stored": 785,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "noahscissors#6673",
-    "since": "2026-12-26T23:11:47Z",
-    "games": 110
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "a7f8c4ff064e1c473882dd24f62eed06e1d2757b6ec1dd3fddf3ebd884f92400",
-  "updatedAt": "2026-12-26T23:11:47Z",
-  "checkedAt": "2026-12-26T23:11:47Z"
+  "digest": "1d96cdef241083a563c8f08349898395aadf8fbc392e493e4395940b3db97b36",
+  "updatedAt": "2026-12-26T23:14:50Z",
+  "checkedAt": "2026-12-26T23:14:50Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -8706,11 +8700,11 @@
    "level": 41,
    "rank": {
     "tier": "EMERALD",
-    "division": "III",
-    "lp": 7,
+    "division": "IV",
+    "lp": 97,
     "wins": 63,
-    "losses": 43,
-    "hotStreak": true
+    "losses": 44,
+    "hotStreak": false
    },
    "startRank": null,
    "history": [
@@ -9529,11 +9523,40 @@
      "lp": 7,
      "wins": 63,
      "losses": 43
+    },
+    {
+     "t": "2026-12-26T23:14:50Z",
+     "tier": "EMERALD",
+     "division": "IV",
+     "lp": 97,
+     "wins": 63,
+     "losses": 44
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:59:06Z",
    "matches": [
+    {
+     "id": "EUW1_8088689773",
+     "end": 1798326740322,
+     "duration": 1819,
+     "champion": "Ekko",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 4,
+     "deaths": 6,
+     "assists": 1,
+     "cs": 227,
+     "vision": 31,
+     "damage": 19526,
+     "gold": 11977,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2290,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8088633398",
      "end": 1798324588785,
@@ -9635,9 +9658,7 @@
      "gold": 21961,
      "multikill": 3,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2303,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8088159318",
