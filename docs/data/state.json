@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 817,
+   "stored": 819,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "noahscissors#6673",
-    "since": "2026-12-27T20:49:18Z",
-    "games": 122
-   }
-  ],
+  "awaiting": [],
   "liveAnalysis": {
    "games": 1,
-   "calls": 9,
-   "pending": 62
+   "calls": 5,
+   "pending": 113
   },
-  "digest": "3260dfcb35db2cc203d05ce5bcf286d51d7e86a2baeaeb8540d49c849fd9b5c5",
-  "updatedAt": "2026-12-27T20:49:18Z",
-  "checkedAt": "2026-12-27T20:49:18Z"
+  "digest": "801a9eaa461e6ea0c0285e9ec648914dbf3ed7672845347e7e1c7d94ffaa8e8f",
+  "updatedAt": "2026-12-27T20:52:33Z",
+  "checkedAt": "2026-12-27T20:52:33Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -9031,10 +9025,10 @@
    "rank": {
     "tier": "EMERALD",
     "division": "II",
-    "lp": 37,
+    "lp": 23,
     "wins": 69,
-    "losses": 49,
-    "hotStreak": true
+    "losses": 50,
+    "hotStreak": false
    },
    "startRank": null,
    "history": [
@@ -9949,11 +9943,40 @@
      "lp": 37,
      "wins": 69,
      "losses": 49
+    },
+    {
+     "t": "2026-12-27T20:52:33Z",
+     "tier": "EMERALD",
+     "division": "II",
+     "lp": 23,
+     "wins": 69,
+     "losses": 50
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:59:06Z",
    "matches": [
+    {
+     "id": "EUW1_8089584908",
+     "end": 1798404581883,
+     "duration": 1670,
+     "champion": "Ekko",
+     "position": "MIDDLE",
+     "win": false,
+     "remake": false,
+     "kills": 7,
+     "deaths": 6,
+     "assists": 3,
+     "cs": 221,
+     "vision": 21,
+     "damage": 27163,
+     "gold": 11723,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2324,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8089395877",
      "end": 1798395297939,
@@ -10055,9 +10078,7 @@
      "gold": 15185,
      "multikill": 2,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2341,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8089123430",
@@ -13934,8 +13955,8 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "I",
-    "lp": 30,
-    "wins": 112,
+    "lp": 49,
+    "wins": 113,
     "losses": 111,
     "hotStreak": false
    },
@@ -15740,11 +15761,40 @@
      "lp": 30,
      "wins": 112,
      "losses": 111
+    },
+    {
+     "t": "2026-12-27T20:52:33Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 49,
+     "wins": 113,
+     "losses": 111
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8089594747",
+     "end": 1798404704279,
+     "duration": 1590,
+     "champion": "MonkeyKing",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 10,
+     "deaths": 3,
+     "assists": 4,
+     "cs": 167,
+     "vision": 21,
+     "damage": 15978,
+     "gold": 12774,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1878,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8089585733",
      "end": 1798402872236,
@@ -15865,9 +15915,7 @@
      "gold": 13924,
      "multikill": 2,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1950,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8089365039",
@@ -22103,14 +22151,14 @@
  ],
  "live": [
   {
-   "key": "colorgina#1270",
-   "championId": 62,
+   "key": "noahscissors#6673",
+   "championId": 245,
    "queueId": 420,
    "soloQ": true,
-   "gameStart": "2026-12-27T20:24:43Z",
-   "gameLength": 1387,
-   "seenAt": "2026-12-27T20:49:18Z",
-   "gameId": "8089594747"
+   "gameStart": "2026-12-27T20:52:57Z",
+   "gameLength": -114,
+   "seenAt": "2026-12-27T20:52:33Z",
+   "gameId": "8089637458"
   }
  ]
 }
