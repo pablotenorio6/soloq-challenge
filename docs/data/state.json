@@ -12,15 +12,21 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "noahscissors#6673",
+    "since": "2026-12-27T11:35:55Z",
+    "games": 112
+   }
+  ],
   "liveAnalysis": {
-   "games": 2,
+   "games": 1,
    "calls": 10,
-   "pending": 155
+   "pending": 67
   },
-  "digest": "697273ba3846f378ebf71c5d320e208e7dce17f0d572f9859176e44cb3431726",
-  "updatedAt": "2026-12-27T11:32:52Z",
-  "checkedAt": "2026-12-27T11:32:52Z"
+  "digest": "f43b852370e9d470a8c79df5db3288d0a584101d53f62eb61722832d2a5e8b96",
+  "updatedAt": "2026-12-27T11:35:55Z",
+  "checkedAt": "2026-12-27T11:35:55Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -8701,9 +8707,9 @@
    "rank": {
     "tier": "EMERALD",
     "division": "III",
-    "lp": 57,
+    "lp": 47,
     "wins": 64,
-    "losses": 44,
+    "losses": 45,
     "hotStreak": false
    },
    "startRank": null,
@@ -9539,6 +9545,14 @@
      "lp": 57,
      "wins": 64,
      "losses": 44
+    },
+    {
+     "t": "2026-12-27T11:35:55Z",
+     "tier": "EMERALD",
+     "division": "III",
+     "lp": 47,
+     "wins": 64,
+     "losses": 45
     }
    ],
    "frozenAt": null,
@@ -21281,19 +21295,9 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-27T11:09:32Z",
-   "gameLength": 1293,
-   "seenAt": "2026-12-27T11:32:52Z",
+   "gameLength": 1476,
+   "seenAt": "2026-12-27T11:35:55Z",
    "gameId": "8089006894"
-  },
-  {
-   "key": "noahscissors#6673",
-   "championId": 245,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-27T11:07:41Z",
-   "gameLength": 1405,
-   "seenAt": "2026-12-27T11:32:52Z",
-   "gameId": "8089006821"
   }
  ]
 }
