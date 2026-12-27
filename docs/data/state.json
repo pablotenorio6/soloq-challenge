@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 802,
+   "stored": 803,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "sportmild#3294",
-    "since": "2026-12-27T16:22:34Z",
-    "games": 131
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "dc16e785789a78249a16feeb62b92a2c430e68bfa62078b9eb8b37fd83dc705c",
-  "updatedAt": "2026-12-27T16:22:34Z",
-  "checkedAt": "2026-12-27T16:22:34Z"
+  "digest": "48e2e641ab9855f5748dc67dbfe9a8eb3fcd896495b86d741b89ef6a0de2e382",
+  "updatedAt": "2026-12-27T16:25:46Z",
+  "checkedAt": "2026-12-27T16:25:46Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -45,10 +39,10 @@
    "rank": {
     "tier": "EMERALD",
     "division": "II",
-    "lp": 85,
+    "lp": 67,
     "wins": 69,
-    "losses": 60,
-    "hotStreak": true
+    "losses": 61,
+    "hotStreak": false
    },
    "startRank": null,
    "history": [
@@ -1051,11 +1045,40 @@
      "lp": 85,
      "wins": 69,
      "losses": 60
+    },
+    {
+     "t": "2026-12-27T16:25:46Z",
+     "tier": "EMERALD",
+     "division": "II",
+     "lp": 67,
+     "wins": 69,
+     "losses": 61
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:35:10Z",
    "matches": [
+    {
+     "id": "EUW1_8089250761",
+     "end": 1798388586298,
+     "duration": 2396,
+     "champion": "Gwen",
+     "position": "MIDDLE",
+     "win": false,
+     "remake": false,
+     "kills": 2,
+     "deaths": 11,
+     "assists": 5,
+     "cs": 307,
+     "vision": 24,
+     "damage": 23514,
+     "gold": 17555,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2312,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8089210660",
      "end": 1798385518744,
@@ -1157,9 +1180,7 @@
      "gold": 10192,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2236,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8086920067",
