@@ -18,9 +18,9 @@
    "calls": 0,
    "pending": 0
   },
-  "digest": "7fa01959552ca3e63517e61e602c0015e7c37fcce37b26e82dd5eaabe1b49fa3",
-  "updatedAt": "2026-12-28T16:46:18Z",
-  "checkedAt": "2026-12-28T16:46:18Z"
+  "digest": "eb06eb9b36a7c6658a2c40a3badaf06407f499620841e7ad8f5f1d698ab83056",
+  "updatedAt": "2026-12-28T17:08:00Z",
+  "checkedAt": "2026-12-28T17:08:00Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -14306,7 +14306,7 @@
    "rank": {
     "tier": "EMERALD",
     "division": "IV",
-    "lp": 32,
+    "lp": 27,
     "wins": 122,
     "losses": 118,
     "hotStreak": false
@@ -16246,6 +16246,14 @@
      "tier": "EMERALD",
      "division": "IV",
      "lp": 32,
+     "wins": 122,
+     "losses": 118
+    },
+    {
+     "t": "2026-12-28T17:08:00Z",
+     "tier": "EMERALD",
+     "division": "IV",
+     "lp": 27,
      "wins": 122,
      "losses": 118
     }
