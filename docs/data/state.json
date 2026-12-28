@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 837,
+   "stored": 838,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-28T03:33:52Z",
-    "games": 238
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "072d20d6125148262e67da69319d8bf0a2b05512b0e78550ffb12af783df46c6",
-  "updatedAt": "2026-12-28T03:33:52Z",
-  "checkedAt": "2026-12-28T03:33:52Z"
+  "digest": "40434f40861b61c5bb0e151399e1e26170291f69afd9e22113b22474c8d94da6",
+  "updatedAt": "2026-12-28T03:36:41Z",
+  "checkedAt": "2026-12-28T03:36:41Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -14177,9 +14171,9 @@
    "rank": {
     "tier": "EMERALD",
     "division": "IV",
-    "lp": 34,
+    "lp": 12,
     "wins": 119,
-    "losses": 115,
+    "losses": 116,
     "hotStreak": false
    },
    "startRank": null,
@@ -16071,11 +16065,40 @@
      "lp": 34,
      "wins": 119,
      "losses": 115
+    },
+    {
+     "t": "2026-12-28T03:36:41Z",
+     "tier": "EMERALD",
+     "division": "IV",
+     "lp": 12,
+     "wins": 119,
+     "losses": 116
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8089967140",
+     "end": 1798428877148,
+     "duration": 1791,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 3,
+     "deaths": 6,
+     "assists": 13,
+     "cs": 196,
+     "vision": 24,
+     "damage": 11460,
+     "gold": 11274,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2055,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8089960894",
      "end": 1798426845844,
@@ -16177,9 +16200,7 @@
      "gold": 17261,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1816,
-     "gameRanked": 8
+     "team": 200
     },
     {
      "id": "EUW1_8089848511",
