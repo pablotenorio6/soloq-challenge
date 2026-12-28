@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 833,
+   "stored": 834,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 10,
-   "pending": 71
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "e7e95f56232738b4d2760c3f6eb9eaf98f249b2a95fbe902eb44055f910607e0",
-  "updatedAt": "2026-12-28T01:25:06Z",
-  "checkedAt": "2026-12-28T01:25:06Z"
+  "digest": "9bc5907b781a0454104e8f6321043424fac19d26c3c6d2f64611cbc8b9c5505e",
+  "updatedAt": "2026-12-28T01:28:08Z",
+  "checkedAt": "2026-12-28T01:28:08Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -14167,12 +14167,12 @@
    "name": "Tostini",
    "riotId": "ColorGina#1270",
    "profileIconId": 29,
-   "level": 52,
+   "level": 53,
    "rank": {
     "tier": "EMERALD",
     "division": "IV",
-    "lp": 18,
-    "wins": 117,
+    "lp": 37,
+    "wins": 118,
     "losses": 113,
     "hotStreak": false
    },
@@ -16033,11 +16033,40 @@
      "lp": 18,
      "wins": 117,
      "losses": 113
+    },
+    {
+     "t": "2026-12-28T01:28:08Z",
+     "tier": "EMERALD",
+     "division": "IV",
+     "lp": 37,
+     "wins": 118,
+     "losses": 113
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8089917815",
+     "end": 1798421154278,
+     "duration": 1596,
+     "champion": "MonkeyKing",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 9,
+     "deaths": 2,
+     "assists": 13,
+     "cs": 180,
+     "vision": 17,
+     "damage": 20253,
+     "gold": 12634,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2000,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8089884598",
      "end": 1798419140273,
@@ -16139,9 +16168,7 @@
      "gold": 17903,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2017,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8089639521",
@@ -22527,16 +22554,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "colorgina#1270",
-   "championId": 62,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-28T00:58:47Z",
-   "gameLength": 1476,
-   "seenAt": "2026-12-28T01:25:06Z",
-   "gameId": "8089917815"
-  }
- ]
+ "live": []
 }
