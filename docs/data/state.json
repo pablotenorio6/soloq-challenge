@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 838,
+   "stored": 839,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-28T04:31:58Z",
-    "games": 239
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "78249e50ccc1d632f428fe01ae91f24a7cf1cd25c23644979178eb388d696730",
-  "updatedAt": "2026-12-28T04:31:58Z",
-  "checkedAt": "2026-12-28T04:31:58Z"
+  "digest": "6f8cd8186399bf3167e06fb8e6471abf025b32cebba7adff321eec44727a80f1",
+  "updatedAt": "2026-12-28T04:34:51Z",
+  "checkedAt": "2026-12-28T04:34:51Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -16093,6 +16087,27 @@
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
     {
+     "id": "EUW1_8089977312",
+     "end": 1798432339197,
+     "duration": 1499,
+     "champion": "Ahri",
+     "position": "MIDDLE",
+     "win": false,
+     "remake": false,
+     "kills": 3,
+     "deaths": 5,
+     "assists": 3,
+     "cs": 203,
+     "vision": 10,
+     "damage": 12615,
+     "gold": 9760,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1948,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8089967140",
      "end": 1798428877148,
      "duration": 1791,
@@ -16193,9 +16208,7 @@
      "gold": 12634,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2000,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8089884598",
