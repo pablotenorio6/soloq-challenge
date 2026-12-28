@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 840,
+   "stored": 841,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-28T05:34:08Z",
-    "games": 241
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "3e11047018e507921980588ecf1c5d1bef1b8a683a7a5553c762b9151f5ab20e",
-  "updatedAt": "2026-12-28T05:34:08Z",
-  "checkedAt": "2026-12-28T05:34:08Z"
+  "digest": "0e226f27327928034e52e3f5a6e5d3106f4e38e9d904c8698f12f9cad0e0c712",
+  "updatedAt": "2026-12-28T05:37:01Z",
+  "checkedAt": "2026-12-28T05:37:01Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -16109,6 +16103,27 @@
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
     {
+     "id": "EUW1_8089999518",
+     "end": 1798436078325,
+     "duration": 1370,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 4,
+     "deaths": 3,
+     "assists": 9,
+     "cs": 188,
+     "vision": 13,
+     "damage": 22373,
+     "gold": 10284,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2023,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8089996541",
      "end": 1798434364835,
      "duration": 1693,
@@ -16209,9 +16224,7 @@
      "gold": 7443,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2064,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8089928186",
