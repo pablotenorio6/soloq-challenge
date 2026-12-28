@@ -16,11 +16,11 @@
   "liveAnalysis": {
    "games": 3,
    "calls": 9,
-   "pending": 328
+   "pending": 319
   },
-  "digest": "49b9bbe6c4fef68bc4eb0324685a23b9e87e33eb62d098ae766a12df6f3ce5fa",
-  "updatedAt": "2026-12-28T21:14:35Z",
-  "checkedAt": "2026-12-28T21:14:35Z"
+  "digest": "0cfecccabcf54d9d7a46c2e4da7fc4a85169694edf40cb38e79b5b92f8f2cb02",
+  "updatedAt": "2026-12-28T21:17:50Z",
+  "checkedAt": "2026-12-28T21:17:50Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -21150,7 +21150,7 @@
    "name": "El Yeimout",
    "riotId": "Jaimote#EUW",
    "profileIconId": 578,
-   "level": 599,
+   "level": 600,
    "rank": {
     "tier": "PLATINUM",
     "division": "IV",
@@ -23181,9 +23181,9 @@
    "championId": 121,
    "queueId": 420,
    "soloQ": true,
-   "gameStart": "2026-12-28T21:15:09Z",
-   "gameLength": -131,
-   "seenAt": "2026-12-28T21:14:35Z",
+   "gameStart": "2026-12-28T21:15:17Z",
+   "gameLength": 59,
+   "seenAt": "2026-12-28T21:17:50Z",
    "gameId": "8090703102"
   },
   {
@@ -23192,8 +23192,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-28T20:56:54Z",
-   "gameLength": 968,
-   "seenAt": "2026-12-28T21:14:35Z",
+   "gameLength": 1165,
+   "seenAt": "2026-12-28T21:17:50Z",
    "gameId": "8090680965"
   },
   {
@@ -23202,8 +23202,8 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2026-12-28T21:14:16Z",
-   "gameLength": -72,
-   "seenAt": "2026-12-28T21:14:35Z",
+   "gameLength": 126,
+   "seenAt": "2026-12-28T21:17:50Z",
    "gameId": "8090707813"
   }
  ]
