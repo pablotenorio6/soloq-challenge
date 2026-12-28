@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 849,
+   "stored": 850,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-28T17:51:55Z",
-    "games": 245
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "2253039127e865909a6e48e6a3c55cdc953463caa5094b3d95df8c369b7cc625",
-  "updatedAt": "2026-12-28T17:51:55Z",
-  "checkedAt": "2026-12-28T17:51:55Z"
+  "digest": "b9a3753c155f19829849ed30406accd9e0a5a6653eede144db4ce80ed3afd010",
+  "updatedAt": "2026-12-28T17:54:52Z",
+  "checkedAt": "2026-12-28T17:54:52Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -14308,13 +14302,13 @@
    "name": "Tostini",
    "riotId": "ColorGina#1270",
    "profileIconId": 29,
-   "level": 53,
+   "level": 54,
    "rank": {
     "tier": "EMERALD",
     "division": "IV",
-    "lp": 27,
+    "lp": 5,
     "wins": 122,
-    "losses": 118,
+    "losses": 119,
     "hotStreak": false
    },
    "startRank": null,
@@ -16262,11 +16256,40 @@
      "lp": 27,
      "wins": 122,
      "losses": 118
+    },
+    {
+     "t": "2026-12-28T17:54:52Z",
+     "tier": "EMERALD",
+     "division": "IV",
+     "lp": 5,
+     "wins": 122,
+     "losses": 119
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8090410508",
+     "end": 1798480352971,
+     "duration": 2112,
+     "champion": "MonkeyKing",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 7,
+     "deaths": 5,
+     "assists": 11,
+     "cs": 244,
+     "vision": 39,
+     "damage": 20965,
+     "gold": 15278,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2023,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8090396653",
      "end": 1798478044822,
@@ -16387,9 +16410,7 @@
      "gold": 9760,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1948,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8089967140",
