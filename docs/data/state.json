@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 855,
+   "stored": 856,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2026-12-28T20:39:40Z",
-    "games": 249
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "08941bf2766c2c1d84c878acc1e13211d1b67e601cb69af6a2680154124d3f78",
-  "updatedAt": "2026-12-28T20:39:40Z",
-  "checkedAt": "2026-12-28T20:39:40Z"
+  "digest": "b39ea7afcb12660ef1e7182c46956f8c1524e4db07e5e49ab66812ca03d5f3ab",
+  "updatedAt": "2026-12-28T20:42:42Z",
+  "checkedAt": "2026-12-28T20:42:42Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -16362,6 +16356,27 @@
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
     {
+     "id": "EUW1_8090615912",
+     "end": 1798490392263,
+     "duration": 1606,
+     "champion": "MonkeyKing",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 6,
+     "deaths": 1,
+     "assists": 11,
+     "cs": 189,
+     "vision": 20,
+     "damage": 14728,
+     "gold": 12469,
+     "multikill": 2,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2018,
+     "gameRanked": 9
+    },
+    {
      "id": "EUW1_8090562859",
      "end": 1798488443337,
      "duration": 2163,
@@ -16481,9 +16496,7 @@
      "gold": 16439,
      "multikill": 2,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1950,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8090296070",
