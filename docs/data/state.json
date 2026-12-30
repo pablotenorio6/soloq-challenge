@@ -18,9 +18,9 @@
    "calls": 0,
    "pending": 0
   },
-  "digest": "0e9c426face067f42816dd9d0e4103ad4668d7caa8b3f90136a37bea95e467d6",
-  "updatedAt": "2026-12-30T15:31:29Z",
-  "checkedAt": "2026-12-30T15:31:29Z"
+  "digest": "42b871b6b43e5e962dfa6a5e9994534b9d5ecddfede1f354eba5c7c0c94d1c7a",
+  "updatedAt": "2026-12-30T15:53:08Z",
+  "checkedAt": "2026-12-30T15:53:08Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -9588,7 +9588,7 @@
    "name": "Ausini",
    "riotId": "NoahScissors#6673",
    "profileIconId": 907,
-   "level": 43,
+   "level": 44,
    "rank": {
     "tier": "EMERALD",
     "division": "II",
