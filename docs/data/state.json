@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 919,
+   "stored": 920,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 2,
-   "calls": 7,
-   "pending": 77
+   "games": 1,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "0b47725b0b3528d78efccdfbc3caca6c408f30ccefac6d31e24935e9fc9b7795",
-  "updatedAt": "2026-12-30T23:11:56Z",
-  "checkedAt": "2026-12-30T23:11:56Z"
+  "digest": "576987541fe6dce46012bf492ded8332b52cbcd446620fc77fad9460e55e299a",
+  "updatedAt": "2026-12-30T23:15:22Z",
+  "checkedAt": "2026-12-30T23:15:22Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -15107,10 +15107,10 @@
    "level": 57,
    "rank": {
     "tier": "PLATINUM",
-    "division": "I",
-    "lp": 5,
+    "division": "II",
+    "lp": 84,
     "wins": 139,
-    "losses": 140,
+    "losses": 141,
     "hotStreak": false
    },
    "startRank": null,
@@ -17378,11 +17378,40 @@
      "lp": 5,
      "wins": 139,
      "losses": 140
+    },
+    {
+     "t": "2026-12-30T23:15:22Z",
+     "tier": "PLATINUM",
+     "division": "II",
+     "lp": 84,
+     "wins": 139,
+     "losses": 141
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8092943115",
+     "end": 1798672472642,
+     "duration": 1567,
+     "champion": "Karthus",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 4,
+     "deaths": 6,
+     "assists": 1,
+     "cs": 232,
+     "vision": 13,
+     "damage": 17991,
+     "gold": 12089,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 1857,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8092889507",
      "end": 1798670660705,
@@ -17484,9 +17513,7 @@
      "gold": 15418,
      "multikill": 2,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2004,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8092632952",
@@ -24843,23 +24870,13 @@
  ],
  "live": [
   {
-   "key": "colorgina#1270",
-   "championId": 30,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2026-12-30T22:47:55Z",
-   "gameLength": 1355,
-   "seenAt": "2026-12-30T23:11:56Z",
-   "gameId": "8092943115"
-  },
-  {
    "key": "jaimote#euw",
    "championId": 902,
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-30T23:10:07Z",
-   "gameLength": 114,
-   "seenAt": "2026-12-30T23:11:56Z",
+   "gameLength": 334,
+   "seenAt": "2026-12-30T23:15:22Z",
    "gameId": "8092971284"
   }
  ]
