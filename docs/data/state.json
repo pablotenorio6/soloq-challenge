@@ -18,9 +18,9 @@
    "calls": 0,
    "pending": 0
   },
-  "digest": "8b6a31e288bf17db2570cc8254a1bfed547aed62a8fdd7a1610373f8bf243745",
-  "updatedAt": "2026-12-29T23:53:38Z",
-  "checkedAt": "2026-12-29T23:53:38Z"
+  "digest": "10c34a33225b75b70fa68a05e06788e5a2819f0c59751ae8138006027f40a038",
+  "updatedAt": "2026-12-30T00:15:26Z",
+  "checkedAt": "2026-12-30T00:15:26Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -14842,11 +14842,11 @@
    "name": "Tostini",
    "riotId": "ColorGina#1270",
    "profileIconId": 29,
-   "level": 55,
+   "level": 56,
    "rank": {
     "tier": "EMERALD",
     "division": "IV",
-    "lp": 38,
+    "lp": 23,
     "wins": 133,
     "losses": 127,
     "hotStreak": false
@@ -16954,6 +16954,14 @@
      "tier": "EMERALD",
      "division": "IV",
      "lp": 38,
+     "wins": 133,
+     "losses": 127
+    },
+    {
+     "t": "2026-12-30T00:15:26Z",
+     "tier": "EMERALD",
+     "division": "IV",
+     "lp": 23,
      "wins": 133,
      "losses": 127
     }
@@ -24061,13 +24069,13 @@
  "live": [
   {
    "key": "jaimote#euw",
-   "championId": 26,
+   "championId": 22,
    "queueId": 2400,
    "soloQ": false,
-   "gameStart": "2026-12-29T23:45:17Z",
-   "gameLength": 501,
-   "seenAt": "2026-12-29T23:53:38Z",
-   "gameId": "8091951847"
+   "gameStart": "2026-12-30T00:01:28Z",
+   "gameLength": 826,
+   "seenAt": "2026-12-30T00:15:26Z",
+   "gameId": "8091964227"
   }
  ]
 }
