@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 921,
+   "stored": 922,
    "pending": 0
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "sportmild#3294",
-    "since": "2026-12-30T23:48:12Z",
-    "games": 148
-   }
-  ],
+  "awaiting": [],
   "liveAnalysis": {
    "games": 2,
-   "calls": 9,
-   "pending": 109
+   "calls": 7,
+   "pending": 102
   },
-  "digest": "9b9ac742ec633a58da34dd4be5999a56883a4ab9c068b3d0c5bfd305b296a0b4",
-  "updatedAt": "2026-12-30T23:48:12Z",
-  "checkedAt": "2026-12-30T23:48:12Z"
+  "digest": "e3a300db061696b977fccf74c4f116598d1bce50e2e07c079c6c9b63f53c57aa",
+  "updatedAt": "2026-12-30T23:51:27Z",
+  "checkedAt": "2026-12-30T23:51:27Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -41,12 +35,12 @@
    "name": "Teno",
    "riotId": "SportMild#3294",
    "profileIconId": 29,
-   "level": 44,
+   "level": 45,
    "rank": {
     "tier": "EMERALD",
     "division": "II",
-    "lp": 53,
-    "wins": 76,
+    "lp": 74,
+    "wins": 77,
     "losses": 70,
     "hotStreak": true
    },
@@ -1187,11 +1181,40 @@
      "lp": 53,
      "wins": 76,
      "losses": 70
+    },
+    {
+     "t": "2026-12-30T23:51:27Z",
+     "tier": "EMERALD",
+     "division": "II",
+     "lp": 74,
+     "wins": 77,
+     "losses": 70
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:35:10Z",
    "matches": [
+    {
+     "id": "EUW1_8092989727",
+     "end": 1798674507107,
+     "duration": 1751,
+     "champion": "Kennen",
+     "position": "TOP",
+     "win": true,
+     "remake": false,
+     "kills": 18,
+     "deaths": 3,
+     "assists": 3,
+     "cs": 232,
+     "vision": 21,
+     "damage": 31433,
+     "gold": 15592,
+     "multikill": 3,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2274,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8092939176",
      "end": 1798672249024,
@@ -1293,9 +1316,7 @@
      "gold": 8215,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2213,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8092622380",
@@ -24907,9 +24928,9 @@
    "championId": 143,
    "queueId": 420,
    "soloQ": true,
-   "gameStart": "2026-12-30T23:48:25Z",
-   "gameLength": -134,
-   "seenAt": "2026-12-30T23:48:12Z",
+   "gameStart": "2026-12-30T23:48:22Z",
+   "gameLength": 56,
+   "seenAt": "2026-12-30T23:51:27Z",
    "gameId": "8093028557"
   },
   {
@@ -24918,8 +24939,8 @@
    "queueId": 2400,
    "soloQ": false,
    "gameStart": "2026-12-30T23:40:23Z",
-   "gameLength": 468,
-   "seenAt": "2026-12-30T23:48:12Z",
+   "gameLength": 658,
+   "seenAt": "2026-12-30T23:51:27Z",
    "gameId": "8093012029"
   }
  ]
