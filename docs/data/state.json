@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 944,
+   "stored": 945,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2027-01-01T20:50:14Z",
-    "games": 299
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "96d4d977a9616d4c04d1aab97e381bc89c76944cd2b72da2111d9ef1a8e301ac",
-  "updatedAt": "2027-01-01T20:50:14Z",
-  "checkedAt": "2027-01-01T20:50:14Z"
+  "digest": "780762d8925e0bdacb37b8de660c5313eb5b5d6681b97291da8ad329c2f7dbd4",
+  "updatedAt": "2027-01-01T20:53:10Z",
+  "checkedAt": "2027-01-01T20:53:10Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -15411,10 +15405,10 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "I",
-    "lp": 95,
+    "lp": 74,
     "wins": 148,
-    "losses": 144,
-    "hotStreak": true
+    "losses": 145,
+    "hotStreak": false
    },
    "startRank": null,
    "history": [
@@ -17785,11 +17779,40 @@
      "lp": 95,
      "wins": 148,
      "losses": 144
+    },
+    {
+     "t": "2027-01-01T20:53:10Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 74,
+     "wins": 148,
+     "losses": 145
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8094614641",
+     "end": 1798836661163,
+     "duration": 1782,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 3,
+     "deaths": 8,
+     "assists": 7,
+     "cs": 208,
+     "vision": 16,
+     "damage": 25887,
+     "gold": 11263,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 2037,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8094547132",
      "end": 1798834441541,
@@ -17891,9 +17914,7 @@
      "gold": 17123,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1859,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8093144812",
