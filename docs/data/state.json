@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 946,
+   "stored": 947,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "noahscissors#6673",
-    "since": "2027-01-01T21:37:19Z",
-    "games": 146
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "017ed8dce9513d7e368c6ed276c886ec6b919f5b2d4d35aa7777ef0c3bd6ab8f",
-  "updatedAt": "2027-01-01T21:37:19Z",
-  "checkedAt": "2027-01-01T21:37:19Z"
+  "digest": "96392872d6de04ba89ce3129ff234a30ba1c03a1509d6e0d3d13218ec839eeb1",
+  "updatedAt": "2027-01-01T21:40:14Z",
+  "checkedAt": "2027-01-01T21:40:14Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -9841,10 +9835,10 @@
    "rank": {
     "tier": "EMERALD",
     "division": "I",
-    "lp": 8,
-    "wins": 80,
+    "lp": 30,
+    "wins": 81,
     "losses": 61,
-    "hotStreak": false
+    "hotStreak": true
    },
    "startRank": null,
    "history": [
@@ -10943,11 +10937,40 @@
      "lp": 8,
      "wins": 80,
      "losses": 61
+    },
+    {
+     "t": "2027-01-01T21:40:14Z",
+     "tier": "EMERALD",
+     "division": "I",
+     "lp": 30,
+     "wins": 81,
+     "losses": 61
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:59:06Z",
    "matches": [
+    {
+     "id": "EUW1_8094687735",
+     "end": 1798839478131,
+     "duration": 1528,
+     "champion": "Ekko",
+     "position": "MIDDLE",
+     "win": true,
+     "remake": false,
+     "kills": 7,
+     "deaths": 1,
+     "assists": 2,
+     "cs": 238,
+     "vision": 20,
+     "damage": 14969,
+     "gold": 11601,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2337,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8094539972",
      "end": 1798833959588,
@@ -11049,9 +11072,7 @@
      "gold": 13586,
      "multikill": 2,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 2360,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8094289801",
