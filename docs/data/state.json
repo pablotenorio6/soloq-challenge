@@ -12,15 +12,21 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "colorgina#1270",
+    "since": "2027-01-01T19:33:14Z",
+    "games": 297
+   }
+  ],
   "liveAnalysis": {
-   "games": 2,
+   "games": 1,
    "calls": 9,
-   "pending": 211
+   "pending": 100
   },
-  "digest": "b04951d279e029c9599d0b78e4ba4d3fcdf102e9679a380d02d2fd17833aa101",
-  "updatedAt": "2027-01-01T19:30:07Z",
-  "checkedAt": "2027-01-01T19:30:07Z"
+  "digest": "8bdcf43b35e02813352d6ffda92a587c09b41ed26ea41deda9008d3ac9f9f33d",
+  "updatedAt": "2027-01-01T19:33:14Z",
+  "checkedAt": "2027-01-01T19:33:14Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -15351,8 +15357,8 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "I",
-    "lp": 55,
-    "wins": 146,
+    "lp": 75,
+    "wins": 147,
     "losses": 144,
     "hotStreak": false
    },
@@ -17708,6 +17714,14 @@
      "division": "I",
      "lp": 55,
      "wins": 146,
+     "losses": 144
+    },
+    {
+     "t": "2027-01-01T19:33:14Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 75,
+     "wins": 147,
      "losses": 144
     }
    ],
@@ -25407,19 +25421,9 @@
    "queueId": 420,
    "soloQ": true,
    "gameStart": "2027-01-01T19:29:45Z",
-   "gameLength": -75,
-   "seenAt": "2027-01-01T19:30:07Z",
+   "gameLength": 111,
+   "seenAt": "2027-01-01T19:33:14Z",
    "gameId": "8094539972"
-  },
-  {
-   "key": "colorgina#1270",
-   "championId": 143,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2027-01-01T18:57:11Z",
-   "gameLength": 1882,
-   "seenAt": "2027-01-01T19:30:07Z",
-   "gameId": "8094489283"
   }
  ]
 }
