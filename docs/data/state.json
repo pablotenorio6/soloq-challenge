@@ -12,15 +12,21 @@
   },
   "clips": 0,
   "cadence": "fast",
-  "awaiting": [],
+  "awaiting": [
+   {
+    "key": "colorgina#1270",
+    "since": "2027-01-02T05:28:48Z",
+    "games": 313
+   }
+  ],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 2,
+   "games": 0,
+   "calls": 0,
    "pending": 0
   },
-  "digest": "0909ab9aa993dfa72e5086ea6709b78c5c6e7ddb5a27fb6075de4118b6e740c4",
-  "updatedAt": "2027-01-02T05:26:02Z",
-  "checkedAt": "2027-01-02T05:26:02Z"
+  "digest": "f08a3fb496dab9eeff2eb7ce58904b19ce7e38b2e6e765e37701cccc6f233d2f",
+  "updatedAt": "2027-01-02T05:28:48Z",
+  "checkedAt": "2027-01-02T05:28:48Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -15431,11 +15437,11 @@
    "level": 60,
    "rank": {
     "tier": "PLATINUM",
-    "division": "I",
-    "lp": 5,
+    "division": "II",
+    "lp": 85,
     "wins": 153,
-    "losses": 153,
-    "hotStreak": true
+    "losses": 154,
+    "hotStreak": false
    },
    "startRank": null,
    "history": [
@@ -17918,6 +17924,14 @@
      "lp": 5,
      "wins": 153,
      "losses": 153
+    },
+    {
+     "t": "2027-01-02T05:28:48Z",
+     "tier": "PLATINUM",
+     "division": "II",
+     "lp": 85,
+     "wins": 153,
+     "losses": 154
     }
    ],
    "frozenAt": null,
@@ -25913,16 +25927,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "colorgina#1270",
-   "championId": 62,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2027-01-02T04:53:39Z",
-   "gameLength": 1841,
-   "seenAt": "2027-01-02T05:26:02Z",
-   "gameId": "8095042357"
-  }
- ]
+ "live": []
 }
