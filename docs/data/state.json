@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 952,
+   "stored": 953,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 9,
-   "pending": 100
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "98b0e6c4f271fdabcaa5b3f8f64a11a0bc1befa80dde8567e2219f380368bb9c",
-  "updatedAt": "2027-01-02T01:32:18Z",
-  "checkedAt": "2027-01-02T01:32:18Z"
+  "digest": "0610640776f89bf5b5197dbec7d955e2177ee8a4a7514bc6b1662ee1398195b8",
+  "updatedAt": "2027-01-02T01:35:48Z",
+  "checkedAt": "2027-01-02T01:35:48Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -15432,9 +15432,9 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "II",
-    "lp": 90,
+    "lp": 69,
     "wins": 149,
-    "losses": 150,
+    "losses": 151,
     "hotStreak": false
    },
    "startRank": null,
@@ -17862,11 +17862,40 @@
      "lp": 90,
      "wins": 149,
      "losses": 150
+    },
+    {
+     "t": "2027-01-02T01:35:48Z",
+     "tier": "PLATINUM",
+     "division": "II",
+     "lp": 69,
+     "wins": 149,
+     "losses": 151
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8094972585",
+     "end": 1798853676513,
+     "duration": 1472,
+     "champion": "Khazix",
+     "position": "JUNGLE",
+     "win": false,
+     "remake": false,
+     "kills": 4,
+     "deaths": 3,
+     "assists": 1,
+     "cs": 171,
+     "vision": 19,
+     "damage": 9614,
+     "gold": 9360,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1702,
+     "gameRanked": 8
+    },
     {
      "id": "EUW1_8094942856",
      "end": 1798851913888,
@@ -17968,9 +17997,7 @@
      "gold": 21864,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1893,
-     "gameRanked": 9
+     "team": 100
     },
     {
      "id": "EUW1_8094650436",
@@ -25724,16 +25751,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "colorgina#1270",
-   "championId": 121,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2027-01-02T01:09:34Z",
-   "gameLength": 1263,
-   "seenAt": "2027-01-02T01:32:18Z",
-   "gameId": "8094972585"
-  }
- ]
+ "live": []
 }
