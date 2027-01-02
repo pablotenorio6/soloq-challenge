@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 965,
+   "stored": 966,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 9,
-   "pending": 72
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "ba77bda998052207e07acac529c5cc95c88f53f8f8c84c03d1ae994f2653b968",
-  "updatedAt": "2027-01-02T09:47:32Z",
-  "checkedAt": "2027-01-02T09:47:32Z"
+  "digest": "c15306fcf7ec8a2e285275a16b1638d027887873b18a0e0d2cb8d6dfb347c1c7",
+  "updatedAt": "2027-01-02T09:50:51Z",
+  "checkedAt": "2027-01-02T09:50:51Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -9835,8 +9835,8 @@
    "rank": {
     "tier": "EMERALD",
     "division": "I",
-    "lp": 52,
-    "wins": 82,
+    "lp": 74,
+    "wins": 83,
     "losses": 61,
     "hotStreak": true
    },
@@ -10953,11 +10953,40 @@
      "lp": 52,
      "wins": 82,
      "losses": 61
+    },
+    {
+     "t": "2027-01-02T09:50:51Z",
+     "tier": "EMERALD",
+     "division": "I",
+     "lp": 74,
+     "wins": 83,
+     "losses": 61
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T16:59:06Z",
    "matches": [
+    {
+     "id": "EUW1_8095092235",
+     "end": 1798883335305,
+     "duration": 1711,
+     "champion": "Ekko",
+     "position": "TOP",
+     "win": true,
+     "remake": false,
+     "kills": 15,
+     "deaths": 0,
+     "assists": 2,
+     "cs": 262,
+     "vision": 34,
+     "damage": 22524,
+     "gold": 16848,
+     "multikill": 3,
+     "pentas": 0,
+     "team": 200,
+     "gameElo": 2341,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8095090803",
      "end": 1798881086621,
@@ -11059,9 +11088,7 @@
      "gold": 14670,
      "multikill": 2,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 2340,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8094377996",
@@ -26067,16 +26094,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "noahscissors#6673",
-   "championId": 245,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2027-01-02T09:19:54Z",
-   "gameLength": 1554,
-   "seenAt": "2027-01-02T09:47:32Z",
-   "gameId": "8095092235"
-  }
- ]
+ "live": []
 }
