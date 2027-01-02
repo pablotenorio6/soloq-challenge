@@ -7,26 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 961,
+   "stored": 962,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
-  "awaiting": [
-   {
-    "key": "colorgina#1270",
-    "since": "2027-01-02T06:14:31Z",
-    "games": 315
-   }
-  ],
+  "cadence": "slow",
+  "awaiting": [],
   "liveAnalysis": {
    "games": 0,
    "calls": 0,
    "pending": 0
   },
-  "digest": "4a2893f1b3fced1ff10d0a983909f6e7b5ee0dbe4cfede3943d4b03bb837a70b",
-  "updatedAt": "2027-01-02T06:14:31Z",
-  "checkedAt": "2027-01-02T06:14:31Z"
+  "digest": "8caad30606dfa4a32b88d059bd26b59177ba36b06663f363a217e903037739e2",
+  "updatedAt": "2027-01-02T06:17:48Z",
+  "checkedAt": "2027-01-02T06:17:48Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -15437,9 +15431,9 @@
    "level": 60,
    "rank": {
     "tier": "PLATINUM",
-    "division": "II",
-    "lp": 85,
-    "wins": 153,
+    "division": "I",
+    "lp": 5,
+    "wins": 154,
     "losses": 154,
     "hotStreak": false
    },
@@ -17932,11 +17926,40 @@
      "lp": 85,
      "wins": 153,
      "losses": 154
+    },
+    {
+     "t": "2027-01-02T06:17:48Z",
+     "tier": "PLATINUM",
+     "division": "I",
+     "lp": 5,
+     "wins": 154,
+     "losses": 154
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8095061551",
+     "end": 1798870513371,
+     "duration": 2132,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 7,
+     "deaths": 5,
+     "assists": 16,
+     "cs": 263,
+     "vision": 20,
+     "damage": 24701,
+     "gold": 15471,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1846,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8095059676",
      "end": 1798868118011,
@@ -18057,9 +18080,7 @@
      "gold": 10959,
      "multikill": 1,
      "pentas": 0,
-     "team": 200,
-     "gameElo": 1821,
-     "gameRanked": 9
+     "team": 200
     },
     {
      "id": "EUW1_8094999050",
