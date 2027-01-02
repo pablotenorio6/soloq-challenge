@@ -11,16 +11,16 @@
    "pending": 0
   },
   "clips": 0,
-  "cadence": "slow",
+  "cadence": "fast",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 0,
-   "calls": 0,
-   "pending": 0
+   "games": 1,
+   "calls": 9,
+   "pending": 109
   },
-  "digest": "c15306fcf7ec8a2e285275a16b1638d027887873b18a0e0d2cb8d6dfb347c1c7",
-  "updatedAt": "2027-01-02T09:50:51Z",
-  "checkedAt": "2027-01-02T09:50:51Z"
+  "digest": "5ee30a11d5e1476ef7c497610f4f4933e9743b731655eb8fe31f699f658ee33e",
+  "updatedAt": "2027-01-02T10:10:50Z",
+  "checkedAt": "2027-01-02T10:10:50Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -9831,7 +9831,7 @@
    "name": "Ausini",
    "riotId": "NoahScissors#6673",
    "profileIconId": 907,
-   "level": 44,
+   "level": 45,
    "rank": {
     "tier": "EMERALD",
     "division": "I",
@@ -26094,5 +26094,16 @@
    "error": null
   }
  ],
- "live": []
+ "live": [
+  {
+   "key": "noahscissors#6673",
+   "championId": 777,
+   "queueId": 420,
+   "soloQ": true,
+   "gameStart": "2027-01-02T09:55:53Z",
+   "gameLength": 792,
+   "seenAt": "2027-01-02T10:10:50Z",
+   "gameId": "8095112887"
+  }
+ ]
 }
