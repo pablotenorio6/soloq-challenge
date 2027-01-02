@@ -7,20 +7,20 @@
   "matchFiles": {
    "matchSchema": 2,
    "timelineSchema": 1,
-   "stored": 957,
+   "stored": 958,
    "pending": 0
   },
   "clips": 0,
-  "cadence": "fast",
+  "cadence": "slow",
   "awaiting": [],
   "liveAnalysis": {
-   "games": 1,
-   "calls": 9,
-   "pending": 100
+   "games": 0,
+   "calls": 0,
+   "pending": 0
   },
-  "digest": "ab5ed0d41ee3ac5837538147c8f83931b330d3a107a38203d9a3bffcf5713d6a",
-  "updatedAt": "2027-01-02T04:04:36Z",
-  "checkedAt": "2027-01-02T04:04:36Z"
+  "digest": "27732391c5bc458f5bf961977ec992898fedaf24bff515d51f7a3e5f62484a5c",
+  "updatedAt": "2027-01-02T04:07:59Z",
+  "checkedAt": "2027-01-02T04:07:59Z"
  },
  "challenge": {
   "name": "SoloQ Challenge",
@@ -15432,10 +15432,10 @@
    "rank": {
     "tier": "PLATINUM",
     "division": "II",
-    "lp": 65,
-    "wins": 151,
+    "lp": 85,
+    "wins": 152,
     "losses": 153,
-    "hotStreak": false
+    "hotStreak": true
    },
    "startRank": null,
    "history": [
@@ -17902,11 +17902,40 @@
      "lp": 65,
      "wins": 151,
      "losses": 153
+    },
+    {
+     "t": "2027-01-02T04:07:59Z",
+     "tier": "PLATINUM",
+     "division": "II",
+     "lp": 85,
+     "wins": 152,
+     "losses": 153
     }
    ],
    "frozenAt": null,
    "unrankedAt": "2026-12-07T21:38:51Z",
    "matches": [
+    {
+     "id": "EUW1_8095026388",
+     "end": 1798862842154,
+     "duration": 1513,
+     "champion": "Zyra",
+     "position": "JUNGLE",
+     "win": true,
+     "remake": false,
+     "kills": 10,
+     "deaths": 3,
+     "assists": 9,
+     "cs": 216,
+     "vision": 12,
+     "damage": 26676,
+     "gold": 12944,
+     "multikill": 1,
+     "pentas": 0,
+     "team": 100,
+     "gameElo": 1837,
+     "gameRanked": 9
+    },
     {
      "id": "EUW1_8095024980",
      "end": 1798861110556,
@@ -18008,9 +18037,7 @@
      "gold": 9360,
      "multikill": 1,
      "pentas": 0,
-     "team": 100,
-     "gameElo": 1702,
-     "gameRanked": 8
+     "team": 100
     },
     {
      "id": "EUW1_8094942856",
@@ -25859,16 +25886,5 @@
    "error": null
   }
  ],
- "live": [
-  {
-   "key": "colorgina#1270",
-   "championId": 143,
-   "queueId": 420,
-   "soloQ": true,
-   "gameStart": "2027-01-02T03:41:38Z",
-   "gameLength": 1276,
-   "seenAt": "2027-01-02T04:04:36Z",
-   "gameId": "8095026388"
-  }
- ]
+ "live": []
 }
